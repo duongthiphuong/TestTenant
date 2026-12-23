@@ -1,0 +1,977 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdminCenter.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "title": "Cổng vận hành nền tảng – Nhánh tỉnh",
+      "w": 1440,
+      "x": 3040,
+      "y": 1980
+    },
+    "CK-DangKy.dc.html": {
+      "h": 1060,
+      "page": "page-x042w5",
+      "title": "Đăng ký tài khoản (web)",
+      "w": 1440,
+      "x": 3040,
+      "y": 6640
+    },
+    "CK-DangKyKhoaHoc-Khach.dc.html": {
+      "h": 900,
+      "page": "page-x042w5",
+      "title": "Đăng ký lớp học (chưa đăng nhập)",
+      "w": 1440,
+      "x": 6550,
+      "y": 0
+    },
+    "CK-DangKyKhoaHoc.dc.html": {
+      "h": 1160,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Đăng ký lớp học (đã đăng nhập)",
+      "w": 1440,
+      "x": 5030,
+      "y": 0
+    },
+    "CK-DangNhap.dc.html": {
+      "h": 900,
+      "page": "page-x042w5",
+      "title": "Đăng nhập người dân (web)",
+      "w": 1440,
+      "x": -1,
+      "y": 6640
+    },
+    "CK-GioiThieu.dc.html": {
+      "expand": "fill",
+      "h": 4280,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Trang chủ",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "CK-KhoaHoc-ChiTiet.dc.html": {
+      "h": 2060,
+      "page": "page-x042w5",
+      "title": "Chi tiết khóa học",
+      "w": 1440,
+      "x": 3510,
+      "y": 0
+    },
+    "CK-KhoaHoc-Mobile.dc.html": {
+      "h": 2464,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Khóa học – điện thoại",
+      "w": 390,
+      "x": 3040,
+      "y": 0
+    },
+    "CK-KhoaHoc.dc.html": {
+      "expand": "fill",
+      "h": 2288,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Danh mục khóa học",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "CK-NhapMa.dc.html": {
+      "h": 900,
+      "page": "page-x042w5",
+      "title": "Nhập mã xác nhận (web)",
+      "w": 1440,
+      "x": 1520,
+      "y": 6640
+    },
+    "CK-So-TrangChu.dc.html": {
+      "h": 4996,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Trang chủ cổng của Sở",
+      "w": 1440,
+      "x": 0,
+      "y": 7700
+    },
+    "CK-TinChiTiet.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Chi tiết tin",
+      "w": 1440,
+      "x": 1520,
+      "y": 4140
+    },
+    "CK-TinTuc.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Tin tức, thông báo",
+      "w": 1440,
+      "x": 0,
+      "y": 4140
+    },
+    "ChiTietDacTa.dc.html": {
+      "h": 1600,
+      "title": "Đặc tả sub-layout chi tiết",
+      "w": 1440,
+      "x": 0,
+      "y": 3760
+    },
+    "ChiTietHocVien.dc.html": {
+      "expand": "fill",
+      "h": 1472,
+      "title": "Chi tiết hồ sơ học viên",
+      "w": 1440,
+      "x": 3040,
+      "y": 3760
+    },
+    "ChiTietLopHoc.dc.html": {
+      "expand": "fill",
+      "h": 1552,
+      "title": "Chi tiết lớp học",
+      "w": 1440,
+      "x": 1520,
+      "y": 3760
+    },
+    "CongNghiepVu.dc.html": {
+      "expand": "fill",
+      "h": 1268,
+      "title": "Cổng nghiệp vụ – Lớp học",
+      "w": 1440,
+      "x": 0,
+      "y": 1980
+    },
+    "CongQuanTriDonVi.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Cổng quản trị đơn vị – Tài khoản",
+      "w": 1440,
+      "x": 1520,
+      "y": 1980
+    },
+    "MB-BaiGiang.dc.html": {
+      "h": 1420,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Chi tiết bài giảng",
+      "w": 390,
+      "x": 940,
+      "y": 2500
+    },
+    "MB-BuoiHoc.dc.html": {
+      "h": 1342,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Chi tiết buổi học",
+      "w": 390,
+      "x": 1880,
+      "y": 2500
+    },
+    "MB-CaNhan-CanBo.dc.html": {
+      "h": 1088,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Cá nhân – cán bộ trung tâm",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "MB-CaNhan.dc.html": {
+      "h": 986,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Cá nhân – người dân",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "MB-ChaoMung.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Chào mừng",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "MB-ChonTrungTam-CanBo.dc.html": {
+      "h": 1307,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Chọn trung tâm / đơn vị (trước đăng nhập)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "MB-ChungNhan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Giấy chứng nhận",
+      "w": 390,
+      "x": 2820,
+      "y": 2500
+    },
+    "MB-DangKy.dc.html": {
+      "h": 1104,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Tạo tài khoản – bước 1",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "MB-DangKyKhoaHoc.dc.html": {
+      "h": 1311,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Đăng ký lớp học",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "MB-DangNhap-OTP.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Đăng nhập bằng OTP",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "MB-DangNhap.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Đăng nhập",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "MB-Diem-QuanLy.dc.html": {
+      "h": 1612,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Quản lý điểm học tập – thống kê",
+      "w": 390,
+      "x": 469,
+      "y": 4222
+    },
+    "MB-DoiTaiKhoan.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Đổi tài khoản",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "MB-KhaoSat-XemLai.dc.html": {
+      "h": 1720,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Xem lại câu trả lời khảo sát",
+      "w": 390,
+      "x": 7990,
+      "y": 0
+    },
+    "MB-KhaoSat.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Làm khảo sát nhu cầu học tập",
+      "w": 390,
+      "x": 3760,
+      "y": 2500
+    },
+    "MB-KhoaHoc-ChiTiet.dc.html": {
+      "h": 1616,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Chi tiết lớp học",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "MB-KhoaHoc.dc.html": {
+      "h": 1060,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lớp học",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "MB-KhoaHocCuaToi.dc.html": {
+      "h": 996,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Khóa học của tôi",
+      "w": 390,
+      "x": 0,
+      "y": 2500
+    },
+    "MB-LichHoc.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lịch học",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "MB-LichSuHocTap.dc.html": {
+      "h": 1198,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lịch sử học tập",
+      "w": 390,
+      "x": 3290,
+      "y": 2500
+    },
+    "MB-LopHoc-KetQua.dc.html": {
+      "h": 1986,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lớp đã hoàn thành – kết quả học tập",
+      "w": 390,
+      "x": 2350,
+      "y": 2500
+    },
+    "MB-LopHoc-TrucTiep.dc.html": {
+      "h": 1973,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lớp học – trực tiếp/trực tuyến",
+      "w": 390,
+      "x": 1410,
+      "y": 2500
+    },
+    "MB-LopHoc-Video.dc.html": {
+      "h": 1698,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lớp học – video bài giảng",
+      "w": 390,
+      "x": 470,
+      "y": 2500
+    },
+    "MB-NhapMa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Nhập mã xác nhận",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "MB-So-ChiTietXa.dc.html": {
+      "h": 2107,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chi tiết xã – 6 chỉ số",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "MB-So-ChonDiemHoc.dc.html": {
+      "h": 2286,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chọn điểm tham gia",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "MB-So-LopLienXa-ChiTiet.dc.html": {
+      "h": 1398,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Lớp liên xã – chi tiết, ghi nhận lượt học",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "MB-So-LopLienXa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Lớp liên xã – danh sách",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "MB-So-TaoLopLienXa.dc.html": {
+      "h": 963,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tạo lớp liên xã",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "MB-So-TongQuan.dc.html": {
+      "h": 2362,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tổng quan toàn tỉnh",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "MB-So-Xa.dc.html": {
+      "h": 2027,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Danh sách xã",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "MB-TT-BuoiHoc.dc.html": {
+      "h": 1840,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chi tiết buổi học (cán bộ)",
+      "w": 390,
+      "x": 1880,
+      "y": 8567
+    },
+    "MB-TT-DangKy.dc.html": {
+      "h": 948,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "116 · Quản lý đăng ký học",
+      "w": 390,
+      "x": 0,
+      "y": 12182
+    },
+    "MB-TT-DiemDanh-Offline.dc.html": {
+      "h": 1181,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "119 · Điểm danh khi không có mạng",
+      "w": 390,
+      "x": 470,
+      "y": 15200
+    },
+    "MB-TT-DiemDanh.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "118 · Điểm danh lớp trực tiếp",
+      "w": 390,
+      "x": 0,
+      "y": 15200
+    },
+    "MB-TT-HocVien-ChiTiet.dc.html": {
+      "h": 889,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "114 · Chi tiết hồ sơ học viên",
+      "w": 390,
+      "x": 940,
+      "y": 10744
+    },
+    "MB-TT-HocVien-NhapExcel.dc.html": {
+      "h": 886,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "114 · Kết quả nhập Excel",
+      "w": 390,
+      "x": 1880,
+      "y": 10744
+    },
+    "MB-TT-HocVien-Them.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "114 · Thêm học viên",
+      "w": 390,
+      "x": 1410,
+      "y": 10744
+    },
+    "MB-TT-HocVien.dc.html": {
+      "h": 1013,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "114 · Hồ sơ học viên",
+      "w": 390,
+      "x": 470,
+      "y": 10744
+    },
+    "MB-TT-KetQuaHocTap-KhongDiem.dc.html": {
+      "h": 1290,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "121 · Kết quả học tập (không yêu cầu điểm)",
+      "w": 390,
+      "x": 2350,
+      "y": 15200
+    },
+    "MB-TT-KetQuaHocTap.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "121 · Kết quả học tập",
+      "w": 390,
+      "x": 1880,
+      "y": 15200
+    },
+    "MB-TT-KhaoSat-ChiTiet.dc.html": {
+      "h": 1107,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "117 · Chi tiết khảo sát",
+      "w": 390,
+      "x": 940,
+      "y": 12182
+    },
+    "MB-TT-KhaoSat-KetQua.dc.html": {
+      "h": 2049,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "117 · Kết quả khảo sát đã đóng",
+      "w": 390,
+      "x": 1410,
+      "y": 12182
+    },
+    "MB-TT-KhaoSat-Tao.dc.html": {
+      "h": 2825,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "117 · Tạo đợt khảo sát",
+      "w": 390,
+      "x": 1880,
+      "y": 12182
+    },
+    "MB-TT-KhaoSat.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "117 · Khảo sát",
+      "w": 390,
+      "x": 470,
+      "y": 12182
+    },
+    "MB-TT-KhoaHoc-ChiTiet-TrucTiep.dc.html": {
+      "h": 2142,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chi tiết khoá học · Trực tiếp",
+      "w": 390,
+      "x": 2820,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-ChiTiet-TrucTuyen.dc.html": {
+      "h": 2162,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chi tiết khoá học · Trực tuyến",
+      "w": 390,
+      "x": 3290,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-ChiTiet-Video.dc.html": {
+      "h": 1860,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chi tiết khoá học · Video bài giảng",
+      "w": 390,
+      "x": 3760,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-ChiTiet.dc.html": {
+      "h": 2142,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Chi tiết khoá học · Kết hợp",
+      "w": 390,
+      "x": 2350,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-Tao-TrucTiep.dc.html": {
+      "h": 1909,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tạo khoá học · Trực tiếp",
+      "w": 390,
+      "x": 940,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-Tao-TrucTuyen.dc.html": {
+      "h": 2077,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tạo khoá học · Trực tuyến",
+      "w": 390,
+      "x": 1410,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-Tao-Video.dc.html": {
+      "h": 2015,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tạo khoá học · Video bài giảng",
+      "w": 390,
+      "x": 1880,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc-Tao.dc.html": {
+      "h": 2045,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tạo khoá học · Kết hợp",
+      "w": 390,
+      "x": 470,
+      "y": 6400
+    },
+    "MB-TT-KhoaHoc.dc.html": {
+      "h": 1308,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Khoá học",
+      "w": 390,
+      "x": 0,
+      "y": 6400
+    },
+    "MB-TT-KiemTra-Xem.dc.html": {
+      "h": 1506,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "121 · Kiểm tra cuối khoá (xem từ lớp)",
+      "w": 390,
+      "x": 940,
+      "y": 15200
+    },
+    "MB-TT-KiemTra.dc.html": {
+      "h": 1766,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "121 · Kiểm tra cuối khoá",
+      "w": 390,
+      "x": 1410,
+      "y": 15200
+    },
+    "MB-TT-LichHoc.dc.html": {
+      "h": 1430,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "113 · Quản lý lịch học",
+      "w": 390,
+      "x": 0,
+      "y": 10744
+    },
+    "MB-TT-LopHoc-ChiTiet.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "112 · Chi tiết lớp học",
+      "w": 390,
+      "x": 1410,
+      "y": 8567
+    },
+    "MB-TT-LopHoc-Form-TrucTuyen.dc.html": {
+      "h": 1640,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "112 · Sửa lớp học · Trực tuyến",
+      "w": 390,
+      "x": 470,
+      "y": 8567
+    },
+    "MB-TT-LopHoc-Form-Video.dc.html": {
+      "h": 1060,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "112 · Sửa lớp học · Video bài giảng",
+      "w": 390,
+      "x": 940,
+      "y": 8567
+    },
+    "MB-TT-LopHoc-Form.dc.html": {
+      "h": 2017,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "112 · Sửa lớp học",
+      "w": 390,
+      "x": 0,
+      "y": 8567
+    },
+    "MB-TT-QuanLy.dc.html": {
+      "h": 2018,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Quản lý trung tâm – thống kê",
+      "w": 390,
+      "x": 0,
+      "y": 4222
+    },
+    "MB-TT-SoanBai.dc.html": {
+      "h": 1306,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Soạn bài giảng video",
+      "w": 390,
+      "x": 4230,
+      "y": 6400
+    },
+    "MB-TT-TheQR.dc.html": {
+      "h": 892,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "115 · Cấp thẻ QR",
+      "w": 390,
+      "x": 2350,
+      "y": 10744
+    },
+    "MB-ThanhCong.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Tạo tài khoản thành công",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "MB-TinTuc.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Tin tức – xem tất cả",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "MB-TrangChu.dc.html": {
+      "h": 2005,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Trang chủ",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "MB-Xa-CanhBao.dc.html": {
+      "h": 1540,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Cảnh báo nguy cơ không đạt",
+      "w": 390,
+      "x": 940,
+      "y": 2522
+    },
+    "MB-Xa-ChiSo.dc.html": {
+      "h": 1311,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Theo dõi 06 chỉ số",
+      "w": 390,
+      "x": 470,
+      "y": 2522
+    },
+    "MB-Xa-TongQuan.dc.html": {
+      "h": 1470,
+      "is_interactive": true,
+      "page": "page-so-mb",
+      "title": "Tổng quan hoạt động của Trung tâm",
+      "w": 390,
+      "x": 0,
+      "y": 2522
+    },
+    "MB-XacThucSDT.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Xác thực số điện thoại",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 1600,
+      "title": "Đặc tả khung dùng chung",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-15T07:20:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/code/artifact/49d0bb79-c2da-42e8-a4bf-afeb5c92c048",
+      "copiedAt": "2026-12-15T07:15:12Z",
+      "namespace": "trung-tam-hoc-tap-so",
+      "title": "Trung tâm học tập số",
+      "version": "1797241755-ecd7"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "m1": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "page-ljioam",
+      "text": "Đăng nhập, đăng ký – ứng dụng người dân",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "p1": {
+      "kind": "title1",
+      "maxW": 3430,
+      "page": "page-x042w5",
+      "text": "Thông tin Trung tâm và danh mục khóa học",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Khung ứng dụng dùng chung",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Áp dụng cho 3 cổng",
+      "w": 240,
+      "x": 0,
+      "y": 1700
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Sub-layout màn xem chi tiết",
+      "w": 240,
+      "x": 0,
+      "y": 3480
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "CongNghiepVu.dc.html",
+    "CongQuanTriDonVi.dc.html",
+    "AdminCenter.dc.html",
+    "ChiTietDacTa.dc.html",
+    "ChiTietLopHoc.dc.html",
+    "ChiTietHocVien.dc.html",
+    "CK-GioiThieu.dc.html",
+    "CK-KhoaHoc.dc.html",
+    "CK-KhoaHoc-Mobile.dc.html",
+    "CK-TinTuc.dc.html",
+    "CK-TinChiTiet.dc.html",
+    "CK-KhoaHoc-ChiTiet.dc.html",
+    "CK-DangKyKhoaHoc.dc.html",
+    "CK-DangKyKhoaHoc-Khach.dc.html",
+    "CK-DangNhap.dc.html",
+    "CK-NhapMa.dc.html",
+    "CK-DangKy.dc.html",
+    "CK-So-TrangChu.dc.html",
+    "MB-XacThucSDT.dc.html",
+    "MB-ChaoMung.dc.html",
+    "MB-ChonTrungTam-CanBo.dc.html",
+    "MB-DangNhap.dc.html",
+    "MB-DangNhap-OTP.dc.html",
+    "MB-NhapMa.dc.html",
+    "MB-DangKy.dc.html",
+    "MB-ThanhCong.dc.html",
+    "MB-TrangChu.dc.html",
+    "MB-TinTuc.dc.html",
+    "MB-LichHoc.dc.html",
+    "MB-KhoaHoc.dc.html",
+    "MB-KhoaHoc-ChiTiet.dc.html",
+    "MB-DangKyKhoaHoc.dc.html",
+    "MB-CaNhan.dc.html",
+    "MB-CaNhan-CanBo.dc.html",
+    "MB-DoiTaiKhoan.dc.html",
+    "MB-KhaoSat-XemLai.dc.html",
+    "MB-KhoaHocCuaToi.dc.html",
+    "MB-LopHoc-Video.dc.html",
+    "MB-BaiGiang.dc.html",
+    "MB-LopHoc-TrucTiep.dc.html",
+    "MB-BuoiHoc.dc.html",
+    "MB-LopHoc-KetQua.dc.html",
+    "MB-ChungNhan.dc.html",
+    "MB-LichSuHocTap.dc.html",
+    "MB-KhaoSat.dc.html",
+    "MB-So-TongQuan.dc.html",
+    "MB-So-Xa.dc.html",
+    "MB-So-ChiTietXa.dc.html",
+    "MB-So-LopLienXa.dc.html",
+    "MB-So-TaoLopLienXa.dc.html",
+    "MB-So-ChonDiemHoc.dc.html",
+    "MB-So-LopLienXa-ChiTiet.dc.html",
+    "MB-Xa-TongQuan.dc.html",
+    "MB-Xa-ChiSo.dc.html",
+    "MB-Xa-CanhBao.dc.html",
+    "MB-TT-QuanLy.dc.html",
+    "MB-Diem-QuanLy.dc.html",
+    "MB-TT-KhoaHoc.dc.html",
+    "MB-TT-KhoaHoc-Tao.dc.html",
+    "MB-TT-KhoaHoc-Tao-TrucTiep.dc.html",
+    "MB-TT-KhoaHoc-Tao-TrucTuyen.dc.html",
+    "MB-TT-KhoaHoc-Tao-Video.dc.html",
+    "MB-TT-KhoaHoc-ChiTiet.dc.html",
+    "MB-TT-KhoaHoc-ChiTiet-TrucTiep.dc.html",
+    "MB-TT-KhoaHoc-ChiTiet-TrucTuyen.dc.html",
+    "MB-TT-KhoaHoc-ChiTiet-Video.dc.html",
+    "MB-TT-SoanBai.dc.html",
+    "MB-TT-LopHoc-Form.dc.html",
+    "MB-TT-LopHoc-Form-TrucTuyen.dc.html",
+    "MB-TT-LopHoc-Form-Video.dc.html",
+    "MB-TT-LopHoc-ChiTiet.dc.html",
+    "MB-TT-BuoiHoc.dc.html",
+    "MB-TT-LichHoc.dc.html",
+    "MB-TT-HocVien.dc.html",
+    "MB-TT-HocVien-ChiTiet.dc.html",
+    "MB-TT-HocVien-Them.dc.html",
+    "MB-TT-HocVien-NhapExcel.dc.html",
+    "MB-TT-TheQR.dc.html",
+    "MB-TT-DangKy.dc.html",
+    "MB-TT-KhaoSat.dc.html",
+    "MB-TT-KhaoSat-ChiTiet.dc.html",
+    "MB-TT-KhaoSat-KetQua.dc.html",
+    "MB-TT-KhaoSat-Tao.dc.html",
+    "MB-TT-DiemDanh.dc.html",
+    "MB-TT-DiemDanh-Offline.dc.html",
+    "MB-TT-KiemTra.dc.html",
+    "MB-TT-KiemTra-Xem.dc.html",
+    "MB-TT-KetQuaHocTap.dc.html",
+    "MB-TT-KetQuaHocTap-KhongDiem.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Quản trị"
+    },
+    {
+      "id": "page-x042w5",
+      "name": "Công khai"
+    },
+    {
+      "id": "page-ljioam",
+      "name": "MObile - Người dân"
+    },
+    {
+      "id": "page-so-mb",
+      "name": "Mobile - Cán bộ"
+    }
+  ],
+  "title": "Layout web app quản trị dùng chung"
+}

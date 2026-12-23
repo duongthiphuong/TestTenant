@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Thành công</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.opt{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid #D3D9E2;border-radius:12px;background:#FFFFFF;text-align:left;cursor:pointer;color:#1A2233}
+.opt[data-on="true"]{border:2px solid #1059BE;padding:11px 15px;background:#F0F5FD}
+.opt:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.opt-ic{width:48px;height:48px;flex:none;border-radius:8px;background:#F0F5FD;color:#1059BE;display:flex;align-items:center;justify-content:center}
+.opt[data-on="true"] .opt-ic{background:#DCE8FA}
+.opt-ic.staff{background:#FDF1D2;color:#8A5A00}
+.opt[data-on="true"] .opt-ic.staff{background:#FDF1D2}
+.opt-ic.gov{background:#F1E9FB;color:#6B3FA0}
+.opt[data-on="true"] .opt-ic.gov{background:#F1E9FB}
+.radio{width:24px;height:24px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid #8792A4;display:flex;align-items:center;justify-content:center}
+.opt[data-on="true"] .radio{border-color:#1059BE}
+.opt[data-on="true"] .radio::after{content:"";width:12px;height:12px;border-radius:999px;background:#1059BE}
+.t1{font-size:18px;line-height:26px;font-weight:600}
+.t2{font-size:16px;line-height:24px;color:#5F6B7D}
+.bdg{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.tab{flex:1 1 0;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tab[data-on="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.tab:focus-visible{outline:2px solid #1059BE;outline-offset:-2px}
+.cnt{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#E4E8EE;color:#4A5568;font-size:12px;line-height:20px;font-weight:600;text-align:center}
+.tab[data-on="true"] .cnt{background:#DCE8FA;color:#0C4A9E}
+.sec{font-size:16px;line-height:24px;font-weight:600;color:#4A5568;margin:0}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; overflow: hidden; overflow-x: hidden; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<button type="button" aria-label="Nghe hướng dẫn màn này" style="position: absolute; top: 52px; right: 16px; z-index: 2; width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 1px solid #DCE8FA; background: #F0F5FD; color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button>
+<main style="flex: 1; padding: 112px 20px 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: #0A2A5C">Chọn trung tâm hoặc đơn vị</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5568">Chọn nơi bạn học hoặc làm việc, sau đó đăng nhập.</p>
+</div>
+<div role="tablist" aria-label="Loại truy cập" style="display: flex; border-bottom: 1px solid #E4E8EE; margin: 0 -20px; padding: 0 20px">
+<button type="button" role="tab" class="tab" aria-selected="{{ tTt }}" data-on="{{ tTt }}" onClick="{{ goTt }}">Trung tâm học tập</button>
+<button type="button" role="tab" class="tab" aria-selected="{{ tDv }}" data-on="{{ tDv }}" onClick="{{ goDv }}">Đơn vị quản lý</button>
+</div>
+<sc-if value="{{ isDv }}" hint-placeholder-val="{{ false }}">
+<div role="tabpanel" aria-label="Đơn vị quản trị" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5568; display: none">Vào app với vai trò cán bộ của đơn vị.</p>
+<label style="display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 16px; box-sizing: border-box; border: 1px solid #8792A4; border-radius: 8px; background: #FFFFFF; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="sr">Tìm đơn vị</span><input type="search" placeholder="Tìm kiếm" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 18px; line-height: 26px; color: #1A2233"></label>
+<div role="radiogroup" aria-label="Đơn vị quản trị" style="display: flex; flex-direction: column; gap: 12px">
+<button type="button" class="opt" role="radio" data-on="{{ on_u2 }}" aria-checked="{{ on_u2 }}" onClick="{{ pick_u2 }}">
+<span class="opt-ic gov"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 22h18"></path><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"></path><path d="M12 2 21 7H3z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">Sở Giáo dục và Đào tạo tỉnh Lạng Sơn</span><span class="t2">Theo dõi toàn tỉnh, đánh giá các trung tâm</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_u0 }}" aria-checked="{{ on_u0 }}" onClick="{{ pick_u0 }}">
+<span class="opt-ic staff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">TTHTCĐ xã Tân Lập</span><span class="t2">Quản lý lớp học, học viên, điểm danh</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_u1 }}" aria-checked="{{ on_u1 }}" onClick="{{ pick_u1 }}">
+<span class="opt-ic staff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">UBND xã Tân Lập</span><span class="t2">Theo dõi chỉ số, đối soát số liệu</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isTt }}" hint-placeholder-val="{{ true }}">
+<div role="tabpanel" aria-label="Trung tâm học tập" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5568">Trung tâm học tập cộng đồng thuộc <strong style="color: #1A2233">tỉnh Lào Cai</strong>.</p>
+<label style="display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 16px; box-sizing: border-box; border: 1px solid #8792A4; border-radius: 8px; background: #FFFFFF; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="sr">Tìm trung tâm</span><input type="search" placeholder="Tìm kiếm" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 18px; line-height: 26px; color: #1A2233"></label>
+<div role="radiogroup" aria-label="Trung tâm học tập" style="display: flex; flex-direction: column; gap: 12px">
+<button type="button" class="opt" role="radio" data-on="{{ on_c0 }}" aria-checked="{{ on_c0 }}" onClick="{{ pick_c0 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">TTHTCĐ xã Tân Lập</span><span class="t2">Nhà văn hóa trung tâm xã</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_t0 }}" aria-checked="{{ on_t0 }}" onClick="{{ pick_t0 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">Thôn Nà Pồng</span><span class="t2">Xã Tân Lập</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_t1 }}" aria-checked="{{ on_t1 }}" onClick="{{ pick_t1 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">Bản Khoang</span><span class="t2">Xã Tân Lập</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_t2 }}" aria-checked="{{ on_t2 }}" onClick="{{ pick_t2 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">Tổ dân phố 2</span><span class="t2">Phường Bắc Hà</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_c1 }}" aria-checked="{{ on_c1 }}" onClick="{{ pick_c1 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">TTHTCĐ phường Bắc Hà</span><span class="t2">Trụ sở UBND phường Bắc Hà</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_c2 }}" aria-checked="{{ on_c2 }}" onClick="{{ pick_c2 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">TTHTCĐ xã Lùng Phình</span><span class="t2">Trường Tiểu học xã Lùng Phình</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+<button type="button" class="opt" role="radio" data-on="{{ on_c3 }}" aria-checked="{{ on_c3 }}" onClick="{{ pick_c3 }}">
+<span class="opt-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start"><span class="t1">TTHTCĐ xã Bản Lầu</span><span class="t2">Nhà văn hóa thôn Bản Lầu</span></span>
+<span class="radio" aria-hidden="true"></span>
+</button>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FEF3E2; border: 1px solid #F6C98E; color: #7A3A05; font-size: 15px; line-height: 22px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex: none; margin-top: 1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>Sau khi đăng nhập sẽ <b>không đổi được</b> trung tâm hoặc đơn vị. Nếu cần đổi, hãy đăng xuất rồi chọn lại.</span></div>
+</main>
+<div style="position: sticky; bottom: 0; padding: 16px 20px 32px; background: #FFFFFF; border-top: 1px solid #E4E8EE; margin-top: 24px">
+<sc-if value="{{ picked }}" hint-placeholder-val="{{ false }}"><a href="{{ nextHref }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; box-sizing: border-box; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; background: #1059BE; color: #FFFFFF; border: 1px solid #1059BE">{{ nextLabel }}</a></sc-if><sc-if value="{{ none }}" hint-placeholder-val="{{ true }}"><span aria-disabled="true" style="display: flex; align-items: center; justify-content: center; height: 54px; box-sizing: border-box; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; background: #E4E8EE; color: #9AA4B4; border: 1px solid #E4E8EE">Tiếp tục</span></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1174}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { s: "", t: "tt" }; }
+renderVals() {
+const s = this.state.s, staff = ["u0","u1","u2"].includes(s);
+return {
+tDv: String(this.state.t === "dv"), tTt: String(this.state.t === "tt"), isDv: this.state.t === "dv", isTt: this.state.t === "tt",
+goDv: () => this.setState({ t: "dv" }), goTt: () => this.setState({ t: "tt" }),
+picked: s !== "", none: s === "",
+on_u0: String(s === "u0"), pick_u0: () => this.setState({ s: "u0" }),
+on_u1: String(s === "u1"), pick_u1: () => this.setState({ s: "u1" }),
+on_u2: String(s === "u2"), pick_u2: () => this.setState({ s: "u2" }),
+on_c0: String(s === "c0"), pick_c0: () => this.setState({ s: "c0" }),
+on_c1: String(s === "c1"), pick_c1: () => this.setState({ s: "c1" }),
+on_t0: String(s === "t0"), pick_t0: () => this.setState({ s: "t0" }),
+on_t1: String(s === "t1"), pick_t1: () => this.setState({ s: "t1" }),
+on_t2: String(s === "t2"), pick_t2: () => this.setState({ s: "t2" }),
+on_c2: String(s === "c2"), pick_c2: () => this.setState({ s: "c2" }),
+on_c3: String(s === "c3"), pick_c3: () => this.setState({ s: "c3" }),
+nextLabel: "Tiếp tục",
+nextHref: "MB-DangNhap.dc.html",
+};
+}
+}
+</script>
+</body>
+</html>

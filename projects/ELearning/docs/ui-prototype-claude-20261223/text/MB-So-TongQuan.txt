@@ -1,0 +1,36 @@
+Ứng dụng Sở GD&amp;ĐT – Tổng quan toàn tỉnh
+Sở Giáo dục và Đào tạo
+Tổng quan toàn tỉnh
+Năm học 2026–2027
+{{ r.label }}
+{{ g.label }}
+Xã đạt Trung tâm học tập số
+{{ scope }}
+{{ okN }}
+/ {{ totalN }} xã đạt
+{{ okPct }}
+Đạt {{ okN }}
+Chưa đạt {{ ngN }}
+Đạt khi có ít nhất 4/6 chỉ số, trong đó bắt buộc đạt chỉ số 3.
+{{ classes }}
+Lớp học
+{{ learners }}
+Lượt người học
+Số xã đạt theo từng chỉ số
+{{ it.no }}.
+{{ it.name }}
+{{ it.val }}
+Kết quả theo xã
+{{ sortLabel }}
+Chỉ số:
+Đạt
+Chưa đạt
+Xã {{ x.name }}
+{{ x.meta }}
+{{ x.badge }}
+{{ d.no }}
+{{ x.n }}/6
+Tổng quan
+Xã
+Lớp liên xã
+Cá nhân

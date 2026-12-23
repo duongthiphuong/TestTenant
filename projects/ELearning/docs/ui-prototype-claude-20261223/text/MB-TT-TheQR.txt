@@ -1,0 +1,27 @@
+Quản lý trung tâm – Cấp thẻ QR
+Cấp thẻ học viên QR
+Cấp thẻ có mã QR cho học viên không có điện thoại thông minh. Thẻ được quét để đăng ký học và điểm danh thay cho nhập tay.
+Xem trước thẻ
+THẺ HỌC VIÊN
+Vàng A Chứ
+27/04/1975 · Bản Khoang
+TTHTCĐ xã Tân Lập · HV-00188
+Học viên không có smartphone (42)
+Chọn tất cả chưa có thẻ
+Vàng A Chứ
+27/04/1975 · Bản Khoang
+Chưa có thẻ
+Giàng Thị Dua
+03/09/2001 · Thôn Lũng Pô
+Chưa có thẻ
+Lò Văn Pằn
+13/11/1958 · Thôn Nà Lốc
+Chưa có thẻ
+Sùng Thị Mỷ
+11/08/1980 · Bản Khoang
+Chưa có thẻ
+Hầu A Lử
+13/09/1966 · Thôn Phìn Chư
+Đã cấp 05/11
+Tải PDF
+{{ printLabel }}

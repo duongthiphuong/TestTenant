@@ -1,0 +1,34 @@
+Ứng dụng Sở GD&amp;ĐT – Chi tiết xã
+Xã Tân Lập
+Năm học
+{{ yearLabel }}
+Năm học {{ y.label }}
+Vùng thấp · Nhóm 2 · {{ statusNote }}
+{{ badge }}
+{{ n }}/6
+chỉ số đạt
+Điều kiện công nhận
+{{ c1Mark }}
+Đạt ít nhất 4/6 chỉ số
+{{ c2Mark }}
+Chỉ số 3 (mức tăng lượt người học) bắt buộc đạt
+{{ k1 }}
+Lớp học
+{{ k2 }}
+Lượt người học
+{{ k3 }}
+Điểm học tập
+Kết quả 6 chỉ số
+So với tiêu chí xã nhóm 2 — Thông tư 42/2026/TT-BGDĐT. Vạch trên thanh: ngưỡng nhóm 1, 2, 3 (N1–N3); vạch đậm là nhóm của xã.
+{{ d.no }}
+{{ d.name }}
+{{ d.badge }}
+Tiêu chí
+{{ d.crit }}
+Kết quả
+{{ d.res }}
+{{ t.v }}
+{{ t.g }}
+Minh chứng:
+{{ d.ev }}
+{{ d.gap }}

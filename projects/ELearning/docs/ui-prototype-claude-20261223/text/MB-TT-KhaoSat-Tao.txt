@@ -1,0 +1,59 @@
+Tạo đợt khảo sát
+Tạo đợt khảo sát
+Thông tin chung
+Tên đợt khảo sát
+*
+Lời giới thiệu
+Trung tâm muốn biết bà con cần học gì để mở lớp phù hợp. Khảo sát mất khoảng 2 phút.
+Hiện ở đầu phiếu khảo sát của người dân
+Ngày mở
+*
+Ngày đóng
+*
+Đơn vị trả lời
+*
+Mỗi hộ 1 phiếu
+Mỗi người 1 phiếu
+Phạm vi
+*
+Tất cả thôn/bản/tổ (6)
+Câu hỏi (4)
+Câu 1
+Chọn nhiều
+Thêm lựa chọn
+Số lựa chọn tối đa
+Bắt buộc trả lời
+Câu 2
+Chọn một
+Thêm lựa chọn
+Bắt buộc trả lời
+Câu 3
+Chọn một
+Thêm lựa chọn
+Bắt buộc trả lời
+Câu 4
+Trả lời ngắn
+Người dân nhập câu trả lời ngắn
+Bắt buộc trả lời
+Câu 5
+Chọn một
+Thêm lựa chọn
+Bắt buộc trả lời
+Thêm câu hỏi
+Gửi tới người dân
+Thông báo trên ứng dụng người dân
+Người dân làm khảo sát ngay trên điện thoại
+Giao cán bộ thôn/bản/tổ nhập hộ
+Cho hộ không có điện thoại thông minh
+Sau khi mở, không sửa được câu hỏi. Có thể gia hạn ngày đóng.
+Lưu nháp
+Mở khảo sát
+Chọn loại câu hỏi
+Chọn một
+Người dân chọn 1 đáp án
+Chọn nhiều
+Chọn nhiều đáp án, có thể giới hạn số lượng
+Đánh giá
+Chấm từ 1 đến 5 sao
+Trả lời ngắn
+Người dân nhập chữ hoặc đọc bằng giọng nói

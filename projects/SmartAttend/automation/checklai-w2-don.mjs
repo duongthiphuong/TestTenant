@@ -1,0 +1,30 @@
+﻿import fs from 'fs';
+import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { STATE, DEVICES, openSim, deviceUsers, studentList, pickSchool } from './checklai-w2-lib.mjs';
+const hs = JSON.parse(fs.readFileSync(STATE,'utf8'));
+const s = await open('cl-w2-don');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1600,height:1000});
+page.on('dialog', d => d.accept());
+await login(page, loadCred()); await pickSchool(page);
+const t = await openSim(s.browser); t.on('dialog', d => d.accept());
+const read = async (tag) => { for (const [sn,n] of DEVICES) { const a = await deviceUsers(t,n,'CL1223',`${s.evid}/${tag}-${sn}.png`); console.log(tag, n, a.total, JSON.stringify(a.rows)); } };
+await read('TRUOC');
+for (const code of [hs.A.code, hs.B.code]) {
+  console.log('web', await studentList(page, code));
+  const from = api.length;
+  await page.locator('.ant-table-tbody tr').filter({hasText:code}).locator('button[aria-label="Xóa học sinh"]').click();
+  await page.waitForTimeout(1500);
+  const box = page.locator('.ant-popover:visible, .ant-modal-content:visible').last();
+  console.log('confirm:', await box.innerText());
+  await box.locator('button').last().click();
+  await page.waitForTimeout(5000);
+  console.log(new Date().toISOString(), api.slice(from).filter(a=>a.method!=='GET').map(a=>`${a.method} ${a.status} ${a.url.split('/api/')[1]} ${a.body.slice(0,200)}`).join('\n'));
+  console.log('sau xóa', code, await studentList(page, code));
+}
+await shot('web-sau-xoa');
+await page.waitForTimeout(150000);
+await read('SAU150s');
+await page.goto(`${BASE}/khai-bao/chua-anh-xa`); await page.waitForTimeout(8000);
+console.log('CHUA_ANH_XA', await page.locator('.ant-table-tbody tr').allInnerTexts()); await shot('chua-anh-xa');
+console.log(s.out); await s.browser.close();

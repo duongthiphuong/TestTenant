@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trang công khai của Sở – Trang chủ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.sr{position:absolute;left:-9999px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav a{display:flex;align-items:center;height:56px;padding:0 4px;box-sizing:border-box;text-decoration:none;font-size:16px;line-height:24px;white-space:nowrap;color:#CDDFF8;border-bottom:3px solid transparent;font-weight:500}
+.nav a:hover{color:#FFFFFF}
+.nav a[aria-current]{color:#FFFFFF;border-bottom-color:#FFFFFF;font-weight:600}
+.over{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.h2{margin:0;font-size:32px;line-height:42px;font-weight:700;letter-spacing:-.32px;color:#0A2A5C}
+.more{display:inline-flex;align-items:center;gap:4px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.pic{background:#DCE8FA;color:#0C4A9E;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:500}
+.meta{font-size:14px;line-height:20px;color:#5F6B7D;font-variant-numeric:tabular-nums}
+/* HeroSlider */
+.hero{position:relative;background:#F5F7FA;color:#1A2233;border-bottom:1px solid #E4E8EE}
+.hero-slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:560px}
+.hero-l{background:#0A2A5C;padding:40px;box-sizing:border-box;display:flex;min-width:0}
+.hero-img{position:relative;flex:1;min-width:0;border-radius:16px;overflow:hidden;background:#2C4C7C;color:#CDDFF8;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:500}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px;padding-top:20px;border-top:1px solid #E4E8EE}
+.hero-ctl{display:flex;gap:8px}
+.hero-arr{width:44px;height:44px;box-sizing:border-box;border-radius:999px;border:1px solid #8792A4;background:#FFFFFF;color:#0A2A5C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hero-arr:hover{border-color:#1059BE;background:#F0F5FD;color:#1059BE}
+.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.hero-count{font-size:16px;line-height:24px;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.hero-count b{color:#0A2A5C;font-weight:700;font-size:20px}
+.hero-r{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px max(32px,calc((100vw - 1200px) / 2 + 32px)) 40px 64px;box-sizing:border-box}
+.hero-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#DCE8FA;color:#0C4A9E;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.hero-title{margin:0;font-size:40px;line-height:52px;font-weight:700;letter-spacing:-.4px;color:#0A2A5C;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.hero-lead{margin:0;font-size:18px;line-height:28px;font-weight:400;color:#4A5568}
+.hero-act{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;box-sizing:border-box;border-radius:8px;background:#1059BE;color:#FFFFFF;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;white-space:nowrap}
+
+.hero-cta:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;box-sizing:border-box;border-radius:999px;background:#E4E8EE;color:#4A5568;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
+.btn-accent{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:8px;border:1px solid #1059BE;background:#1059BE;color:#FFFFFF;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;white-space:nowrap}
+
+.hero-bar{position:absolute;left:0;right:0;bottom:0}
+.htabs{display:flex;align-items:stretch;gap:24px}
+.htab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px 0 28px;border:0;background:none;color:#5F6B7D;text-align:left;cursor:pointer;position:relative}
+.htab::before{content:"";height:3px;border-radius:2px;background:#CDDFF8}
+.htab[data-on="true"]{color:#0A2A5C}
+.htab[data-on="true"]::before{background:#1059BE}
+.htab:hover{color:#0A2A5C}
+.htab-t{font-size:16px;line-height:24px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbtn{width:48px;height:48px;flex:none;box-sizing:border-box;border-radius:999px;border:1px solid #D3D9E2;background:#FFFFFF;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+.htab:focus-visible,.hbtn:focus-visible,.btn-accent:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+/* stats */
+.stat{position:relative;padding:28px 24px;display:flex;flex-direction:column;gap:4px}
+.stat+.stat{border-left:1px solid #E4E8EE}
+.stat-n{font-size:32px;line-height:40px;font-weight:700;color:#0A2A5C;font-variant-numeric:tabular-nums}
+/* tag filter */
+.tag{display:inline-flex;align-items:center;height:32px;padding:0 12px;box-sizing:border-box;border-radius:999px;border:1px solid #D3D9E2;background:#FFFFFF;color:#4A5568;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap}
+.tag[aria-pressed="true"]{background:#DCE8FA;border-color:#DCE8FA;color:#0C4A9E;font-weight:600}
+.card{background:#FFFFFF;border:1px solid #E4E8EE;border-radius:12px;overflow:hidden}
+.clamp2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ttl a{color:#1A2233;text-decoration:none}.ttl a:hover{color:#1059BE}
+.ind{display:flex;gap:16px;padding:20px;background:#FFFFFF;border:1px solid #DCE8FA;border-radius:12px}
+.ind-ic{width:48px;height:48px;flex:none;border-radius:8px;background:#F0F5FD;color:#1059BE;display:flex;align-items:center;justify-content:center}
+.field{height:40px;box-sizing:border-box;border:1px solid #D3D9E2;border-radius:8px;background:#FFFFFF;display:flex;align-items:center;gap:8px;padding:0 12px;color:#5F6B7D}
+.field input,.field select{border:0;outline:0;background:transparent;font-size:14px;line-height:20px;color:#1A2233;flex:1;min-width:0;height:100%}
+.field:focus-within{border-color:#1059BE;box-shadow:0 0 0 3px #DCE8FA}
+.doc{display:grid;grid-template-columns:160px minmax(0,1fr) 112px 40px;gap:16px;align-items:center;padding:16px 20px;border-top:1px solid #E4E8EE}
+.nav-arrow{width:48px;height:48px;box-sizing:border-box;border-radius:999px;border:1px solid #D3D9E2;background:#FFFFFF;box-shadow:0 4px 8px -4px rgba(16,24,40,.12);color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.nav-arrow:hover{border-color:#1059BE;color:#1059BE;background:#F0F5FD}
+.nav-arrow:disabled{color:#9AA4B4;border-color:#E4E8EE;background:#FFFFFF;cursor:default}
+.nav-arrow:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.ib{width:40px;height:40px;box-sizing:border-box;border-radius:8px;border:0;background:transparent;color:#4A5568;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-width: 0; background: #FFFFFF">
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung chính</a>
+
+<!-- HEADER -->
+<header style="background: #0A2A5C; color: #FFFFFF">
+<div style="border-bottom: 1px solid rgba(205, 223, 248, 0.2)">
+<div class="wrap" style="min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; line-height: 20px; color: #CDDFF8">
+<span>Cổng thông tin các Trung tâm học tập cộng đồng toàn tỉnh</span>
+<a href="CK-DangNhap.dc.html" style="display: inline-flex; align-items: center; gap: 6px; color: #FFFFFF; font-weight: 500; text-decoration: none; padding: 6px 4px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg><span>Đăng nhập</span></a>
+</div>
+</div>
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="CK-So-TrangChu.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; color: #FFFFFF; text-decoration: none">
+<span style="width: 52px; height: 52px; flex: none; box-sizing: border-box; padding: 4px; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="/_blob/d114239186b3c91b7c522cab65cfa81e" alt="" style="width: 100%; height: 100%; object-fit: contain"></span>
+<span style="display: flex; flex-direction: column"><span class="over" style="color: #CDDFF8">Sở Giáo dục và Đào tạo</span><span style="font-size: 20px; line-height: 28px; font-weight: 700">Học tập cộng đồng</span></span>
+</a>
+<div style="display: flex; align-items: center; gap: 20px">
+<nav class="nav" aria-label="Điều hướng chính" style="display: flex; align-items: center; gap: 0 28px">
+<a href="CK-So-TrangChu.dc.html" aria-current="page">Trang chủ</a>
+<a href="#gioi-thieu">Giới thiệu</a>
+<a href="#trung-tam">Các trung tâm</a>
+<a href="#khoa-hoc">Khóa học</a>
+<a href="#tai-lieu">Tài liệu</a>
+<a href="#tin-tuc">Tin tức</a>
+<a href="#van-ban">Văn bản</a>
+<a href="#lien-he" style="display: none">Liên hệ</a>
+</nav>
+<button type="button" class="hbtn" aria-label="Tìm kiếm" style="width: 40px; height: 40px; background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.48)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+</div>
+</div>
+</header>
+
+<main id="noi-dung">
+<h1 class="sr">Cổng thông tin các Trung tâm học tập cộng đồng – Sở Giáo dục và Đào tạo</h1>
+
+<!-- HERO SLIDER -->
+<section class="hero" aria-roledescription="carousel" aria-label="Tin nổi bật">
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 trên 3">
+<div class="hero-l"><div class="hero-img"><img src="/_blob/a7ee79c7f10423717c0f448616b0b9a8" alt="Tranh minh họa Bình dân học vụ số: đoàn viên hướng dẫn người cao tuổi dùng điện thoại và máy tính">
+</div></div>
+<div class="hero-r">
+<div class="hero-meta"><span class="hero-chip">Sự kiện</span><time class="meta">15/12/2026</time></div>
+<h2 class="hero-title">Tổng kết năm học 2025–2026: 42 xã đạt Trung tâm học tập số</h2>
+<p class="hero-lead">Sở biểu dương 18 trung tâm học tập cộng đồng có mức tăng lượt người học cao nhất toàn tỉnh.</p>
+<div class="hero-act"><a class="hero-cta" href="CK-TinChiTiet.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>Đọc bài viết</a><span class="hero-pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>5 phút đọc</span></div>
+<div class="hero-nav"><span class="hero-count" aria-hidden="true"><b>01</b> / 03</span><div class="hero-ctl"><button type="button" class="hero-arr" aria-label="Tin trước" onClick="{{ prev }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="hero-arr" aria-label="Tin tiếp theo" onClick="{{ next }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></button></div></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 trên 3">
+<div class="hero-l"><div class="hero-img" data-picture-slot="">Ảnh: Hội nghị tập huấn
+</div></div>
+<div class="hero-r">
+<div class="hero-meta"><span class="hero-chip">Chỉ đạo điều hành</span><time class="meta">08/12/2026</time></div>
+<h2 class="hero-title">Triển khai Thông tư 42/2026/TT-BGDĐT đến các trung tâm học tập cộng đồng</h2>
+<p class="hero-lead">Tập huấn cho cán bộ xã và trung tâm về sáu chỉ số Trung tâm học tập số và cách chuẩn bị hồ sơ minh chứng.</p>
+<div class="hero-act"><a class="hero-cta" href="CK-TinChiTiet.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>Đọc bài viết</a><span class="hero-pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>4 phút đọc</span></div>
+<div class="hero-nav"><span class="hero-count" aria-hidden="true"><b>02</b> / 03</span><div class="hero-ctl"><button type="button" class="hero-arr" aria-label="Tin trước" onClick="{{ prev }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="hero-arr" aria-label="Tin tiếp theo" onClick="{{ next }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></button></div></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 trên 3">
+<div class="hero-l"><div class="hero-img" data-picture-slot="">Ảnh: Ngày hội học tập
+</div></div>
+<div class="hero-r">
+<div class="hero-meta"><span class="hero-chip">Gương học tập</span><time class="meta">01/12/2026</time></div>
+<h2 class="hero-title">Ngày hội học tập suốt đời: lan tỏa tinh thần học tập ở vùng cao</h2>
+<p class="hero-lead">Hơn 3.000 người dân tham gia các hoạt động đọc sách, tin học và chuyển đổi số tại 26 trung tâm.</p>
+<div class="hero-act"><a class="hero-cta" href="CK-TinChiTiet.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>Đọc bài viết</a><span class="hero-pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>3 phút đọc</span></div>
+<div class="hero-nav"><span class="hero-count" aria-hidden="true"><b>03</b> / 03</span><div class="hero-ctl"><button type="button" class="hero-arr" aria-label="Tin trước" onClick="{{ prev }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" class="hero-arr" aria-label="Tin tiếp theo" onClick="{{ next }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></button></div></div>
+</div>
+</div>
+</sc-if>
+
+<div class="hero-bar" style="display: none">
+<div class="wrap" style="display: flex; align-items: flex-end; gap: 40px">
+<div class="htabs" role="tablist" aria-label="Chọn tin" style="flex: 1; min-width: 0">
+<button type="button" class="htab" role="tab" data-on="{{ on0 }}" aria-selected="{{ on0 }}" onClick="{{ go0 }}"><span class="meta" style="color: inherit">01</span><span class="htab-t">Tổng kết năm học 2025–2026</span></button>
+<button type="button" class="htab" role="tab" data-on="{{ on1 }}" aria-selected="{{ on1 }}" onClick="{{ go1 }}"><span class="meta" style="color: inherit">02</span><span class="htab-t">Triển khai Thông tư 42/2026</span></button>
+<button type="button" class="htab" role="tab" data-on="{{ on2 }}" aria-selected="{{ on2 }}" onClick="{{ go2 }}"><span class="meta" style="color: inherit">03</span><span class="htab-t">Ngày hội học tập suốt đời</span></button>
+</div>
+<div style="display: flex; gap: 8px; padding-bottom: 24px">
+<button type="button" class="hbtn" aria-label="{{ playLabel }}" onClick="{{ togglePlay }}" style="display: none">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M9 5v14M15 5v14"></path></svg></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M7 5l12 7-12 7z"></path></svg></sc-if>
+</button>
+<button type="button" class="hbtn" aria-label="Tin trước" onClick="{{ prev }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" class="hbtn" aria-label="Tin tiếp theo" onClick="{{ next }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section aria-label="Số liệu toàn tỉnh" style="border-bottom: 1px solid #E4E8EE">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div class="stat"><span class="stat-n">128</span><span style="font-size: 16px; line-height: 24px; color: #4A5568">Trung tâm học tập cộng đồng</span></div>
+<div class="stat"><span class="stat-n">42</span><span style="font-size: 16px; line-height: 24px; color: #4A5568">Xã đạt Trung tâm học tập số</span></div>
+<div class="stat"><span class="stat-n">36.540</span><span style="font-size: 16px; line-height: 24px; color: #4A5568">Lượt người học năm 2026</span></div>
+<div class="stat"><span class="stat-n">68%</span><span style="font-size: 16px; line-height: 24px; color: #4A5568">Tài liệu học tập đã số hóa</span></div>
+</div>
+</section>
+
+<!-- NEWS -->
+<section id="tin-tuc" aria-labelledby="tt-h" style="background: #F5F7FA; padding: 72px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 id="tt-h" class="h2">Tin tức – Sự kiện</h2>
+<a class="more" href="CK-TinTuc.dc.html">Xem tất cả tin<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+<div role="group" aria-label="Lọc theo chuyên mục" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="tag" aria-pressed="true">Tất cả</button>
+<button type="button" class="tag" aria-pressed="false">Chỉ đạo điều hành</button>
+<button type="button" class="tag" aria-pressed="false">Hoạt động các trung tâm</button>
+<button type="button" class="tag" aria-pressed="false">Gương học tập</button>
+<button type="button" class="tag" aria-pressed="false">Thông báo</button>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: stretch">
+<article class="card" style="display: flex; flex-direction: column">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh tin chính</div>
+<div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="badge" style="background: #DCE8FA; color: #0C4A9E">Hoạt động các trung tâm</span><time class="meta">17/12/2026</time></div>
+<h3 class="ttl" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700"><a href="CK-TinChiTiet.dc.html">Xã Tân Lập đưa lớp học kết hợp về tận điểm học tập thôn/bản/tổ</a></h3>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Trung tâm kết nối 6 điểm học tập vào cùng một buổi học, giúp người dân vùng xa theo học mà không phải di chuyển xuống trung tâm xã.</p>
+</div>
+</article>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<article class="card" style="flex: 1; display: flex; gap: 16px; padding: 16px">
+<div data-picture-slot="" class="pic" style="width: 160px; flex: none; border-radius: 8px">Ảnh</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="badge" style="background: #FEF3E2; color: #A64B06">Thông báo</span><time class="meta">16/12/2026</time></div>
+<h3 class="ttl" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600"><a href="CK-TinChiTiet.dc.html">Hạn cập nhật dân số 15–60 tuổi năm học 2026–2027</a></h3>
+</div>
+</article>
+<article class="card" style="flex: 1; display: flex; gap: 16px; padding: 16px">
+<div data-picture-slot="" class="pic" style="width: 160px; flex: none; border-radius: 8px">Ảnh</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="badge" style="background: #DCE8FA; color: #0C4A9E">Chỉ đạo điều hành</span><time class="meta">12/12/2026</time></div>
+<h3 class="ttl" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600"><a href="CK-TinChiTiet.dc.html">Kế hoạch số hóa tài liệu học tập tại các trung tâm năm 2027</a></h3>
+</div>
+</article>
+<article class="card" style="flex: 1; display: flex; gap: 16px; padding: 16px">
+<div data-picture-slot="" class="pic" style="width: 160px; flex: none; border-radius: 8px">Ảnh</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="badge" style="background: #E5F4EC; color: #0E7A4F">Gương học tập</span><time class="meta">10/12/2026</time></div>
+<h3 class="ttl" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600"><a href="CK-TinChiTiet.dc.html">Bà Giàng Thị Dua: học chữ ở tuổi 52 để tự đọc hướng dẫn trồng chè</a></h3>
+</div>
+</article>
+<article class="card" style="flex: 1; display: flex; gap: 16px; padding: 16px">
+<div data-picture-slot="" class="pic" style="width: 160px; flex: none; border-radius: 8px">Ảnh</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="badge" style="background: #DCE8FA; color: #0C4A9E">Hoạt động các trung tâm</span><time class="meta">05/12/2026</time></div>
+<h3 class="ttl" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600"><a href="CK-TinChiTiet.dc.html">Phường Bắc Hà ra mắt góc tự học tin học cho người cao tuổi</a></h3>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="gioi-thieu" aria-labelledby="gt-h" style="padding: 72px 0; background: #FFFFFF">
+<div class="wrap" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span class="over" style="color: #0D7F79; display: none">Giới thiệu</span>
+<h2 id="gt-h" class="h2" style="margin-top: -12px">Trung tâm học tập cộng đồng</h2>
+<p style="margin: 0; font-size: 18px; line-height: 26px; color: #1A2233">Mỗi xã, phường có một trung tâm học tập cộng đồng, là nơi người dân học chữ, học nghề, cập nhật kiến thức và kỹ năng ngay tại nơi mình sống.</p>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Trung tâm do Ủy ban nhân dân xã quản lý, Sở Giáo dục và Đào tạo hướng dẫn chuyên môn. Các lớp được tổ chức tại trung tâm và các điểm học tập ở thôn/bản/tổ, theo hình thức trực tiếp, trực tuyến hoặc kết hợp.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #0E7A4F; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Xóa mù chữ và giáo dục sau biết chữ</li>
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #0E7A4F; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Chuyển giao kỹ thuật sản xuất, học nghề ngắn hạn</li>
+<li style="display: flex; gap: 12px; font-size: 16px; line-height: 24px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #0E7A4F; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Kỹ năng số, pháp luật, sức khỏe và văn hóa</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<h3 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0A2A5C">Sáu chỉ số Trung tâm học tập số</h3>
+<span class="meta">Thông tư 42/2026/TT-BGDĐT</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div class="ind"><span class="ind-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Quản lý trung tâm bằng phần mềm</strong><span style="font-size: 14px; line-height: 22px; color: #4A5568">Theo dõi, lưu trữ và cập nhật hồ sơ trung tâm</span></div></div>
+<div class="ind"><span class="ind-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><path d="M16 11h5M18.5 8.5v5"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Hỗ trợ học trực tiếp và trực tuyến</strong><span style="font-size: 14px; line-height: 22px; color: #4A5568">Giới thiệu lớp, hỗ trợ tham gia và theo dõi việc học</span></div></div>
+<div class="ind"><span class="ind-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Mức tăng lượt người học</strong><span style="font-size: 14px; line-height: 22px; color: #4A5568">Đo lường tỷ lệ gia tăng số lượt người học các chương trình giáo dục thường xuyên</span></div></div>
+<div class="ind"><span class="ind-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Công khai thông tin khóa học số</strong><span style="font-size: 14px; line-height: 22px; color: #4A5568">Đăng thông tin khóa học trên nền tảng số, lưu danh sách khóa trong năm</span></div></div>
+<div class="ind"><span class="ind-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M9 14l2 2 4-4"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Tỷ lệ tài liệu học tập được số hóa</strong><span style="font-size: 14px; line-height: 22px; color: #4A5568">Phần tài liệu đã chuyển sang dạng số và lưu trên nền tảng</span></div></div>
+<div class="ind"><span class="ind-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect x="2" y="5" width="14" height="12" rx="2"></rect><path d="m16 10 6-3v10l-6-3"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Tỷ lệ lớp học trực tuyến hoặc kết hợp</strong><span style="font-size: 14px; line-height: 22px; color: #4A5568">Phần lớp học trong năm tổ chức qua mạng hoặc kết hợp</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CENTERS -->
+<section id="trung-tam" aria-labelledby="tt2-h" style="padding: 72px 0; background: #F0F5FD; border-top: 1px solid #DCE8FA; border-bottom: 1px solid #DCE8FA">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="tt2-h" class="h2">Các trung tâm học tập cộng đồng</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Tìm trung tâm ở xã, phường của bạn để xem giới thiệu, tin tức và lớp đang mở.</p>
+</div>
+<a class="more" href="#trung-tam">Xem tất cả trung tâm<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<article class="card" style="display: flex; flex-direction: column">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh trung tâm</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #E5F4EC; color: #0E7A4F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M20 6 9 17l-5-5"></path></svg>Đạt Trung tâm học tập số</span>
+<h3 class="ttl" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600"><a href="CK-GioiThieu.dc.html">TTHTCĐ xã Tân Lập</a></h3>
+<span style="display: flex; gap: 8px; font-size: 14px; line-height: 22px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Nhà văn hóa trung tâm xã Tân Lập</span>
+<div style="display: flex; gap: 16px; padding-top: 12px; margin-top: auto; border-top: 1px solid #E4E8EE; font-size: 14px; line-height: 20px; color: #4A5568"><span><strong style="color: #1A2233">8</strong> điểm học tập</span><span><strong style="color: #1A2233">1.240</strong> lượt học năm 2026</span></div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh trung tâm</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #E5F4EC; color: #0E7A4F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M20 6 9 17l-5-5"></path></svg>Đạt Trung tâm học tập số</span>
+<h3 class="ttl" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600"><a href="CK-GioiThieu.dc.html">TTHTCĐ phường Bắc Hà</a></h3>
+<span style="display: flex; gap: 8px; font-size: 14px; line-height: 22px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Trụ sở UBND phường Bắc Hà</span>
+<div style="display: flex; gap: 16px; padding-top: 12px; margin-top: auto; border-top: 1px solid #E4E8EE; font-size: 14px; line-height: 20px; color: #4A5568"><span><strong style="color: #1A2233">5</strong> điểm học tập</span><span><strong style="color: #1A2233">1.876</strong> lượt học năm 2026</span></div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh trung tâm</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #E4F2FB; color: #0B65A0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Đang xây dựng</span>
+<h3 class="ttl" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600"><a href="CK-GioiThieu.dc.html">TTHTCĐ xã Lùng Phình</a></h3>
+<span style="display: flex; gap: 8px; font-size: 14px; line-height: 22px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Trường Tiểu học xã Lùng Phình</span>
+<div style="display: flex; gap: 16px; padding-top: 12px; margin-top: auto; border-top: 1px solid #E4E8EE; font-size: 14px; line-height: 20px; color: #4A5568"><span><strong style="color: #1A2233">11</strong> điểm học tập</span><span><strong style="color: #1A2233">964</strong> lượt học năm 2026</span></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- COURSES -->
+<section id="khoa-hoc" aria-labelledby="kh-h" style="padding: 72px 0; background: #FFFFFF; border-bottom: 1px solid #E4E8EE">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="kh-h" class="h2">Khóa học đang mở trên toàn tỉnh</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Các khóa do trung tâm học tập cộng đồng tổ chức. Chọn lớp gần bạn và đăng ký tại trung tâm nơi bạn sống.</p>
+</div>
+
+</div>
+<div role="group" aria-label="Lọc theo lĩnh vực" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="tag" aria-pressed="true">Tất cả</button>
+<button type="button" class="tag" aria-pressed="false">Xóa mù chữ</button>
+<button type="button" class="tag" aria-pressed="false">Tin học, kỹ năng số</button>
+<button type="button" class="tag" aria-pressed="false">Nông nghiệp</button>
+<button type="button" class="tag" aria-pressed="false">Nghề ngắn hạn</button>
+<button type="button" class="tag" aria-pressed="false">Pháp luật, sức khỏe</button>
+</div>
+<div style="position: relative">
+<button type="button" class="nav-arrow" style="position: absolute; left: -24px; top: 50%; transform: translateY(-50%); z-index: 1" aria-label="Khóa học trước" disabled=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" class="nav-arrow" style="position: absolute; right: -24px; top: 50%; transform: translateY(-50%); z-index: 1" aria-label="Khóa học tiếp theo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<article class="card" style="display: flex; flex-direction: column; border-color: #DCE8FA">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh lớp Tin học</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="badge" style="background: #DDF2F0; color: #0A6B66">Tin học ứng dụng</span><span class="badge" style="background: #EEF1F5; color: #4A5568">Trực tiếp</span></div>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="CK-KhoaHoc-ChiTiet.dc.html">Tin học cơ bản cho người lớn tuổi</a></h3>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4A5568">
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">12 buổi</span></span>
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Người từ 50 tuổi trở lên</span></span>
+</div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column; border-color: #DCE8FA">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh lớp Xóa mù chữ</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="badge" style="background: #DDF2F0; color: #0A6B66">Xóa mù chữ</span><span class="badge" style="background: #EEF1F5; color: #4A5568">Trực tiếp</span></div>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="CK-KhoaHoc-ChiTiet.dc.html">Xóa mù chữ giai đoạn 1 cho người dân tộc thiểu số</a></h3>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4A5568">
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">90 buổi</span></span>
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Người từ 15 tuổi chưa biết chữ</span></span>
+</div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column; border-color: #DCE8FA">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh lớp Nông nghiệp</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="badge" style="background: #DDF2F0; color: #0A6B66">Nông nghiệp</span><span class="badge" style="background: #EEF1F5; color: #4A5568">Kết hợp</span></div>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="CK-KhoaHoc-ChiTiet.dc.html">Kỹ thuật trồng chè an toàn theo hướng hữu cơ</a></h3>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4A5568">
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">8 buổi</span></span>
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Hộ trồng chè trong xã</span></span>
+</div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column; border-color: #DCE8FA">
+<div data-picture-slot="" class="pic" style="aspect-ratio: 16 / 9">Ảnh lớp Kỹ năng số</div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="badge" style="background: #DDF2F0; color: #0A6B66">Kỹ năng số</span><span class="badge" style="background: #EEF1F5; color: #4A5568">Trực tuyến</span></div>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="CK-KhoaHoc-ChiTiet.dc.html">Sử dụng dịch vụ công trực tuyến trên điện thoại</a></h3>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4A5568">
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">4 buổi</span></span>
+<span style="display: flex; gap: 8px; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 3px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Người dùng điện thoại thông minh</span></span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LEARNING MATERIALS -->
+<section id="tai-lieu" aria-labelledby="tl-h" style="padding: 72px 0; background: #F5F7FA; border-bottom: 1px solid #E4E8EE">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="tl-h" class="h2">Tài liệu học tập</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Tài liệu số do các trung tâm biên soạn. Người dân xem và tải về miễn phí.</p>
+</div>
+<a class="more" href="#tai-lieu">Xem tất cả tài liệu<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<article class="card" style="display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16 / 9; background: #DCE8FA; color: #0C4A9E; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 40px; height: 40px"><rect x="2" y="5" width="14" height="12" rx="2"></rect><path d="m16 10 6-3v10l-6-3"></path></svg><span class="badge" style="position: absolute; left: 12px; top: 12px; background: #FFFFFF; color: #0C4A9E">Video</span><span class="badge" style="position: absolute; right: 12px; bottom: 12px; background: rgba(10, 42, 92, 0.78); color: #FFFFFF">12 phút</span></div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #DDF2F0; color: #0A6B66">Kỹ năng số</span>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="#tai-lieu">Hướng dẫn cài đặt và sử dụng ứng dụng VNeID</a></h3>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E4E8EE; display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="meta" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">TTHTCĐ phường Bắc Hà</span><span class="meta" style="display: inline-flex; align-items: center; gap: 4px; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>2.310</span></div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16 / 9; background: #FEF3E2; color: #A64B06; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 40px; height: 40px"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg><span class="badge" style="position: absolute; left: 12px; top: 12px; background: #FFFFFF; color: #A64B06">PDF</span><span class="badge" style="position: absolute; right: 12px; bottom: 12px; background: rgba(10, 42, 92, 0.78); color: #FFFFFF">36 trang</span></div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #DDF2F0; color: #0A6B66">Nông nghiệp</span>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="#tai-lieu">Sổ tay kỹ thuật trồng chè an toàn theo hướng hữu cơ</a></h3>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E4E8EE; display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="meta" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">TTHTCĐ xã Tân Lập</span><span class="meta" style="display: inline-flex; align-items: center; gap: 4px; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>1.482</span></div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16 / 9; background: #DDF2F0; color: #0A6B66; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 40px; height: 40px"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M12 16v4M8 20h8M10 7.5l4 2.5-4 2.5z"></path></svg><span class="badge" style="position: absolute; left: 12px; top: 12px; background: #FFFFFF; color: #0A6B66">Bài giảng điện tử</span><span class="badge" style="position: absolute; right: 12px; bottom: 12px; background: rgba(10, 42, 92, 0.78); color: #FFFFFF">8 bài</span></div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #DDF2F0; color: #0A6B66">Tin học</span>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="#tai-lieu">Tin học cơ bản: làm quen với máy tính và Internet</a></h3>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E4E8EE; display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="meta" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Sở Giáo dục và Đào tạo</span><span class="meta" style="display: inline-flex; align-items: center; gap: 4px; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>3.064</span></div>
+</div>
+</article>
+<article class="card" style="display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16 / 9; background: #F1E9FB; color: #6B3FA0; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 40px; height: 40px"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"></path></svg><span class="badge" style="position: absolute; left: 12px; top: 12px; background: #FFFFFF; color: #6B3FA0">Âm thanh</span><span class="badge" style="position: absolute; right: 12px; bottom: 12px; background: rgba(10, 42, 92, 0.78); color: #FFFFFF">24 bài</span></div>
+<div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span class="badge" style="align-self: flex-start; background: #DDF2F0; color: #0A6B66">Xóa mù chữ</span>
+<h3 class="ttl clamp2" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; min-height: 52px"><a href="#tai-lieu">Bài đọc mẫu xóa mù chữ song ngữ Việt – Mông</a></h3>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E4E8EE; display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="meta" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">TTHTCĐ xã Lùng Phình</span><span class="meta" style="display: inline-flex; align-items: center; gap: 4px; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>876</span></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- DOCUMENTS -->
+<section id="van-ban" aria-labelledby="vb-h" style="padding: 72px 0; background: #FFFFFF">
+<div class="wrap" style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 id="vb-h" class="h2">Văn bản chỉ đạo, hướng dẫn</h2>
+<a class="more" href="#van-ban">Xem tất cả văn bản<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+<div class="card">
+<div class="doc" style="border-top: 0; background: #F5F7FA; padding-top: 12px; padding-bottom: 12px; font-size: 14px; line-height: 20px; font-weight: 600; color: #4A5568"><span>Số, ký hiệu</span><span>Trích yếu</span><span>Ban hành</span><span class="sr">Tải về</span></div>
+<div class="doc"><span style="font-size: 14px; line-height: 20px; font-weight: 600">42/2026/TT-BGDĐT</span><a href="#van-ban" style="font-size: 16px; line-height: 24px; color: #1A2233; text-decoration: none">Thông tư quy định tiêu chí đánh giá phát triển giáo dục cấp xã, gồm chỉ số Trung tâm học tập số</a><span class="meta">2026</span><button type="button" class="ib" aria-label="Tải văn bản 42/2026/TT-BGDĐT"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button></div>
+<div class="doc"><span style="font-size: 14px; line-height: 20px; font-weight: 600">[Số]/KH-SGDĐT</span><a href="#van-ban" style="font-size: 16px; line-height: 24px; color: #1A2233; text-decoration: none">Kế hoạch triển khai Trung tâm học tập số tại các xã, phường năm 2027</a><span class="meta">[Ngày]</span><button type="button" class="ib" aria-label="Tải kế hoạch triển khai"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button></div>
+<div class="doc"><span style="font-size: 14px; line-height: 20px; font-weight: 600">[Số]/HD-SGDĐT</span><a href="#van-ban" style="font-size: 16px; line-height: 24px; color: #1A2233; text-decoration: none">Hướng dẫn lập hồ sơ minh chứng sáu chỉ số Trung tâm học tập số</a><span class="meta">[Ngày]</span><button type="button" class="ib" aria-label="Tải hướng dẫn lập hồ sơ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button></div>
+<div class="doc"><span style="font-size: 14px; line-height: 20px; font-weight: 600">[Số]/SGDĐT-GDTX</span><a href="#van-ban" style="font-size: 16px; line-height: 24px; color: #1A2233; text-decoration: none">Về việc cập nhật dân số từ 15 đến 60 tuổi để tính chỉ số tăng lượt người học</a><span class="meta">[Ngày]</span><button type="button" class="ib" aria-label="Tải công văn cập nhật dân số"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button></div>
+</div>
+</div>
+<aside aria-labelledby="ht-h" style="background: #0A2A5C; color: #DCE8FA; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px; margin-top: 62px">
+<span class="ind-ic" style="background: rgba(255,255,255,.12); color: #FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+<h2 id="ht-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #FFFFFF">Cần hỗ trợ?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px">Phòng Giáo dục thường xuyên của Sở giải đáp về hoạt động trung tâm học tập cộng đồng và hồ sơ đánh giá.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 24px; color: #FFFFFF">
+<span>Điện thoại: [Số điện thoại]</span>
+<span>Thư điện tử: [Địa chỉ thư]</span>
+</div>
+</aside>
+</div>
+</section>
+</main>
+
+<footer id="lien-he" style="background: #0A2A5C; color: #CDDFF8">
+<div class="wrap" style="padding-top: 48px; padding-bottom: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; line-height: 26px; font-weight: 700; color: #FFFFFF">Sở Giáo dục và Đào tạo tỉnh [Tên tỉnh]</span>
+<span style="font-size: 14px; line-height: 22px">Đơn vị phụ trách: Phòng Giáo dục thường xuyên</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 22px">
+<span class="over" style="color: #FFFFFF">Liên hệ</span>
+<span>Địa chỉ: [Địa chỉ Sở]</span>
+<span>Điện thoại: [Số điện thoại]</span>
+<span>Thư điện tử: [Địa chỉ thư]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 22px">
+<span class="over" style="color: #FFFFFF">Chuyên mục</span>
+<a href="#tin-tuc" style="color: #FFFFFF">Tin tức – Sự kiện</a>
+<a href="#trung-tam" style="color: #FFFFFF">Các trung tâm học tập cộng đồng</a>
+<a href="#van-ban" style="color: #FFFFFF">Văn bản chỉ đạo, hướng dẫn</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 22px">
+<span class="over" style="color: #FFFFFF">Dành cho cán bộ</span>
+<a href="CK-DangNhap.dc.html" style="color: #FFFFFF">Đăng nhập</a>
+<a href="#" style="color: #FFFFFF">Hướng dẫn sử dụng</a>
+</div>
+</div>
+<div class="wrap" style="padding-top: 16px; padding-bottom: 24px; border-top: 1px solid rgba(205, 223, 248, 0.2); font-size: 14px; line-height: 20px">Cổng thông tin các Trung tâm học tập cộng đồng do Sở Giáo dục và Đào tạo quản lý.</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 4456}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { i: 0, playing: true }; }
+renderVals() {
+const i = this.state.i, n = 3, go = (k) => () => this.setState({ i: (k + n) % n });
+return {
+s0: i === 0, s1: i === 1, s2: i === 2,
+on0: String(i === 0), on1: String(i === 1), on2: String(i === 2),
+go0: go(0), go1: go(1), go2: go(2),
+prev: go(i - 1), next: go(i + 1),
+playing: this.state.playing, paused: !this.state.playing,
+playLabel: this.state.playing ? "Tạm dừng tự chuyển" : "Tiếp tục tự chuyển",
+togglePlay: () => this.setState({ playing: !this.state.playing }),
+};
+}
+}
+</script>
+</body>
+</html>

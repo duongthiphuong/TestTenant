@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo đợt khảo sát</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:#EEF1F5}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k3>div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:10px}
+.k3 b{font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.k3 span{font-size:14px;line-height:20px}
+.tabs2{display:flex;border-bottom:1px solid #E4E8EE;margin:0 -16px;padding:0 16px}
+.tabs2 button{flex:1 1 0;min-width:0;height:44px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tabs2 button[aria-selected="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#EEF1F5;color:#4A5568;font-size:12px;line-height:16px}
+.panel{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;overflow:hidden}
+.it{padding:12px 16px;border-bottom:1px solid #EEF1F5;display:flex;flex-direction:column;gap:10px}
+.it:last-child{border-bottom:0}
+.top{display:flex;align-items:flex-start;gap:12px}
+.ln{display:block;font-size:12px;line-height:18px;font-weight:600;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.nm{font-size:16px;line-height:24px;font-weight:600}
+.mt{font-size:14px;line-height:20px;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.err{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:14px;line-height:20px;color:#C0251C}
+.wrn{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:14px;line-height:20px;color:#A64B06}
+.tg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:-6px}
+.b36{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.bo{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4}.bo:hover{border-color:#1059BE;color:#1059BE;background:#F8F9FB}
+.bt{background:#DCE8FA;color:#0C4A9E;border:1px solid #DCE8FA}.bt:hover{background:#CDDFF8}
+.bl{background:transparent;color:#1059BE;border:0;padding:0 8px}.bl:hover{background:#F0F5FD}
+.cmp{border:1px solid #F6C98E;border-radius:10px;background:#FFFBF4;overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.cmp th{font-weight:600;color:#5F6B7D;text-align:left;padding:8px 10px;background:#FEF3E2;font-size:12px;line-height:16px}
+.cmp td{padding:6px 10px;border-top:1px solid #FBE3C2;vertical-align:top;font-variant-numeric:tabular-nums}
+.cmp td:first-child{color:#5F6B7D;width:72px}
+.cmp .diff{color:#C0251C;font-weight:600}
+.cmp .same{color:#1A2233}
+.cmp-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-top:1px solid #FBE3C2}
+.b40{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;width:100%}
+.b48{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}.bp:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}
+.bd{background:#EEF1F5;color:#9AA4B4;border:1px solid #EEF1F5;cursor:not-allowed}
+.ov{position:absolute;inset:0;z-index:50;background:rgba(16,24,40,.56);display:flex;align-items:flex-end}
+.sheet{width:100%;box-sizing:border-box;padding:8px 16px 28px;border-radius:16px 16px 0 0;background:#FFFFFF;display:flex;flex-direction:column;gap:16px;position:sticky;bottom:0}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>span{font-size:14px;line-height:20px;font-weight:500;color:#1A2233}
+.fl>span em{font-style:normal;color:#C0251C}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1A2233}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1A2233}
+.inp:focus-within{border-color:#1059BE;box-shadow:0 0 0 3px #DCE8FA}
+.ferr{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#C0251C}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:#EEF1F5}
+.seg span{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:600;color:#4A5568}
+.seg span[data-on="true"]{background:#FFFFFF;color:#0C4A9E;box-shadow:0 1px 2px rgba(10,42,92,.12)}
+.bdg{background:#FFFFFF;color:#C0251C;border:1px solid #D3D9E2}.bdg:hover{background:#FDE8E7;border-color:#C0251C}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;flex-direction:column;gap:8px}
+button:focus-visible,a:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.bdl{color:#C0251C}.bdl:hover{background:#FDECEA;color:#9A1D16}.bdl:active{background:#F1ABA5}.bt[aria-expanded="true"],.bt:active{background:#8DB3E8;border-color:#8DB3E8;color:#0B3A80}.cb{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid #8792A4;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FFFFFF;color:#FFFFFF}.cb[data-on="true"]{background:#1059BE;border-color:#1059BE}</style>
+<style>
+.hint{font-size:14px;line-height:20px;color:#5F6B7D}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>h2{margin:0;padding:0 2px;font-size:14px;line-height:20px;font-weight:600;color:#5F6B7D}
+.ib32{width:32px;height:32px;flex:none;border:0;border-radius:8px;background:transparent;color:#4A5568;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ib32:hover{background:#F0F2F5;color:#1A2233}
+.ib32.dz:hover{background:#FDECEA;color:#C0251C}
+.qhd .ib32.dz{color:#C0251C}
+.qhd{display:flex;align-items:center;gap:8px}
+.qno{font-size:14px;line-height:20px;font-weight:600;color:#0C4A9E}
+.qtype{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 8px 0 12px;box-sizing:border-box;border:1px solid #D3D9E2;border-radius:8px;background:#FFFFFF;font-size:14px;line-height:20px;font-weight:500;color:#1A2233;cursor:pointer;white-space:nowrap}
+.opt2{display:flex;align-items:center;gap:8px}
+.mk{width:18px;height:18px;flex:none;box-sizing:border-box;border:2px solid #8792A4;background:#FFFFFF}
+.mk.r{border-radius:999px}.mk.c{border-radius:5px}
+.oin{flex:1;min-width:0;display:flex;align-items:center;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #D3D9E2;border-radius:8px;background:#FFFFFF;font-size:14px;line-height:20px;color:#1A2233}
+.oin input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:inherit}
+.addo{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 8px;margin-left:18px;border:0;background:none;color:#1059BE;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
+.swr{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:1px solid #EEF1F5;font-size:14px;line-height:20px;font-weight:500;cursor:pointer}
+.swt{width:44px;height:26px;flex:none;border-radius:999px;position:relative;background:#C2CAD6}
+.swt>span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:999px;background:#FFFFFF}
+.swt[aria-checked="true"]{background:#1059BE}.swt[aria-checked="true"]>span{left:21px}
+.ta{display:flex;padding:12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px}
+.ta textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;font:inherit;color:#1A2233}
+.short{display:flex;align-items:center;height:40px;padding:0 12px;border:1px dashed #C2CAD6;border-radius:8px;font-size:14px;line-height:20px;color:#8792A4}
+.addq{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:1px dashed #8DB3E8;border-radius:12px;background:#F0F5FD;color:#0C4A9E;font-size:16px;line-height:24px;font-weight:600;cursor:pointer;width:100%}
+.addq:hover{background:#DCE8FA}
+.sheet-bg{position:absolute;inset:0;z-index:40;background:rgba(10,42,92,.45);display:flex;align-items:flex-end}
+.sheet{width:100%;box-sizing:border-box;padding:8px 16px 28px;border-radius:16px 16px 0 0;background:#FFFFFF;display:flex;flex-direction:column;gap:4px}
+.sheet .grab{align-self:center;width:40px;height:4px;border-radius:999px;background:#D3D9E2;margin-bottom:8px}
+.tpick{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:0;border-radius:10px;background:transparent;text-align:left;font:inherit;cursor:pointer;color:#1A2233}
+.tpick:hover{background:#F5F7FA}
+.tpick .ic{width:40px;height:40px;flex:none;border-radius:10px;background:#F0F5FD;color:#0C4A9E;display:flex;align-items:center;justify-content:center}
+.tpick b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.tpick small{display:block;font-size:14px;line-height:20px;color:#5F6B7D}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-KhaoSat.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Tạo đợt khảo sát</h1><a href="MB-CaNhan-CanBo.dc.html" aria-label="Đóng quản lý trung tâm" style="width: 28px; height: 28px; flex: none; margin: 0 8px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #1A2233; background: #FFFFFF; border: 1px solid #E4E8EE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<div class="sec"><h2>Thông tin chung</h2>
+<section class="card" style="display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<label class="fl"><span>Tên đợt khảo sát <em>*</em></span><span class="inp"><input type="text" value="Nhu cầu học tập năm 2028"></span></label>
+<label class="fl"><span>Lời giới thiệu</span><span class="ta"><textarea rows="3">Trung tâm muốn biết bà con cần học gì để mở lớp phù hợp. Khảo sát mất khoảng 2 phút.</textarea></span><span class="hint" style="display: none">Hiện ở đầu phiếu khảo sát của người dân</span></label>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px">
+<label class="fl"><span>Ngày mở <em>*</em></span><span class="inp" style="cursor: pointer; padding-right: 10px"><input type="text" inputmode="numeric" value="01/12/2027" style="width: 100%; min-width: 0" aria-label="Ngày mở, chọn từ lịch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D; flex: none"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span></label>
+<label class="fl"><span>Ngày đóng <em>*</em></span><span class="inp" style="cursor: pointer; padding-right: 10px"><input type="text" inputmode="numeric" value="31/12/2027" style="width: 100%; min-width: 0" aria-label="Ngày đóng, chọn từ lịch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D; flex: none"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span></label>
+</div>
+<div class="fl" style="display: none"><span>Đơn vị trả lời <em>*</em></span><div class="seg" role="radiogroup" aria-label="Đơn vị trả lời"><span role="radio" tabindex="0" aria-checked="{{ hh }}" data-on="{{ hh }}" onClick="{{ setHh }}" style="cursor: pointer">Mỗi hộ 1 phiếu</span><span role="radio" tabindex="0" aria-checked="{{ pp }}" data-on="{{ pp }}" onClick="{{ setPp }}" style="cursor: pointer">Mỗi người 1 phiếu</span></div></div>
+<label class="fl"><span>Phạm vi <em>*</em></span><span class="inp" style="cursor: pointer; justify-content: space-between"><span>Tất cả thôn/bản/tổ (6)</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></span></label>
+</section></div>
+<div class="sec"><h2>Câu hỏi (4)</h2>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="qhd"><span class="qno">Câu 1</span><span style="flex: 1"></span><button type="button" class="qtype" aria-haspopup="listbox" aria-label="Loại câu hỏi: Chọn nhiều">Chọn nhiều<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="ib32" aria-label="Chuyển câu 1 lên"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="ib32 dz" aria-label="Xoá câu 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div>
+<span class="inp"><input type="text" value="Bạn muốn học nội dung nào?" aria-label="Nội dung câu 1"></span>
+<div class="opt2"><span class="mk c" aria-hidden="true"></span><span class="oin"><input type="text" value="Kỹ thuật trồng trọt, chăn nuôi" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Kỹ thuật trồng trọt, chăn nuôi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk c" aria-hidden="true"></span><span class="oin"><input type="text" value="Sử dụng điện thoại, Internet" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Sử dụng điện thoại, Internet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk c" aria-hidden="true"></span><span class="oin"><input type="text" value="Pháp luật, thủ tục hành chính" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Pháp luật, thủ tục hành chính"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk c" aria-hidden="true"></span><span class="oin"><input type="text" value="Chăm sóc sức khỏe, dinh dưỡng" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Chăm sóc sức khỏe, dinh dưỡng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk c" aria-hidden="true"></span><span class="oin"><input type="text" value="Ngoại ngữ, tin học" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Ngoại ngữ, tin học"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<button type="button" class="addo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Thêm lựa chọn</button>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #4A5568"><span style="flex: 1">Số lựa chọn tối đa</span><div role="group" aria-label="Số lựa chọn tối đa" style="display: inline-flex; align-items: center; gap: 4px; height: 40px; box-sizing: border-box"><button type="button" aria-label="Giảm" onClick="{{ mxDec }}" aria-disabled="{{ mxMin }}" style="width: 40px; height: 38px; border: 0; background: transparent; color: {{ mxDecC }}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M5 12h14"></path></svg></button><input type="text" inputmode="numeric" value="{{ mx }}" aria-label="Số lựa chọn tối đa" style="width: 48px; height: 40px; box-sizing: border-box; border: 1px solid #8792A4; border-radius: 8px; outline: 0; background: #FFFFFF; text-align: center; font: inherit; font-size: 16px; line-height: 24px; font-weight: 600; color: #1A2233; font-variant-numeric: tabular-nums"><button type="button" aria-label="Tăng" onClick="{{ mxInc }}" aria-disabled="{{ mxMax }}" style="width: 40px; height: 38px; border: 0; background: transparent; color: {{ mxIncC }}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg></button></div></div>
+<label class="swr"><span style="flex: 1">Bắt buộc trả lời</span><span class="swt" role="switch" aria-checked="true" aria-label="Câu 1 bắt buộc"><span></span></span></label>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="qhd"><span class="qno">Câu 2</span><span style="flex: 1"></span><button type="button" class="qtype" aria-haspopup="listbox" aria-label="Loại câu hỏi: Chọn một">Chọn một<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="ib32" aria-label="Chuyển câu 2 lên"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="ib32 dz" aria-label="Xoá câu 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div>
+<span class="inp"><input type="text" value="Bạn có thể đi học vào lúc nào?" aria-label="Nội dung câu 2"></span>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Buổi sáng" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Buổi sáng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Buổi chiều" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Buổi chiều"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Buổi tối" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Buổi tối"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Cuối tuần" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Cuối tuần"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<button type="button" class="addo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Thêm lựa chọn</button>
+<label class="swr"><span style="flex: 1">Bắt buộc trả lời</span><span class="swt" role="switch" aria-checked="true" aria-label="Câu 2 bắt buộc"><span></span></span></label>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="qhd"><span class="qno">Câu 3</span><span style="flex: 1"></span><button type="button" class="qtype" aria-haspopup="listbox" aria-label="Loại câu hỏi: Chọn một">Chọn một<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="ib32" aria-label="Chuyển câu 3 lên"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="ib32 dz" aria-label="Xoá câu 3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div>
+<span class="inp"><input type="text" value="Bạn muốn học theo hình thức nào?" aria-label="Nội dung câu 3"></span>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Học trực tiếp tại nhà văn hóa" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Học trực tiếp tại nhà văn hóa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Học trực tuyến qua điện thoại" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Học trực tuyến qua điện thoại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Xem video bài giảng" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Xem video bài giảng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<button type="button" class="addo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Thêm lựa chọn</button>
+<label class="swr"><span style="flex: 1">Bắt buộc trả lời</span><span class="swt" role="switch" aria-checked="true" aria-label="Câu 3 bắt buộc"><span></span></span></label>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="qhd"><span class="qno">Câu 4</span><span style="flex: 1"></span><button type="button" class="qtype" aria-haspopup="listbox" aria-label="Loại câu hỏi: Trả lời ngắn">Trả lời ngắn<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="ib32" aria-label="Chuyển câu 4 lên"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="ib32 dz" aria-label="Xoá câu 4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div>
+<span class="inp"><input type="text" value="Bạn có góp ý gì thêm cho Trung tâm?" aria-label="Nội dung câu 4"></span>
+<div class="short">Người dân nhập câu trả lời ngắn</div>
+<label class="swr"><span style="flex: 1">Bắt buộc trả lời</span><span class="swt" role="switch" aria-checked="false" aria-label="Câu 4 bắt buộc"><span></span></span></label>
+</section>
+<sc-if value="{{ added }}" hint-placeholder-val="{{ false }}"><section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div class="qhd"><span class="qno">Câu 5</span><span style="flex: 1"></span><button type="button" class="qtype" aria-haspopup="listbox" aria-label="Loại câu hỏi: Chọn một">Chọn một<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="ib32" aria-label="Chuyển câu 5 lên"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" class="ib32 dz" aria-label="Xoá câu 5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div>
+<span class="inp"><input type="text" value="Câu hỏi mới" aria-label="Nội dung câu 5"></span>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Lựa chọn 1" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Lựa chọn 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="opt2"><span class="mk r" aria-hidden="true"></span><span class="oin"><input type="text" value="Lựa chọn 2" aria-label="Lựa chọn"></span><button type="button" class="ib32 dz" aria-label="Xoá lựa chọn Lựa chọn 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<button type="button" class="addo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Thêm lựa chọn</button>
+<label class="swr"><span style="flex: 1">Bắt buộc trả lời</span><span class="swt" role="switch" aria-checked="true" aria-label="Câu 5 bắt buộc"><span></span></span></label>
+</section>
+</sc-if>
+<button type="button" class="addq" onClick="{{ openSheet }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Thêm câu hỏi</button>
+</div>
+<div class="sec" style="display: none"><h2>Gửi tới người dân</h2>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<label role="checkbox" aria-checked="{{ n1 }}" tabindex="0" onClick="{{ toggleN1 }}" style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; cursor: pointer"><span class="cb" data-on="{{ n1 }}" style="margin-top: -1px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; stroke-width: 3"><path d="m5 12 5 5 9-10"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">Thông báo trên ứng dụng người dân</span><span class="hint">Người dân làm khảo sát ngay trên điện thoại</span></span></label>
+<label role="checkbox" aria-checked="{{ n2 }}" tabindex="0" onClick="{{ toggleN2 }}" style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; cursor: pointer"><span class="cb" data-on="{{ n2 }}" style="margin-top: -1px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; stroke-width: 3"><path d="m5 12 5 5 9-10"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 500">Giao cán bộ thôn/bản/tổ nhập hộ</span><span class="hint">Cho hộ không có điện thoại thông minh</span></span></label>
+</section></div>
+<div style="display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #F0F5FD; color: #0C4A9E; font-size: 14px; line-height: 20px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg><span style="flex: 1">Sau khi mở, không sửa được câu hỏi. Có thể gia hạn ngày đóng.</span></div>
+</main>
+<div class="foot" style="flex-direction: row"><a href="MB-TT-KhaoSat.dc.html" class="b48 bo" style="flex: 1">Lưu nháp</a><a href="MB-TT-KhaoSat.dc.html" class="b48 bp" style="flex: 2">Mở khảo sát</a></div>
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}"><div class="sheet-bg" onClick="{{ closeSheet }}"><div class="sheet" role="dialog" aria-label="Chọn loại câu hỏi" onClick="{{ stop }}"><span class="grab"></span><strong style="font-size: 16px; line-height: 24px; padding: 0 4px 8px">Chọn loại câu hỏi</strong>
+<button type="button" class="tpick" onClick="{{ addQ }}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"></circle></svg></span><span><b>Chọn một</b><small>Người dân chọn 1 đáp án</small></span></button>
+<button type="button" class="tpick" onClick="{{ addQ }}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="m8 12 3 3 5-6"></path></svg></span><span><b>Chọn nhiều</b><small>Chọn nhiều đáp án, có thể giới hạn số lượng</small></span></button>
+<button type="button" class="tpick" onClick="{{ addQ }}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7Z"></path></svg></span><span><b>Đánh giá</b><small>Chấm từ 1 đến 5 sao</small></span></button>
+<button type="button" class="tpick" onClick="{{ addQ }}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M4 7h16M4 12h10M4 17h7"></path></svg></span><span><b>Trả lời ngắn</b><small>Người dân nhập chữ hoặc đọc bằng giọng nói</small></span></button>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 2600}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { hh: true, n1: true, n2: true, sheet: false, added: false, mx: 3 }; }
+renderVals() {
+const st = this.state;
+return { mx: String(st.mx), mxMin: String(st.mx <= 1), mxMax: String(st.mx >= 5), mxDecC: st.mx <= 1 ? '#C2CAD6' : '#1A2233', mxIncC: st.mx >= 5 ? '#C2CAD6' : '#1A2233', mxDec: () => this.setState({ mx: Math.max(1, st.mx - 1) }), mxInc: () => this.setState({ mx: Math.min(5, st.mx + 1) }),
+ hh: String(st.hh), pp: String(!st.hh), setHh: () => this.setState({ hh: true }), setPp: () => this.setState({ hh: false }),
+ n1: String(st.n1), n2: String(st.n2), toggleN1: () => this.setState({ n1: !st.n1 }), toggleN2: () => this.setState({ n2: !st.n2 }),
+ sheet: st.sheet, added: st.added, openSheet: () => this.setState({ sheet: true }), closeSheet: () => this.setState({ sheet: false }), stop: (e) => e.stopPropagation(),
+ addQ: () => this.setState({ sheet: false, added: true }) };
+}
+}
+</script>
+</body>
+</html>

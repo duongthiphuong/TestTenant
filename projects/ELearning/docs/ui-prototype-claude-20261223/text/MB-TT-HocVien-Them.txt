@@ -1,0 +1,20 @@
+Thêm học viên
+Thêm học viên
+Họ và tên
+*
+Ngày sinh
+*
+Giới tính
+*
+Nam
+Nữ
+Thôn/bản/tổ
+*
+Chọn thôn/bản/tổ
+Số điện thoại
+*
++84
+Không có điện thoại thông minh
+Hồ sơ chỉ gồm các trường phục vụ thống kê. Hệ thống tự kiểm tra trùng khi lưu.
+Huỷ
+Lưu học viên

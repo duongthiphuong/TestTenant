@@ -1,0 +1,18 @@
+Đăng nhập bằng mã OTP
+Đăng nhập
+Chào bạn quay lại
+{{ intro }}
+Số điện thoại
++84
+Nhận mã xác nhận
+Tên đăng nhập, email hoặc số điện thoại
+Mật khẩu
+Quên mật khẩu?
+Bấm "Đăng nhập bằng mã OTP" để nhận mã qua tin nhắn, rồi đặt lại mật khẩu trong mục Cá nhân. Tài khoản chưa có số điện thoại thì liên hệ quản trị đơn vị.
+Đăng nhập
+{{ swapLabel }}
+hoặc
+Tài khoản định danh điện tử
+Chưa có tài khoản?
+Tạo tài khoản
+Không có điện thoại thông minh? Cán bộ thôn/bản/tổ có thể đăng ký giúp bạn.

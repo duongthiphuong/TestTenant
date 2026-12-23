@@ -1,0 +1,52 @@
+Kết quả học tập – không yêu cầu điểm
+Kết quả học tập
+Lớp Bản Khoang 02
+Điều kiện: tham dự ≥ 8/10 buổi · không yêu cầu điểm tối thiểu
+43
+Đạt / 46
+7,4
+Điểm TB
+88%
+Chuyên cần
+Đạt 43
+Thiếu buổi 3
+Điểm kiểm tra chỉ để tham khảo, không ảnh hưởng kết quả khoá học.
+{{ t.label }}
+TM
+Lò Thị Mai
+10/10
+buổi · Thôn Nà Pồng
+Đạt
+9,0
+VS
+Hoàng Văn Sinh
+10/10
+buổi · Thôn Phìn Chư
+Đạt
+8,0
+VP
+Lò Văn Pằn
+6/10
+buổi · Thôn Nà Lốc
+Thiếu buổi
+7,0
+TD
+Giàng Thị Dua
+9/10
+buổi · Thôn Lũng Pô
+Đạt
+6,5
+AC
+Vàng A Chứ
+8/10
+buổi · Bản Khoang
+Đạt
+4,0
+VT
+Nguyễn Văn Tuấn
+10/10
+buổi · Thôn Nà Lốc
+{{ tuLabel }}
+Hiển thị 6 / 46 học viên. Điểm bài làm trên ứng dụng được chấm tự động; bài trên giấy do cán bộ nhập.
+Xuất Excel
+Cấp chứng nhận (43)

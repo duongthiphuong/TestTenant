@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Nhập mã xác nhận</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; height: 844px; box-sizing: border-box; overflow: hidden; overflow-x: hidden; touch-action: pan-y; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<header style="flex: none; height: 56px; margin-top: 44px; padding: 0 8px; display: flex; align-items: center; gap: 4px">
+<a href="MB-DangNhap.dc.html" aria-label="Quay lại" style="width: 48px; height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #1A2233"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+<span style="font-size: 18px; line-height: 26px; font-weight: 600">Xác nhận số điện thoại</span>
+<button type="button" aria-label="Nghe hướng dẫn màn này" style="margin-left: auto; margin-right: 8px; width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 1px solid #DCE8FA; background: #F0F5FD; color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button>
+</header>
+<main style="flex: 1; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: #0A2A5C">Nhập mã xác nhận</h1>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Mã gồm 6 chữ số đã gửi tới <strong style="color: #1A2233; font-variant-numeric: tabular-nums">0912 *** 678</strong>. <a href="MB-DangNhap.dc.html" style="font-weight: 600">Đổi số</a></p>
+</div>
+<div role="group" aria-label="Mã xác nhận 6 chữ số" style="display: flex; gap: 8px"><span style="flex: 1; height: 54px; box-sizing: border-box; border-radius: 8px; border: 1px solid #8792A4; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 32px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums">4</span><span style="flex: 1; height: 54px; box-sizing: border-box; border-radius: 8px; border: 1px solid #8792A4; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 32px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums">8</span><span style="flex: 1; height: 54px; box-sizing: border-box; border-radius: 8px; border: 1px solid #8792A4; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 32px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums">2</span><span style="flex: 1; height: 54px; box-sizing: border-box; border-radius: 8px; border: 1px solid #8792A4; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 32px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums">7</span><span style="flex: 1; height: 54px; box-sizing: border-box; border-radius: 8px; border: 2px solid #1059BE; box-shadow: 0 0 0 3px #DCE8FA; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 32px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums"></span><span style="flex: 1; height: 54px; box-sizing: border-box; border-radius: 8px; border: 1px solid #8792A4; display: flex; align-items: center; justify-content: center; font-size: 24px; line-height: 32px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums"></span></div>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5568">Chưa nhận được mã? Gửi lại sau <strong style="color: #1A2233; font-variant-numeric: tabular-nums">00:45</strong></p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<a href="MB-TrangChu.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; box-sizing: border-box; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; background: #1059BE; color: #FFFFFF; border: 1px solid #1059BE">Xác nhận</a>
+<p style="margin: 0; text-align: center; font-size: 16px; line-height: 24px; color: #5F6B7D">Không chia sẻ mã này cho bất kỳ ai.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Lớp học</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:#EEF1F5}
+.seg button{height:44px;border:0;border-radius:8px;background:transparent;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#0C4A9E;box-shadow:0 1px 2px rgba(10,42,92,.12)}
+.cls{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.cls[data-reg="true"]{border-color:#9ED3B7;background:#F7FCF9}
+.tg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.ln{display:flex;align-items:flex-start;gap:8px;font-size:16px;line-height:24px;color:#4A5568}
+.ln .i{color:#5F6B7D;margin-top:4px}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}.btn-p:hover{background:#0C4A9E;border-color:#0C4A9E}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4}.btn-o:hover{border-color:#1059BE;color:#1059BE;background:#F8F9FB}
+.btn-d{background:#EEF1F5;color:#8792A4;border:1px solid #EEF1F5;cursor:not-allowed}
+.ov{position:absolute;inset:0;z-index:50;background:rgba(16,24,40,.56);display:flex;align-items:flex-end}
+.sheet{position:sticky;bottom:0;width:100%;box-sizing:border-box;padding:8px 20px 32px;border-radius:16px 16px 0 0;background:#FFFFFF;display:flex;flex-direction:column;gap:16px}
+button:focus-visible,a:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1060px; box-sizing: border-box; overflow-x: hidden; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header style="flex: none; padding: 56px 20px 16px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border-bottom: 1px solid #E4E8EE">
+<div style="display: flex; align-items: center; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: #0A2A5C">Lớp học</h1></div><button type="button" aria-label="Nghe hướng dẫn màn này" style="width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 1px solid #DCE8FA; background: #F0F5FD; color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #F0F5FD; border: 1px solid #DCE8FA"><span style="display: flex; color: #1059BE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">TTHTCĐ xã Tân Lập</strong><span style="font-size: 14px; line-height: 20px; color: #4A5568">Thôn của bạn: Thôn Nà Pồng</span></span></div>
+<div class="seg" role="group" aria-label="Phạm vi lớp học" style="display: none"><button type="button" aria-pressed="{{ pThon }}" onClick="{{ goThon }}">Thôn Nà Pồng</button><button type="button" aria-pressed="{{ pAll }}" onClick="{{ goAll }}">Cả trung tâm</button></div>
+</header>
+<main style="flex: 1; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5568"><strong style="color: #1A2233">{{ countText }}</strong> đang mở đăng ký</p>
+<sc-for list="{{ classes }}" as="c" hint-placeholder-count="4">
+<article class="cls" data-reg="{{ c.reg }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tg" style="{{ c.modeStyle }}">{{ c.mode }}</span><span class="tg" style="{{ c.seatStyle }}">{{ c.seatText }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 700"><a href="MB-KhoaHoc-ChiTiet.dc.html" style="color: #0A2A5C; text-decoration: none">{{ c.name }}</a></h2><span style="display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: #1059BE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>{{ c.course }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="ln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span>{{ c.start }}</span></span>
+<span class="ln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span>{{ c.when }}</span></span>
+<span class="ln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>{{ c.place }}</span></span>
+<span class="ln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span>Giáo viên: {{ c.teacher }}</span></span>
+</div>
+<sc-if value="{{ c.canReg }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn54 btn-p" onClick="{{ c.ask }}">Đăng ký</button></sc-if>
+<sc-if value="{{ c.full }}" hint-placeholder-val="{{ false }}"><span class="btn54 btn-d" aria-disabled="true">Lớp đã đủ học viên</span></sc-if>
+<sc-if value="{{ c.isReg }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px"><span class="tg" style="background: #E5F4EC; color: #0E7A4F; height: 36px; padding: 0 12px; font-size: 16px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 3"><path d="M20 6 9 17l-5-5"></path></svg>Đã đăng ký</span><span style="flex: 1"></span><button type="button" onClick="{{ c.cancel }}" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: #C0251C; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer">Hủy đăng ký</button></div></sc-if>
+</article>
+</sc-for>
+</main>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 108px; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #0A2A5C; color: #FFFFFF; box-shadow: 0 12px 24px rgba(10,42,92,.24)"><span style="display: flex; color: #8FD3B0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="flex: 1; font-size: 16px; line-height: 24px">{{ toastText }}</span></div>
+</sc-if>
+
+<nav aria-label="Điều hướng chính" style="flex: none; position: sticky; bottom: 0; z-index: 5; height: 88px; padding-top: 4px; padding-bottom: 20px; box-sizing: border-box; display: flex; background: transparent">
+<svg aria-hidden="true" viewBox="0 0 390 88" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; filter: drop-shadow(0 -2px 6px rgba(16,24,40,.06))"><path d="M0 0H141C153 0 157 4 161 12A38 38 0 0 0 229 12C233 4 237 0 249 0H390V88H0Z" fill="#FFFFFF"></path><path d="M0 0.5H141C153 0.5 157 4.5 161 12.5A38 38 0 0 0 229 12.5C233 4.5 237 0.5 249 0.5H390" fill="none" stroke="#E4E8EE" stroke-width="1"></path></svg>
+<a href="MB-TrangChu.dc.html" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; white-space: nowrap; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Trang chủ</a><a href="MB-LichHoc.dc.html" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; white-space: nowrap; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Lịch học</a><a href="#" aria-label="Quét mã QR điểm danh" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #0C4A9E"><span style="position: absolute; top: -39px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; border-radius: 999px; background: #1059BE; color: #FFFFFF; box-shadow: 0 6px 14px -4px rgba(16,89,190,.4); display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 28px; height: 28px"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect width="5" height="5" x="7" y="7" rx="1"></rect><path d="M17 7v.01M12 17h.01M17 12v5h-5M7 17h.01"></path></svg></span><span aria-hidden="true" style="height: 28px"></span><span class="qr-lbl" aria-hidden="true"><span class="qr-roll"><span>Quét QR</span><span>Điểm danh</span><span>Quét QR</span></span></span></a><a href="MB-KhoaHoc.dc.html" aria-current="page" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; white-space: nowrap; color: #0C4A9E; font-weight: 600"><span style="width: 56px; height: 28px; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>Lớp học</a><a href="MB-CaNhan.dc.html" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; white-space: nowrap; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span>Cá nhân</a>
+</nav>
+
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div class="ov">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cf-h">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #D3D9E2"></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 id="cf-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #0A2A5C">Đăng ký vào lớp này?</h2><span style="font-size: 16px; line-height: 24px; color: #4A5568">{{ askName }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; background: #F5F7FA">
+<span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Đăng ký bằng tài khoản</span>
+<strong style="font-size: 16px; line-height: 24px">Giàng Thị Dua · 0912 *** 678</strong>
+<span style="font-size: 14px; line-height: 20px; color: #4A5568">Thôn Nà Pồng, xã Tân Lập</span>
+<span style="font-size: 14px; line-height: 20px; color: #4A5568">{{ askWhen }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5568">Bạn vào lớp ngay sau khi xác nhận. Lịch học sẽ hiện trong mục Lịch học.</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><button type="button" class="btn54 btn-p" onClick="{{ confirm }}">Xác nhận đăng ký</button><button type="button" class="btn54 btn-o" onClick="{{ closeAsk }}">Để sau</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1060}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { scope: 'thon', reg: { c3: true }, ask: null, toast: '' }; }
+renderVals() {
+const st = this.state;
+const DATA = [
+ { id: 'c1', thon: true, name: 'Tin học văn phòng – lớp Nà Pồng 01', course: 'Khóa: Tin học văn phòng cơ bản', start: 'Khai giảng 06/01/2027 · 12 buổi', when: 'Thứ 3, Thứ 5 · 19:00–21:00', place: 'Nhà văn hóa thôn Nà Pồng', teacher: 'Lò Văn Hùng', mode: 'Trực tiếp', used: 22, total: 30 },
+ { id: 'c2', thon: true, name: 'Trồng chè an toàn – lớp Nà Pồng 02', course: 'Khóa: Kỹ thuật trồng chè an toàn', start: 'Khai giảng 12/01/2027 · 8 buổi', when: 'Chủ nhật · 08:00–10:00', place: 'Nhà văn hóa thôn Nà Pồng', teacher: 'Hoàng Thị Nga', mode: 'Trực tiếp', used: 28, total: 30 },
+ { id: 'c3', thon: false, name: 'Điện thoại thông minh an toàn – lớp trực tuyến 01', course: 'Khóa: Sử dụng điện thoại thông minh an toàn', start: 'Khai giảng 09/01/2027 · 6 buổi', when: 'Thứ 7 · 20:00–21:00', place: 'Học trực tuyến qua ứng dụng', teacher: 'Nguyễn Văn Tuấn', mode: 'Trực tuyến', used: 15, total: 40 },
+ { id: 'c4', thon: false, name: 'Tiếng Anh giao tiếp – lớp Trung tâm 02', course: 'Khóa: Tiếng Anh giao tiếp du lịch cộng đồng', start: 'Khai giảng 13/01/2027 · 20 buổi', when: 'Thứ 4, Thứ 6 · 19:00–20:30', place: 'Điểm học tập trung tâm', teacher: 'Đặng Thu Hà', mode: 'Trực tiếp', used: 20, total: 30 },
+ { id: 'c5', thon: false, name: 'Xóa mù chữ giai đoạn 1 – lớp Lùng Vai', course: 'Khóa: Xóa mù chữ giai đoạn 1', start: 'Khai giảng 20/01/2027 · 40 buổi', when: 'Thứ 2, Thứ 4, Thứ 6 · 18:30–20:30', place: 'Nhà văn hóa bản Lùng Vai', teacher: 'Vàng Thị Mỷ', mode: 'Trực tiếp', used: 35, total: 35 },
+];
+const list = DATA.filter((c) => st.scope === 'all' || c.thon);
+const setReg = (id, v) => this.setState({ reg: Object.assign({}, st.reg, { [id]: v }) });
+const classes = list.map((c) => {
+ const isReg = !!st.reg[c.id], left = c.total - c.used - (isReg ? 1 : 0), full = !isReg && c.used >= c.total;
+ return {
+  name: c.name, course: c.course.replace('Khóa: ', ''), start: c.start, when: c.when, place: c.place, teacher: c.teacher, mode: c.mode,
+  modeStyle: c.mode === 'Trực tuyến' ? 'background: #E4F2FB; color: #0B65A0' : 'background: #DDF2F0; color: #0A6B66',
+  seatText: full ? 'Đã đủ ' + c.total + '/' + c.total : 'Còn ' + Math.max(left, 0) + ' chỗ',
+  seatStyle: full ? 'background: #EEF1F5; color: #4A5568' : left <= 3 ? 'background: #FEF3E2; color: #A64B06' : 'background: #EEF1F5; color: #4A5568',
+  reg: String(isReg), isReg, full, canReg: !isReg && !full,
+  ask: () => this.setState({ ask: c.id, toast: '' }),
+  cancel: () => { setReg(c.id, false); this.setState({ toast: 'Đã hủy đăng ký ' + c.name }); },
+ };
+});
+const a = DATA.find((c) => c.id === st.ask) || DATA[0];
+return {
+ classes, countText: classes.length + ' lớp',
+ pThon: String(st.scope === 'thon'), pAll: String(st.scope === 'all'),
+ goThon: () => this.setState({ scope: 'thon' }), goAll: () => this.setState({ scope: 'all' }),
+ asking: !!st.ask, askName: a.name, askWhen: a.start + ' · ' + a.when,
+ closeAsk: () => this.setState({ ask: null }),
+ confirm: () => this.setState({ reg: Object.assign({}, st.reg, { [a.id]: true }), ask: null, toast: 'Đã đăng ký ' + a.name }),
+ toast: !!st.toast, toastText: st.toast,
+};
+}
+}
+</script>
+</body>
+</html>

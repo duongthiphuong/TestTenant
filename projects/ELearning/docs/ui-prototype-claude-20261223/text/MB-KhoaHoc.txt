@@ -1,0 +1,37 @@
+Ứng dụng người dân – Lớp học
+Lớp học
+TTHTCĐ xã Tân Lập
+Thôn của bạn: Thôn Nà Pồng
+Thôn Nà Pồng
+Cả trung tâm
+{{ countText }}
+đang mở đăng ký
+{{ c.mode }}
+{{ c.seatText }}
+{{ c.name }}
+{{ c.course }}
+{{ c.start }}
+{{ c.when }}
+{{ c.place }}
+Giáo viên: {{ c.teacher }}
+Đăng ký
+Lớp đã đủ học viên
+Đã đăng ký
+Hủy đăng ký
+{{ toastText }}
+Trang chủ
+Lịch học
+Quét QR
+Điểm danh
+Quét QR
+Lớp học
+Cá nhân
+Đăng ký vào lớp này?
+{{ askName }}
+Đăng ký bằng tài khoản
+Giàng Thị Dua · 0912 *** 678
+Thôn Nà Pồng, xã Tân Lập
+{{ askWhen }}
+Bạn vào lớp ngay sau khi xác nhận. Lịch học sẽ hiện trong mục Lịch học.
+Xác nhận đăng ký
+Để sau

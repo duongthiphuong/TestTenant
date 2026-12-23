@@ -1,0 +1,131 @@
+Quản lý trung tâm – Chi tiết lớp học
+Chi tiết lớp học
+Kết hợp
+Đang học
+Sửa
+Lớp Nà Pồng 01
+Khoá: Trồng trọt cây ăn quả ›
+Đơn vị: Thôn Nà Pồng
+GV. Hoàng Văn Pao · Trung tâm Khuyến nông
+Nhà văn hóa thôn Nà Pồng
+04/11/2026 – 06/01/2027 · Thứ Tư hằng tuần
+Tiến độ
+7
+/ 10 buổi
+46/50
+Học viên
+88%
+Chuyên cần
+294
+Lượt có mặt
+{{ t.label }}
+{{ t.n }}
+Thêm
+TM
+Lò Thị Mai
+Thôn Nà Pồng
+100%
+7/7 buổi
+VS
+Hoàng Văn Sinh
+Thôn Phìn Chư
+100%
+7/7 buổi
+VP
+Lò Văn Pằn
+Thôn Nà Lốc
+57%
+4/7 buổi
+TD
+Giàng Thị Dua
+Thôn Lũng Pô
+86%
+6/7 buổi
+AC
+Vàng A Chứ
+Bản Khoang
+71%
+5/7 buổi
+VT
+Nguyễn Văn Tuấn
+Thôn Nà Lốc
+100%
+7/7 buổi
+Không có học viên phù hợp
+Hiển thị 6 / 46 học viên · sắp xếp theo tên
+Buổi 6 chưa có ảnh minh chứng
+Buổi
+1
+04/11
+Trực tiếp
+Đã điểm danh · 4 ảnh minh chứng
+44/46
+có mặt
+Buổi
+2
+11/11
+Trực tuyến
+Đã điểm danh · tự động khi vào phòng
+41/46
+có mặt
+Buổi
+3
+18/11
+Trực tiếp
+Đã điểm danh · 3 ảnh minh chứng
+45/46
+có mặt
+Buổi
+4
+25/11
+Trực tiếp
+Đã điểm danh · 2 ảnh minh chứng
+43/46
+có mặt
+Buổi
+5
+02/12
+Trực tuyến
+Đã điểm danh · tự động khi vào phòng
+39/46
+có mặt
+Buổi
+6
+09/12
+Trực tiếp
+Chưa có ảnh minh chứng
+42/46
+có mặt
+Buổi
+7
+16/12
+Trực tiếp
+Đã điểm danh · 2 ảnh minh chứng
+40/46
+có mặt
+Buổi
+8
+23/12
+Trực tiếp
+Buổi tiếp theo · 07:30 – 09:30
+Tiếp theo
+Buổi
+9
+30/12
+Trực tuyến
+07:30 – 09:30
+Sắp tới
+Buổi
+10
+06/01
+Trực tiếp
+07:30 – 09:30
+Sắp tới
+Kết thúc khoá học
+Kiểm tra cuối khoá
+3 câu hỏi · ngày 06/01/2027
+Kết quả học tập
+Điều kiện: ≥ 8/10 buổi, điểm ≥ 5
+Kết thúc lớp
+Kết thúc lớp sẽ khóa điểm danh, chốt lượt người học và đưa lớp vào danh sách đã triển khai trong năm.
+Kết thúc lớp học

@@ -1,0 +1,36 @@
+Ứng dụng người dân – Thành công
+Chọn trung tâm hoặc đơn vị
+Chọn nơi bạn học hoặc làm việc, sau đó đăng nhập.
+Trung tâm học tập
+Đơn vị quản lý
+Vào app với vai trò cán bộ của đơn vị.
+Tìm đơn vị
+Sở Giáo dục và Đào tạo tỉnh Lạng Sơn
+Theo dõi toàn tỉnh, đánh giá các trung tâm
+TTHTCĐ xã Tân Lập
+Quản lý lớp học, học viên, điểm danh
+UBND xã Tân Lập
+Theo dõi chỉ số, đối soát số liệu
+Trung tâm học tập cộng đồng thuộc
+tỉnh Lào Cai
+.
+Tìm trung tâm
+TTHTCĐ xã Tân Lập
+Nhà văn hóa trung tâm xã
+Thôn Nà Pồng
+Xã Tân Lập
+Bản Khoang
+Xã Tân Lập
+Tổ dân phố 2
+Phường Bắc Hà
+TTHTCĐ phường Bắc Hà
+Trụ sở UBND phường Bắc Hà
+TTHTCĐ xã Lùng Phình
+Trường Tiểu học xã Lùng Phình
+TTHTCĐ xã Bản Lầu
+Nhà văn hóa thôn Bản Lầu
+Sau khi đăng nhập sẽ
+không đổi được
+trung tâm hoặc đơn vị. Nếu cần đổi, hãy đăng xuất rồi chọn lại.
+{{ nextLabel }}
+Tiếp tục

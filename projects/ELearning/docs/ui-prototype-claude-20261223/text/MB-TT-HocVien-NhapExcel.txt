@@ -1,0 +1,107 @@
+Quản lý trung tâm – Kết quả nhập Excel
+Kết quả nhập Excel
+XLSX
+DS-hoc-vien-thon-Na-Pong.xlsx
+120 dòng · Đã kiểm tra lúc 18:42
+Chọn file khác
+115
+Hợp lệ
+2
+Trùng
+3
+Có lỗi
+Còn
+{{ pending }} dòng
+chưa xử lý. Cán bộ cần sửa hoặc xác nhận trước khi lưu.
+Trùng
+{{ dupLeft }}
+Có lỗi
+{{ errLeft }}
+Hợp lệ
+115
+Kiểm tra để so sánh và gộp với hồ sơ đã có, hoặc bỏ qua dòng.
+Dòng 3
+Lò Thị Mai
+0912 ••• 458 · Thôn Nà Pồng
+Kiểm tra
+{{ d0label }}
+Bỏ qua
+Đổi lựa chọn
+Dòng 22
+Hoàng Văn Sinh
+0397 ••• 645 · Thôn Phìn Chư
+Kiểm tra
+{{ d1label }}
+Bỏ qua
+Đổi lựa chọn
+Sửa thông tin sai hoặc bỏ qua dòng.
+Dòng 8
+Sùng Thị Pà
+Chưa có số điện thoại · Thôn Nà Pồng
+Sai số điện thoại
+Sửa
+{{ e0label }}
+Bỏ qua
+Sửa lại
+Dòng 15
+Lò Văn Thắng
+098 712 45 · Thôn Phìn Chư
+Sai số điện thoại
+Sửa
+{{ e1label }}
+Bỏ qua
+Sửa lại
+Dòng 41
+Vàng A Lử
+0369 450 217 · Thôn Pả Khoang
+Sai thôn/bản/tổ
+Sửa
+{{ e2label }}
+Bỏ qua
+Sửa lại
+Tải file các dòng lỗi
+115 hồ sơ mới sẽ được thêm vào danh sách học viên.
+Dòng {{ r.line }}
+{{ r.name }}
+{{ r.meta }}
+Mới
+Còn {{ pending }} dòng cần xử lý
+{{ summary }}
+Lưu {{ saveCount }} học viên
+Đã lưu {{ saveCount }} học viên
+Về danh sách học viên
+Kiểm tra hồ sơ trùng
+Dòng {{ mLine }}
+Trường
+Trong file
+Hồ sơ đã có
+{{ r.label }}
+{{ r.a }}
+{{ r.b }}
+Giá trị màu xanh sẽ được giữ lại. Lịch sử học và điểm danh được gộp vào hồ sơ chính.
+Giữ hồ sơ chính
+Hồ sơ đã có · {{ mId }}
+{{ mExistNote }}
+Dữ liệu trong file
+Nhập từ Excel · Dòng {{ mLine }}
+Thêm hồ sơ mới
+Gộp hồ sơ
+Chỉnh sửa hồ sơ
+Dòng {{ eLine }} · Sửa trong ứng dụng, không đổi file gốc
+Họ và tên
+*
+Ngày sinh
+*
+Giới tính
+*
+Nam
+Nữ
+Thôn/bản/tổ
+*
+{{ errMsg }}
+Số điện thoại
+*
++84
+{{ errMsg }}
+Lưu thay đổi
+Bỏ qua

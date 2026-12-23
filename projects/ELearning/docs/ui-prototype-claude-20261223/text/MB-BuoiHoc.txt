@@ -1,0 +1,27 @@
+Ứng dụng người dân – Chi tiết buổi học
+Buổi 6. Lập bảng tính thu chi
+Có mặt
+Buổi 6. Lập bảng tính thu chi đơn giản
+Ngày học
+Thứ 5, 28/11/2026
+Thời gian
+19:00 – 21:00
+Địa điểm
+Nhà văn hóa thôn Nà Pồng
+Giáo viên
+Hoàng Thị Mai
+Tải buổi học để xem offline
+Nội dung buổi học
+Tạo bảng ghi thu chi của gia đình theo tháng: nhập các khoản thu, khoản chi và để máy tự tính số tiền còn lại.
+Mở bảng tính mới, đặt tên cột
+Nhập khoản thu, khoản chi theo ngày
+Dùng hàm cộng để tính tổng
+Tài liệu
+PDF
+Huong-dan-bang-tinh-thu-chi.pdf
+860 KB
+XLS
+Mau-bang-thu-chi-gia-dinh.xlsx
+32 KB
+Hình ảnh buổi học
+6 ảnh

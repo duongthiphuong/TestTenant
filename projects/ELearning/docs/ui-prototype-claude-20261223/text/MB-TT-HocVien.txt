@@ -1,0 +1,45 @@
+Quản lý trung tâm – Hồ sơ học viên
+Hồ sơ học viên
+Tất cả thôn
+Thôn Nà Pồng
+Bản Khoang
+Thôn Phìn Chư
+Thôn Lũng Pô
+Thôn Nà Lốc
+Không có điện thoại thông minh
+5 cặp hồ sơ nghi trùng
+Trùng họ tên, ngày sinh và thôn
+Xem và gộp
+{{ countLabel }}
+Sắp xếp: Mới cập nhật
+TM
+Lò Thị Mai
+07/02/1988 · Nữ · Thôn Nà Pồng
+0912 ••• 458
+AC
+Vàng A Chứ
+27/04/1975 · Nam · Bản Khoang
+0367 ••• 902
+Cần cấp thẻ điểm danh
+VS
+Hoàng Văn Sinh
+27/05/1992 · Nam · Thôn Phìn Chư
+0386 ••• 120
+TM
+Lò Thị Mai
+Hồ sơ trùng
+07/02/1988 · Nữ · Thôn Nà Pồng
+0912 ••• 458
+TD
+Giàng Thị Dua
+03/09/2001 · Nữ · Thôn Lũng Pô
+0912 ••• 678
+VT
+Nguyễn Văn Tuấn
+18/10/1969 · Nam · Thôn Nà Lốc
+0975 ••• 336
+Đã cấp thẻ điểm danh
+Không có học viên phù hợp
+Hồ sơ chỉ gồm các trường phục vụ thống kê: họ tên, ngày sinh, giới tính, thôn/bản/tổ, số điện thoại.
+Nhập Excel
+Thêm học viên

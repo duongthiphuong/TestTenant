@@ -1,0 +1,15 @@
+Ứng dụng Sở GD&amp;ĐT – Chọn điểm tham gia
+Chọn điểm tham gia
+Đã chọn
+{{ total }}
+/{{ allN }} điểm · 18 xã
+Chọn tất cả
+Bỏ chọn
+Từ 30 điểm trở lên, lớp sẽ phát một chiều.
+Dưới 30 điểm, lớp có thể tương tác hai chiều.
+Xã {{ x.name }}
+{{ x.meta }}
+{{ x.count }}
+{{ p.name }}
+{{ p.dev }}
+Xác nhận {{ total }} điểm

@@ -476,3 +476,63 @@ Kiểm lần cuối: **2026-12-22** · Nguồn: `manual` · ADO: Portal / Portal
 **ADO:** #9412 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9412
 
 ---
+
+### L-31 · [Điểm danh thông minh][Đồng bộ giữa thiết bị] Chuyển dữ liệu sang máy khác: học sinh và khuôn mặt không tới máy nhận, lô nằm ở «Đang chờ» — **Cao**
+
+**Luật:** —
+
+**Môi trường:** `https://i-attendance.ddns.net/sgddtlangson` · UI v1.1.2.2 · commit `884ca69` · 2026-12-23 · trường `00000000` · `admin_A` · máy giả lập, chưa đo trên máy thật
+
+**Tái hiện:** Đồng bộ giữa thiết bị → nguồn: Máy chấm công cổng phía Bắc (4 học sinh) → nhận: cổng phía Đông → Chuyển dữ liệu → mở người dùng trên máy nhận và Lịch sử đồng bộ học sinh. Lặp lại với cổng phía Tây.
+
+**Mong đợi:** Học sinh được phép điểm danh trên máy nhận có tên và khuôn mặt trên máy đó (màn hình ghi «Chuyển khuôn mặt, thẻ, vân tay sang máy khác cùng trường»). Spec không ghi thời gian tối đa (Q-SA-20).
+
+**Thực tế:** Web báo đã xếp lịch 4 học sinh, máy nhận chỉ nhận 2 mẫu vân tay, không có lệnh ghi người dùng / khuôn mặt. Lô 15:50 (cổng Đông) và 16:05 (cổng Tây): tổng 4, thành công 0, lỗi 0, đang chờ 4 (đọc lại 16:33). Không có thông báo lỗi.
+
+**Bằng chứng:** `results/cl-w4-chuyen-2026-12-23T08-49-25/` · `results/cl-w4-tay-2026-12-23T09-04-23/` · `results/cl-w4-lai-2026-12-23T09-33-27/`
+
+**Case:** `CHECKLAI-W4` · **Chạy lại:** `manual`
+
+**ADO:** #9424 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9424
+
+---
+
+### L-32 · [Điểm danh thông minh][Người dùng] «Gán vai trò / trường» với email đã có trong danh sách báo sai nội dung «Tên đăng nhập không hợp lệ» — **Thấp (mức 4)**
+
+**Luật:** —
+
+**Môi trường:** `https://i-attendance.ddns.net/sgddtlangson` · UI v1.1.2.2 · commit `884ca69` · 2026-12-23 · `admin_A` · đo 1 lần
+
+**Tái hiện:** Quản trị → Người dùng → Vai trò và phạm vi trường → «Gán vai trò / trường» → nhập email của tài khoản đã đăng nhập, đã có trong danh sách → vai trò Quản lý, trường khác trường đang gán, mật khẩu tạm → Lưu.
+
+**Mong đợi:** Thông báo cho biết tài khoản đã có trong danh sách và cần dùng nút «Sửa»; không báo lỗi về tên đăng nhập hợp lệ đang dùng được.
+
+**Thực tế:** Hộp thoại không đóng, báo «Không thực hiện được với tài khoản này: Email này đã được dùng; Tên đăng nhập không hợp lệ». API trả 403 `Attendance:EmailLocked` («Không đổi được email sau khi tài khoản đã đăng nhập») dù người dùng không đổi email. Gán bằng nút «Sửa» vẫn được.
+
+**Bằng chứng:** `results/cl-w1-gan-2026-12-23T04-27-16/evidence/S4-sau-luu.png` · `results/cl-w1-gan-2026-12-23T04-27-16/RESULT.json`
+
+**Case:** `CHECKLAI-W1` · **Chạy lại:** `manual`
+
+**ADO:** #9425 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9425
+
+---
+
+### L-33 · [Điểm danh thông minh][Người dùng] «Xóa tài khoản?» ở tab Vai trò và phạm vi trường không xóa tài khoản đăng nhập — **Trung bình (mức 3)**
+
+**Luật:** —
+
+**Môi trường:** https://i-attendance.ddns.net/sgddtlangson · UI v1.1.2.2 · commit 884ca69 · 23/12/2026 · tài khoản admin_A · đo 2 lần
+
+**Tái hiện:** Vào Quản trị → Người dùng → tab Vai trò và phạm vi trường → Chọn tài khoản đã được gán trường và đăng nhập được, bấm biểu tượng xóa → Ở hộp «Xóa tài khoản?» bấm Xóa → Mở tab Tài khoản đăng nhập, tìm tài khoản đó → Đăng nhập bằng tài khoản vừa xóa.
+
+**Mong đợi:** Hộp xác nhận ghi «Xóa tài khoản?» thì tài khoản phải bị xóa, không đăng nhập được nữa. Nếu chủ đích chỉ là gỡ vai trò / phạm vi trường thì hộp xác nhận phải ghi đúng như vậy và người dùng đăng nhập phải thấy thông báo mình chưa được phân quyền. Cần PO / Dev chốt hướng.
+
+**Thực tế:** Dòng biến mất khỏi tab Vai trò và phạm vi trường (DELETE api/app/attendance-account trả 204), nhưng tài khoản vẫn còn ở tab Tài khoản đăng nhập. Đăng nhập lại qua được bước mật khẩu rồi dừng ở «Không tải được phiên làm việc» (Thử lại / Đăng xuất). Đo 2 lần, kết quả giống nhau.
+
+**Bằng chứng:** `results/cl-w1-xoavaitro-2026-12-23T10-58-02/` · `results/cl-w1-dolai-2026-12-23T04-36-04/`
+
+**Case:** `CHECKLAI-W1` · **Chạy lại:** `manual`
+
+**ADO:** #9426 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9426
+
+---

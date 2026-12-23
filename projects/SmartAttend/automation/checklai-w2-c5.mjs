@@ -1,0 +1,21 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w2-c5');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1600,height:1000});
+const t = await openSim(s.browser); t.on('dialog', d=>d.accept());
+await deviceTab(t,'Chấm công 2'); await t.locator('#userFilter').fill('9902'); await t.waitForTimeout(1000);
+await t.locator('table tbody tr').filter({visible:true, hasText:'9902'}).getByRole('button',{name:'Điểm danh người này'}).or(t.locator('table tbody tr').filter({visible:true, hasText:'9902'}).locator('[title="Điểm danh người này"]')).first().click();
+await t.waitForTimeout(1500);
+const m = t.locator('.modal.show'); if (await m.count()) { console.log(await m.innerText()); await m.locator('button[type=submit]').click(); await t.waitForTimeout(1500); }
+console.log('punch', new Date().toLocaleTimeString('vi-VN'));
+const flush = t.locator('#btnFlush'); if (await flush.isVisible()) await flush.click();
+await page.waitForTimeout(100000);
+await deviceTab(t,'Chấm công 2','Nhật ký ADMS');
+console.log((await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').slice(0,220)).filter(x=>/ATTLOG|9902/.test(x)).slice(0,6).join('\n'));
+await login(page, loadCred()); await pickSchool(page);
+const f = api.length;
+await page.goto(`${BASE}/khai-bao/chua-anh-xa`); await page.waitForTimeout(20000);
+console.log(api.slice(f).filter(a=>/unmapped/.test(a.url)).map(a=>`${a.status} ${a.url.split('/api/')[1]} ${a.body.slice(0,600)}`).join('\n'));
+await shot('ax');
+console.log(new Date().toLocaleTimeString('vi-VN'), s.out); await s.browser.close();

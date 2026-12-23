@@ -1,0 +1,23 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { pickSchool } from './checklai-w2-lib.mjs';
+import { now } from './checklai-w3-lib.mjs';
+const s = await open('cl-w5-loi');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await login(page, loadCred()); await pickSchool(page);
+const view = async (tag) => { await page.goto(`${BASE}/ket-noi/nhat-ky`); await page.waitForTimeout(10000);
+  console.log(now(),'BC',tag,JSON.stringify((await page.locator('.ant-table-tbody tr').allInnerTexts()).map(x=>x.replace(/\s+/g,' ')))); await shot('bc-'+tag); };
+const open_ = async (loc, tag) => { const f=api.length; await loc.click(); await page.waitForTimeout(5000);
+  const d = page.locator('.ant-drawer-content:visible, .ant-modal-content:visible');
+  console.log(tag, page.url().split('sgddtlangson')[1], (await d.count()) ? (await d.last().innerText()).replace(/\s+/g,' ').slice(0,900) : (await page.locator('body').innerText()).split('@gmail.com')[1]?.replace(/\s+/g,' ').slice(0,900));
+  console.log(api.slice(f).map(a=>`${a.method} ${a.status} ${a.url.split('/api/')[1]} ${a.body.slice(0,250)}`).join('\n')); await shot(tag); };
+await view('truoc');
+await open_(page.locator('button:not(.row-action)').filter({hasText:'Xem bản ghi lỗi'}), 'nut-tren');
+await view('x'); await open_(page.locator('button.row-action[aria-label="Xem bản ghi lỗi"]'), 'nut-dong');
+await view('y');
+const f = api.length; await page.locator('button').filter({hasText:'Đồng bộ lại bản ghi lỗi'}).click(); await page.waitForTimeout(2500);
+const box = page.locator('.ant-popover:visible, .ant-modal-content:visible');
+if (await box.count()) { console.log('XACNHAN', await box.last().innerText()); await shot('xac-nhan'); await box.last().locator('button').last().click(); await page.waitForTimeout(3000); }
+console.log(now(),'DONGBOLAI', api.slice(f).filter(a=>a.method!=='GET').map(a=>`${a.status} ${a.url.split('/api/')[1]} ${a.body.slice(0,300)}`).join(';'), (await page.locator('.ant-message, .ant-notification').allInnerTexts()).join(' '));
+await view('sau-dong-bo-lai');
+console.log(s.evid); await s.browser.close();

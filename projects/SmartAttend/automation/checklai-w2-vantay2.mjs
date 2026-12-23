@@ -1,0 +1,23 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w2-vantay2');
+const t = await openSim(s.browser);
+t.on('dialog', d=>d.accept());
+await deviceTab(t,'Chấm công 2');
+await t.locator('#userFilter').fill('9901'); await t.waitForTimeout(1000);
+const row = t.locator('table tbody tr').filter({visible:true}).filter({hasText:'9901'});
+await row.locator('button.dropdown-toggle').click(); await t.waitForTimeout(800);
+await t.getByText('Đăng ký ngón 1',{exact:true}).filter({visible:true}).first().click(); await t.waitForTimeout(2500);
+await t.locator('#userFilter').fill('9901'); await t.waitForTimeout(1000);
+console.log('SIM', new Date().toISOString(), await row.innerText());
+await t.locator('#btnFlush').click(); await t.waitForTimeout(100000);
+await t.screenshot({path:s.evid+'/sim-vt.png'});
+const { page, shot, text, api } = s;
+await page.setViewportSize({width:1600,height:1000});
+await login(page, loadCred()); await pickSchool(page);
+await page.getByRole('button',{name:'HỌC SINH'}).click(); await page.getByText('Định danh chưa ánh xạ',{exact:true}).click();
+await page.waitForTimeout(6000);
+console.log(page.url(), (await text()).split('UTC+07:00')[1].slice(0,1500)); await shot('chua-anh-xa');
+const r = page.locator('.ant-table-tbody tr').filter({hasText:'9901'});
+if (await r.count()) { console.log(await r.locator('button').evaluateAll(e=>e.map(x=>x.getAttribute('aria-label')||x.title||x.innerText))); await r.locator('button').first().click(); await page.waitForTimeout(2500); console.log('FORM', await page.locator('.ant-modal-content:visible, .ant-drawer-content:visible').last().innerText()); await shot('form-anh-xa'); }
+console.log(s.out); await s.browser.close();

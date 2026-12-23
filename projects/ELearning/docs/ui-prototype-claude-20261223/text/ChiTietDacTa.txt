@@ -1,0 +1,67 @@
+Đặc tả sub-layout màn xem chi tiết
+DESIGN SPEC · SUB-LAYOUT
+Màn xem chi tiết
+Dùng cho mọi bản ghi xem từ danh sách: hồ sơ học viên, lớp học, đơn vị, tài khoản, nhánh tỉnh. Nằm trong vùng nội dung của khung dùng chung, thay cho mẫu trang danh sách.
+CẤU TRÚC VÙNG NỘI DUNG · BÊN TRONG KHUNG DÙNG CHUNG
+Navbar dùng chung
+Sidebar
+1
+Điều hướng bản ghi: Quay lại · Breadcrumbs · ‹ 2/36 ›
+32px
+2
+Header đối tượng: tên H2 + badge trạng thái · meta · hành động
+H2 32/42
+Phụ
+Chính
+···
+3
+Alert trạng thái (khi có)
+radius 8
+4
+Dải tóm tắt: 3–5 số liệu chính
+1 card
+5
+Tabs: Thông tin chung · danh sách con · lịch sử
+44px
+6
+Cột chính · section card
+≥ 560px
+Section card tiếp theo
+gap 24
+7
+Cột phụ
+320–360px
+Tiến trình
+Hoạt động gần đây
+Lối tắt
+QUY TẮC
+Một hành động chính
+Nút Primary là bước nghiệp vụ tiếp theo của bản ghi (Khóa số liệu, Ghi danh). Hành động ít dùng gom vào nút ···; hành động phá hủy luôn nằm trong ··· và có Modal xác nhận.
+Trạng thái nằm cạnh tên
+Badge trạng thái đặt ngay sau tiêu đề, gồm chữ + icon + màu. Alert ở vùng 3 nói điều cần làm tiếp và có liên kết tới đúng chỗ xử lý.
+Tab đọc theo URL
+Mỗi tab có đường dẫn riêng (?tab=hoc-vien) để chia sẻ và quay lại. Tab đầu luôn là Thông tin chung; tab cuối là Lịch sử thay đổi.
+Section sửa tại chỗ
+Mỗi section có nút Sửa riêng; khi sửa, section chuyển thành form, chân section có Hủy / Lưu thay đổi. Sửa nhiều phần cùng lúc mới mở trang chỉnh sửa đầy đủ.
+Giá trị trống
+Hiện dấu — với caption mô tả lý do khi cần. Không ẩn trường trống để người dùng thấy hồ sơ còn thiếu gì.
+TRẠNG THÁI CỦA MÀN CHI TIẾT
+Trạng thái
+Dấu hiệu
+Cách hiển thị
+Xem (mặc định)
+Đủ quyền, bản ghi đang mở
+Hiện đầy đủ hành động; nút Sửa ở từng section
+Đã khóa số liệu
+Badge
+Đã khóa
+Ẩn nút Sửa; Alert info ghi ai khóa, khi nào và ai có quyền mở khóa
+Đang sửa một section
+Section chuyển thành form
+Các section khác giữ chế độ xem; rời trang khi chưa lưu thì hỏi xác nhận
+Giới hạn quyền xem
+Trường cá nhân bị che
+Hiện 0912 *** 678 và nút Hiện có icon khóa; mỗi lần xem đầy đủ được ghi nhật ký
+Tablet và mobile
+&lt; 1280px / &lt; 768px
+Cột phụ xuống dưới cột chính; tabs cuộn ngang; mobile đưa hành động chính xuống thanh đáy

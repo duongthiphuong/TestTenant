@@ -1,0 +1,29 @@
+Ứng dụng Sở GD&amp;ĐT – Tạo lớp liên xã
+Tạo lớp liên xã
+Tên lớp
+*
+Giảng viên
+*
+Ngày học
+*
+Giờ học
+*
+Xã tham gia
+*
+Tân Lập
+Bắc Hà
+Lùng Phình
++15 xã
+Thêm xã
+Chọn theo khu vực, nhóm xã hoặc từng xã.
+Điểm học tập tham gia
+46 điểm tại 18 xã
+Mặc định chọn tất cả điểm học tập của xã
+Chế độ phát
+Tương tác hai chiều
+Phù hợp lớp dưới 30 điểm
+Phát một chiều
+Đề xuất
+Tự áp dụng khi có từ 30 điểm tham gia
+Học viên điểm danh tại điểm nào thì lượt học được ghi về xã và thôn/bản/tổ trong hồ sơ của học viên.
+Tạo lớp và gửi thông báo cho xã

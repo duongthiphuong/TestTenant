@@ -1,0 +1,16 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, deviceUsers, pickSchool } from './checklai-w2-lib.mjs';
+import { now } from './checklai-w3-lib.mjs';
+const s = await open('cl-w4-cho');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await page.waitForTimeout(360000);
+await login(page, loadCred()); await pickSchool(page);
+const t = await openSim(s.browser);
+const a = await deviceUsers(t,'Chấm công 1','9905',`${s.evid}/dich-9905.png`); console.log(now(),'dich', a.summary, JSON.stringify(a.rows));
+await deviceTab(t,'Chấm công 1','Nhật ký ADMS');
+console.log((await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').replace(/(Content|TMP|Template)=\S+/i,'…').slice(0,170)).filter(x=>/^1[56]:[0-5]/.test(x) && /Lệnh |ATTLOG/.test(x)).slice(0,14));
+await page.goto(`${BASE}/quan-ly/dong-bo-thiet-bi`); await page.waitForTimeout(6000);
+await page.getByText('Lịch sử đồng bộ học sinh').last().click().catch(e=>console.log('khong co link')); await page.waitForTimeout(12000);
+console.log(page.url(), (await page.locator('body').innerText()).split('@gmail.com')[1]?.replace(/\n+/g,' | ').slice(0,2500)); await shot('lich-su');
+console.log(s.evid); await s.browser.close();

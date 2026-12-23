@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chi tiết hồ sơ học viên</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:#EEF1F5}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k3>div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:10px}
+.k3 b{font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.k3 span{font-size:14px;line-height:20px}
+.tabs2{display:flex;border-bottom:1px solid #E4E8EE;margin:0 -16px;padding:0 16px}
+.tabs2 button{flex:1 1 0;min-width:0;height:44px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tabs2 button[aria-selected="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#EEF1F5;color:#4A5568;font-size:12px;line-height:16px}
+.panel{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;overflow:hidden}
+.it{padding:12px 16px;border-bottom:1px solid #EEF1F5;display:flex;flex-direction:column;gap:10px}
+.it:last-child{border-bottom:0}
+.top{display:flex;align-items:flex-start;gap:12px}
+.ln{display:block;font-size:12px;line-height:18px;font-weight:600;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.nm{font-size:16px;line-height:24px;font-weight:600}
+.mt{font-size:14px;line-height:20px;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.err{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:14px;line-height:20px;color:#C0251C}
+.wrn{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:14px;line-height:20px;color:#A64B06}
+.tg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:-6px}
+.b36{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.bo{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4}.bo:hover{border-color:#1059BE;color:#1059BE;background:#F8F9FB}
+.bt{background:#DCE8FA;color:#0C4A9E;border:1px solid #DCE8FA}.bt:hover{background:#CDDFF8}
+.bl{background:transparent;color:#1059BE;border:0;padding:0 8px}.bl:hover{background:#F0F5FD}
+.cmp{border:1px solid #F6C98E;border-radius:10px;background:#FFFBF4;overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.cmp th{font-weight:600;color:#5F6B7D;text-align:left;padding:8px 10px;background:#FEF3E2;font-size:12px;line-height:16px}
+.cmp td{padding:6px 10px;border-top:1px solid #FBE3C2;vertical-align:top;font-variant-numeric:tabular-nums}
+.cmp td:first-child{color:#5F6B7D;width:72px}
+.cmp .diff{color:#C0251C;font-weight:600}
+.cmp .same{color:#1A2233}
+.cmp-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-top:1px solid #FBE3C2}
+.b40{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;width:100%}
+.b48{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}.bp:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}
+.bd{background:#EEF1F5;color:#9AA4B4;border:1px solid #EEF1F5;cursor:not-allowed}
+.ov{position:absolute;inset:0;z-index:50;background:rgba(16,24,40,.56);display:flex;align-items:flex-end}
+.sheet{width:100%;box-sizing:border-box;padding:8px 16px 28px;border-radius:16px 16px 0 0;background:#FFFFFF;display:flex;flex-direction:column;gap:16px;position:sticky;bottom:0}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>span{font-size:14px;line-height:20px;font-weight:500;color:#1A2233}
+.fl>span em{font-style:normal;color:#C0251C}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1A2233}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1A2233}
+.inp:focus-within{border-color:#1059BE;box-shadow:0 0 0 3px #DCE8FA}
+.ferr{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#C0251C}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:#EEF1F5}
+.seg span{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:600;color:#4A5568}
+.seg span[data-on="true"]{background:#FFFFFF;color:#0C4A9E;box-shadow:0 1px 2px rgba(10,42,92,.12)}
+.bdg{background:#FFFFFF;color:#C0251C;border:1px solid #D3D9E2}.bdg:hover{background:#FDE8E7;border-color:#C0251C}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;flex-direction:column;gap:8px}
+button:focus-visible,a:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.bdl{color:#C0251C}.bdl:hover{background:#FDECEA;color:#9A1D16}.bdl:active{background:#F1ABA5}.bt[aria-expanded="true"],.bt:active{background:#8DB3E8;border-color:#8DB3E8;color:#0B3A80}.sec{display:flex;flex-direction:column;gap:8px}.sec>h2{margin:0;padding:0 2px;font-size:14px;line-height:20px;font-weight:600;color:#5F6B7D}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-HocVien.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Hồ sơ học viên</h1><a href="MB-CaNhan-CanBo.dc.html" aria-label="Đóng quản lý trung tâm" style="width: 28px; height: 28px; flex: none; margin: 0 8px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #1A2233; background: #FFFFFF; border: 1px solid #E4E8EE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 8px"><span style="width: 48px; height: 48px; flex: none; border-radius: 999px; background: #DCE8FA; color: #0C4A9E; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">TM</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><strong style="font-size: 18px; line-height: 26px">Lò Thị Mai</strong><sc-if value="{{ dup }}" hint-placeholder-val="{{ true }}"><span class="tg" style="background: #FEF3E2; color: #A64B06">Hồ sơ trùng</span></sc-if></span><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">HV-00297 · Tạo 21/12/2026</span></span><a class="b36 bl" href="MB-TT-HocVien-Them.dc.html" style="align-self: flex-start; margin: -6px -8px 0 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Sửa</a></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px"><span style="color: #5F6B7D">Ngày sinh</span><span style="font-weight: 500; text-align: right">07/02/1988</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px"><span style="color: #5F6B7D">Giới tính</span><span style="font-weight: 500; text-align: right">Nữ</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px"><span style="color: #5F6B7D">Thôn/bản/tổ</span><span style="font-weight: 500; text-align: right">Thôn Nà Pồng</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px"><span style="color: #5F6B7D">Số điện thoại</span><span style="font-weight: 500; text-align: right">0912 345 458</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px"><span style="color: #5F6B7D">Điện thoại thông minh</span><span style="font-weight: 500; text-align: right">Không có</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px; line-height: 20px"><span style="color: #5F6B7D">Thẻ điểm danh</span><span style="font-weight: 500; text-align: right; color: #A64B06">Cần cấp thẻ</span></div>
+<a href="MB-TT-TheQR.dc.html" class="b40 bo" style="width: 100%; margin-top: 8px; text-decoration: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3M21 14v.01M14 21h7v-3"></path></svg>Cấp thẻ điểm danh</a>
+</section>
+<sc-if value="{{ dup }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FEF3E2; border: 1px solid #F6C98E"><div style="display: flex; gap: 10px; font-size: 14px; line-height: 20px; color: #1A2233"><span style="display: flex; color: #A64B06"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex: none"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4M12 17h.01"></path></svg></span><span style="flex: 1">Hồ sơ này có thể trùng với <b>HV-00214 · Lò Thị Mai</b>. Kiểm tra để gộp hoặc xác nhận không trùng.</span></div><button type="button" class="b40 bo" aria-haspopup="dialog" onClick="{{ openCheck }}" style="width: 100%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Kiểm tra trùng</button></div></sc-if>
+<sc-if value="{{ merged }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #E5F4EC; color: #0E7A4F; font-size: 14px; line-height: 20px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex: none"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg><span style="flex: 1">{{ resultMsg }}</span></div></sc-if>
+<section class="sec"><h2>Lớp học</h2><div class="panel"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #EEF1F5"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">Lớp Nà Pồng 01</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Trồng trọt cây ăn quả · 7/10 buổi</span></span><span class="tg" style="background: #E5F4EC; color: #0E7A4F">Đang học</span></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 0"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">Lớp Tin học 02</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Tin học cơ bản · 8/8 buổi</span></span><span class="tg" style="background: #DCE8FA; color: #0C4A9E">Hoàn thành</span></div></div></section>
+</main>
+</div>
+
+<!-- POP-UP KIỂM TRA HỒ SƠ TRÙNG -->
+<sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}">
+<div class="ov">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mg-h">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #D3D9E2"></span>
+<div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><h2 id="mg-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0A2A5C">Kiểm tra hồ sơ trùng</h2><span class="mt">HV-00297 và HV-00214</span></div><button type="button" class="ib" aria-label="Đóng" onClick="{{ closeCheck }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: #5F6B7D; padding-bottom: 6px; border-bottom: 1px solid #E4E8EE"><span>Trường</span><span>Hồ sơ này</span><span>Hồ sơ đã có</span></div>
+<sc-for list="{{ mRows }}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px; align-items: center"><span style="color: #5F6B7D">{{ r.label }}</span><span style="{{ r.aSt }}">{{ r.a }}</span><span style="{{ r.bSt }}">{{ r.b }}</span></div></sc-for>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #5F6B7D">Giá trị màu xanh sẽ được giữ lại. Lịch sử học và điểm danh được gộp vào hồ sơ chính.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Giữ hồ sơ chính</span><div class="panel">
+<button type="button" onClick="{{ pickExist }}" role="radio" aria-checked="{{ kExist }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-bottom: 1px solid #EEF1F5; background: #FFFFFF; text-align: left; font: inherit; color: inherit; cursor: pointer"><span style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: {{ ringExist }}; box-sizing: border-box"></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">Hồ sơ đã có · HV-00214</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Đang học Tin học cơ bản · tạo 03/2025</span></span></button>
+<button type="button" onClick="{{ pickThis }}" role="radio" aria-checked="{{ kThis }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; background: #FFFFFF; text-align: left; font: inherit; color: inherit; cursor: pointer"><span style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: {{ ringThis }}; box-sizing: border-box"></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">Hồ sơ này · HV-00297</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Tạo 21/12/2026</span></span></button>
+</div></div>
+<div style="display: flex; gap: 8px"><button type="button" class="b48 bo" style="flex: 1" onClick="{{ notDup }}">Không trùng</button><button type="button" class="b48 bp" style="flex: 2" onClick="{{ doMerge }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m8 6 4-4 4 4"></path><path d="M12 2v10.3a4 4 0 0 1-1.17 2.87L4 22"></path><path d="m20 22-5-5"></path></svg>Gộp hồ sơ</button></div>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false, k: 0, res: '' }; }
+renderVals() {
+const st = this.state, keepThis = st.k === 1;
+const R = [['Họ và tên', 'Lò Thị Mai', 'Lò Thị Mai'], ['Ngày sinh', '07/02/1988', '07/02/1988'], ['Giới tính', 'Nữ', 'Nữ'], ['Thôn/bản/tổ', 'Thôn Nà Pồng', 'Thôn Nà Pồng'], ['Số điện thoại', '0912 345 458', '0386 204 120']];
+const on = 'font-weight: 600; color: #0E7A4F', off = 'color: #8792A4', eq = 'font-weight: 600';
+return {
+  dup: !st.res, merged: !!st.res, resultMsg: st.res === 'merge' ? 'Đã gộp vào hồ sơ ' + (keepThis ? 'HV-00297' : 'HV-00214') + '.' : 'Đã xác nhận không trùng.',
+  checking: st.open, openCheck: () => this.setState({ open: true }), closeCheck: () => this.setState({ open: false }),
+  mRows: R.map(([label, a, b]) => ({ label, a, b, aSt: a === b ? eq : (keepThis ? on : off), bSt: a === b ? eq : (keepThis ? off : on) })),
+  kExist: String(!keepThis), kThis: String(keepThis),
+  ringExist: !keepThis ? '7px solid #1059BE' : '2px solid #8792A4', ringThis: keepThis ? '7px solid #1059BE' : '2px solid #8792A4',
+  pickExist: () => this.setState({ k: 0 }), pickThis: () => this.setState({ k: 1 }),
+  notDup: () => this.setState({ open: false, res: 'no' }), doMerge: () => this.setState({ open: false, res: 'merge' }),
+};
+}
+}
+</script>
+</body>
+</html>

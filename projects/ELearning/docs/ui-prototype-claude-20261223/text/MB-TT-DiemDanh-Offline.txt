@@ -1,0 +1,46 @@
+Điểm danh
+Điểm danh
+Không có kết nối mạng.
+&nbsp;{{ pendN }} lượt đang lưu trên máy, tự đồng bộ khi có mạng.
+Trực tiếp
+Đã đồng bộ
+Ngoại tuyến
+Buổi 8 · Thứ Tư, 23/12/2026
+07:30 – 09:30 · Lớp Nà Pồng 01
+Có mặt
+{{ present }}
+/ 46 học viên
+Quét mã QR học viên
+{{ t.label }}
+Học viên mở ứng dụng và quét mã này
+Mã chỉ dùng cho buổi 8 · tự đổi sau
+24
+giây
+Đang ngoại tuyến: máy học viên cũng lưu lượt quét và tự gửi khi có mạng.
+Hiện toàn màn hình
+Đưa mã QR trên thẻ học viên vào khung
+Vàng A Chứ
+· có mặt lúc 07:35
+Dùng cho học viên không có điện thoại thông minh. Quét liên tục, không cần bấm.
+{{ f.label }}
+{{ r.ini }}
+{{ r.name }}
+{{ r.meta }}
+·
+Chờ đồng bộ
+{{ r.btn }}
+Hiển thị 6 / 46 học viên
+Vừa điểm danh
+{{ r.ini }}
+{{ r.name }}
+{{ r.meta }}
+·
+Chờ đồng bộ
+{{ r.btn }}
+Quét mã QR học viên
+Đưa mã QR trên thẻ hoặc điện thoại của học viên vào khung. Đang ngoại tuyến: lượt quét được lưu trên máy.
+{{ lastName }}
+đã điểm danh thành công · {{ lastTime }}
+Xong
+Người điểm danh: Lường Thị Hoa · mỗi lượt lưu kèm thời gian
+Hoàn tất điểm danh

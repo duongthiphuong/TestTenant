@@ -1,0 +1,11 @@
+﻿import { open } from './checklai-lib.mjs';
+import { openSim, deviceTab } from './checklai-w2-lib.mjs';
+const s = await open('cl-w6-nhatky');
+const t = await openSim(s.browser);
+await deviceTab(t,'Chấm công 1','Nhật ký ADMS');
+const rows = (await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').slice(0,150));
+console.log(rows.slice(0,40).join('\n'));
+await t.screenshot({path:`${s.evid}/adms.png`,fullPage:true});
+await deviceTab(t,'Chấm công 1','Tổng quan');
+console.log((await t.locator('body').innerText()).replace(/\n+/g,' | ').slice(0,1200));
+console.log(s.evid); await s.browser.close();

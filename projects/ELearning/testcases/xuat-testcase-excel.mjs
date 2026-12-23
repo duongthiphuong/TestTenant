@@ -1,4 +1,7 @@
-/** Ghi toàn bộ testcase của các đợt (<phân hệ>/tc-data/w*.mjs) vào testcase_ELearning.xlsx. Giữ cột kết quả theo ID khi xuất lại. */
+/**
+ * Ghi testcase của các đợt (<phân hệ>/tc-data/w*.mjs) và đợt UI theo design (design-ui/tc-data) vào testcase_ELearning.xlsx.
+ * Sheet đợt w* đã có thì giữ nguyên (không xóa, không dựng lại); sheet design-ui dựng lại, giữ cột kết quả theo ID.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,16 +19,24 @@ const files = fs.readdirSync(HERE, { withFileTypes: true }).filter((d) => d.isDi
   const dir = path.join(HERE, d.name, 'tc-data');
   return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^w\d+\.mjs$/.test(f)).map((f) => ({ f, p: path.join(dir, f) })) : [];
 }).sort((a, b) => a.f.localeCompare(b.f, 'en', { numeric: true }));
+// Đợt UI theo design: chỉ nạp file điểm vào (mbdan-1…3, mbtt-1…2 đã được mbdan.mjs, mbtt.mjs nạp)
+for (const f of ['web-1.mjs', 'web-2.mjs', 'web-3.mjs', 'mbdan.mjs', 'mbtt.mjs', 'mbsoxa.mjs']) {
+  files.push({ f, p: path.join(HERE, 'design-ui/tc-data', f), design: true });
+}
+
+const { apDung } = await import(pathToFileURL(path.join(HERE, 'design-ui/tc-data/bo-trung.mjs')).href);
 
 const sheets = []; // { name, prefix, cases }
 const ids = new Set();
 const problems = [];
-for (const { f, p } of files) {
-  const { CASES, SHEETS } = await import(pathToFileURL(p).href);
+for (const { f, p, design } of files) {
+  const mod = await import(pathToFileURL(p).href);
+  const { SHEETS } = mod;
+  const CASES = design ? apDung(mod.CASES) : mod.CASES;
   for (const [prefix, name] of Object.entries(SHEETS)) {
     if (name.length > 31 || /[:\\/?*[\]]/.test(name)) problems.push(`${f}: tên sheet lỗi ${name}`);
     if (sheets.some((s) => s.name === name || s.prefix === prefix)) problems.push(`${f}: trùng sheet/prefix ${prefix}`);
-    sheets.push({ name, prefix, cases: CASES.filter((c) => c.id.replace(/_[^_]+$/, '') === prefix) });
+    sheets.push({ name, prefix, design, cases: CASES.filter((c) => c.id.replace(/_[^_]+$/, '') === prefix) });
   }
   for (const c of CASES) {
     if (ids.has(c.id)) problems.push(`${f}: trùng ID ${c.id}`);
@@ -54,8 +65,15 @@ await wb.xlsx.readFile(fs.existsSync(OUT) ? OUT : MAU);
 const mau = wb.getWorksheet('Mẫu chức năng');
 if (mau) wb.removeWorksheet(mau.id);
 
-for (const { name, cases } of sheets) {
+for (const { name, cases, design } of sheets) {
   const old = wb.getWorksheet(name);
+  if (old && !design) {
+    const have = new Set();
+    old.eachRow((r) => have.add(r.getCell(1).value));
+    const thieu = cases.filter((c) => !have.has(c.id)).map((c) => c.id);
+    if (thieu.length) console.log(`CẢNH BÁO: sheet cũ «${name}» giữ nguyên, chưa có ${thieu.join(', ')}`);
+    continue;
+  }
   const kept = {};
   if (old) {
     old.eachRow((r) => { kept[r.getCell(1).value] = [r.getCell(11).value || '', r.getCell(12).value || '']; });

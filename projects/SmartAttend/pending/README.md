@@ -131,6 +131,78 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
+### Q-SA-15 · «Xóa» ở tab Vai trò và phạm vi trường có phải xóa cả tài khoản đăng nhập không?
+- **Phát sinh:** Check lại W1 23/12/2026 — hộp xác nhận ghi «Xóa tài khoản?» nhưng tài khoản đăng nhập vẫn còn; đăng nhập gặp «Không tải được phiên làm việc»
+- **Điền vào:** `results/checklai-20261223/W1-quan-ly-nguoi-dung.md` bước 12
+- **Ảnh hưởng:** chấm đạt / lỗi chức năng Quản lý người dùng
+- **Cần ai trả lời:** PO / Dev
+
+---
+
+### Q-SA-16 · Lưu mặt học sinh thì bao giờ học sinh đó được đẩy xuống máy, và xuống những máy nào?
+- **Phát sinh:** Check lại W2 23/12/2026 — đo lại lúc 15:21 thì máy cổng Bắc nhận sau khoảng 30 giây; máy `123` và cổng Tây chưa lần nào nhận
+- **Điền vào:** `results/checklai-20261223/W2-ma-hs-the-khuon-mat-van-tay.md` mục 3, 5, 7
+- **Ảnh hưởng:** chấm đạt / lỗi a.8; ảnh hưởng W3, W4
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-SA-17 · Trạng thái vân tay «Chưa rõ» chuyển sang «Đã có» khi nào?
+- **Phát sinh:** Check lại W2 — máy đã có vân tay, đã ánh xạ, đã «Đọc vân tay», web vẫn «Chưa rõ»
+- **Điền vào:** cùng file W2, mục 6
+- **Ảnh hưởng:** chấm đạt / lỗi trạng thái vân tay
+- **Cần ai trả lời:** Dev / BA
+
+---
+
+### Q-SA-18 · Xóa học sinh trên web có phải xóa luôn PIN và vân tay trên máy không?
+- **Phát sinh:** Check lại W2 — hộp xác nhận chỉ nói «Ảnh trên thiết bị cũng được yêu cầu xóa»
+- **Điền vào:** cùng file W2, mục 8
+- **Ảnh hưởng:** chấm xóa học sinh
+- **Cần ai trả lời:** PO / Dev
+
+---
+
+### Q-SA-19 · Học sinh chấm ở máy ngoài «Khu vực được điểm danh» thì phải chặn, gắn nhãn hay ghi nhận bình thường? Có đẩy học sinh xuống máy ngoài khu vực không?
+- **Phát sinh:** Check lại W3 23/12/2026 — lượt ngoài khu vực được ghi nhận như thường; máy ngoài khu vực vẫn nhận tên và mặt
+- **Điền vào:** `results/checklai-20261223/W3-phan-quyen-khu-vuc.md`
+- **Ảnh hưởng:** chấm đạt / lỗi a.10
+- **Cần ai trả lời:** PO / BA
+
+---
+
+### Q-SA-20 · Vì sao lệnh ghi học sinh xuống máy cổng Đông / Tây nằm mãi ở «Đang chờ»? Bao lâu thì được coi là lỗi?
+- **Phát sinh:** Check lại W4 23/12/2026 — chuyển Bắc → Đông, Bắc → Tây: thành công 0, đang chờ 4; máy chỉ nhận vân tay
+- **Điền vào:** `results/checklai-20261223/W4-dong-bo-giua-thiet-bi.md` mục 3–5
+- **Ảnh hưởng:** chấm đạt / lỗi b.5, a.8
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-SA-21 · Báo cáo lịch sử đồng bộ điểm danh có phải cho chọn khoảng ngày không?
+- **Phát sinh:** Check lại W5 23/12/2026 — dòng trống ghi «trong khoảng đã chọn», màn hình không có ô chọn ngày
+- **Điền vào:** `results/checklai-20261223/W5-lich-su-dong-bo-diem-danh.md`
+- **Ảnh hưởng:** chấm đạt / lỗi b.19
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-SA-22 · Xóa học sinh thì lượt chấm chưa đồng bộ của em đó có còn phải gửi sang phần mềm trường không?
+- **Phát sinh:** Check lại W5 — sau khi xóa học sinh, `GET attendance` không trả lượt của em đó
+- **Điền vào:** cùng file W5
+- **Ảnh hưởng:** mất dữ liệu điểm danh phía phần mềm trường
+- **Cần ai trả lời:** PO / Dev
+
+---
+
+### Q-SA-23 · Mất kết nối máy có phải báo trên chuông thông báo của web không, hay chỉ gửi qua địa chỉ nhận cảnh báo? Xin một địa chỉ nhận cảnh báo nội bộ để đo.
+- **Phát sinh:** Check lại W6 23/12/2026 — máy «Ngoại tuyến» hơn 30 phút, chuông không có thông báo; chưa có nơi nhận để đo phần gửi
+- **Điền vào:** `results/checklai-20261223/W6-canh-bao-mat-ket-noi.md` mục 5, 6
+- **Ảnh hưởng:** chấm đạt / lỗi a.12
+- **Cần ai trả lời:** Dev / PO
+
+---
+
 ### Q-UI-01 · Copy thông báo lỗi validation / Quên MK / format URL webhook / khoảng ngày báo cáo
 - **Phát sinh:** Jordan SATUI · expected PENDING trên nhiều màn
 - **Điền vào:** expected các case SATUI validation

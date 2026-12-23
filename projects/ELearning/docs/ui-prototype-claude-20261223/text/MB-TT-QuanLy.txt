@@ -1,0 +1,546 @@
+Ứng dụng cán bộ – Quản lý trung tâm
+Quản lý trung tâm
+Trung tâm học tập cộng đồng xã Tân Lập
+Khoá học
+Lịch học
+1
+Hồ sơ học viên
+5
+Thẻ QR
+Đăng ký học
+12
+Khảo sát
+Năm học {{ yearLabel }}
+Năm học {{ o.label }}
+{{ yearNote }}
+12
+Lớp đang mở
++3 so với cùng kỳ
+318
+Học viên
++41 so với cùng kỳ
+416
+Lượt người học
++87 so với cùng kỳ
+87%
+Chuyên cần TB
++2 điểm so với cùng kỳ
+Lượt người học theo tháng
+Năm học này so với cùng kỳ năm trước
+Năm học 2026–2027
+Năm học trước
+0
+35
+70
+105
+140
+T9 · Năm trước: 58 lượt
+T9 · Năm nay: 64 lượt
+64
+T9
+T10 · Năm trước: 96 lượt
+T10 · Năm nay: 112 lượt
+112
+T10
+T11 · Năm trước: 104 lượt
+T11 · Năm nay: 131 lượt
+131
+T11
+T12 · Năm trước: 71 lượt
+T12 · Năm nay: 109 lượt
+109
+T12
+Xem bảng số liệu
+Tháng
+Năm này
+Năm trước
+Chênh lệch
+T9
+64
+58
++6
+T10
+112
+96
++16
+T11
+131
+104
++27
+T12
+109
+71
++38
+Ẩn bảng số liệu
+Lượt người học theo thôn/bản/tổ
+So với chỉ tiêu được giao · vạch đậm là chỉ tiêu
+Thôn Nà Pồng
+142
+/ 150 chỉ tiêu
+95%
+Nhà văn hóa xã
+96
+/ 80 chỉ tiêu
+120%
+Thôn Nà Lốc
+64
+/ 80 chỉ tiêu
+80%
+Thôn Phìn Chư
+55
+/ 60 chỉ tiêu
+92%
+Bản Khoang
+38
+/ 60 chỉ tiêu
+63%
+Thôn Lũng Pô
+21
+/ 40 chỉ tiêu
+52%
+Lớp học theo hình thức
+12 lớp trong năm học
+Trực tiếp: 6 lớp
+Kết hợp: 3 lớp
+Trực tuyến: 2 lớp
+Video bài giảng: 1 lớp
+12
+lớp
+Trực tiếp
+6
+50%
+Kết hợp
+3
+25%
+Trực tuyến
+2
+17%
+Video bài giảng
+1
+8%
+Trực tuyến và kết hợp: 42% · ngưỡng nhóm 2 ≥ 20%
+Tỷ lệ chuyên cần theo tuần
+8 tuần gần nhất, các lớp trực tiếp
+60%
+70%
+80%
+90%
+100%
+Mục tiêu 80%
+T44
+T45
+T46
+T47
+T48
+T49
+T50
+T51
+T44: 82%
+T45: 85%
+T46: 79%
+T47: 84%
+T48: 88%
+T49: 86%
+T50: 90%
+T51: 87%
+87%
+Xem bảng số liệu
+Tuần
+Chuyên cần
+T44
+82%
+T45
+85%
+T46
+79%
+T47
+84%
+T48
+88%
+T49
+86%
+T50
+90%
+T51
+87%
+Ẩn bảng số liệu
+31
+Lớp đã mở
++9 so với năm trước
+612
+Học viên
++114 so với năm trước
+740
+Lượt người học
++97 so với năm trước
+85%
+Chuyên cần TB
++4 điểm so với năm trước
+Lượt người học theo tháng
+So với năm học trước
+Năm học 2025–2026
+Năm học trước
+0
+35
+70
+105
+T9 · Năm trước: 50 lượt
+T9 · Năm nay: 58 lượt
+58
+T9
+T10 · Năm trước: 80 lượt
+T10 · Năm nay: 96 lượt
+96
+T10
+T11 · Năm trước: 92 lượt
+T11 · Năm nay: 104 lượt
+104
+T11
+T12 · Năm trước: 66 lượt
+T12 · Năm nay: 71 lượt
+71
+T12
+T1 · Năm trước: 55 lượt
+T1 · Năm nay: 62 lượt
+62
+T1
+T2 · Năm trước: 79 lượt
+T2 · Năm nay: 88 lượt
+88
+T2
+T3 · Năm trước: 81 lượt
+T3 · Năm nay: 95 lượt
+95
+T3
+T4 · Năm trước: 77 lượt
+T4 · Năm nay: 90 lượt
+90
+T4
+T5 · Năm trước: 63 lượt
+T5 · Năm nay: 76 lượt
+76
+T5
+Xem bảng số liệu
+Tháng
+Năm này
+Năm trước
+Chênh lệch
+T9
+58
+50
++8
+T10
+96
+80
++16
+T11
+104
+92
++12
+T12
+71
+66
++5
+T1
+62
+55
++7
+T2
+88
+79
++9
+T3
+95
+81
++14
+T4
+90
+77
++13
+T5
+76
+63
++13
+Ẩn bảng số liệu
+Lớp học theo hình thức
+31 lớp trong năm học
+Trực tiếp: 21 lớp
+Kết hợp: 5 lớp
+Trực tuyến: 4 lớp
+Video bài giảng: 1 lớp
+31
+lớp
+Trực tiếp
+21
+68%
+Kết hợp
+5
+16%
+Trực tuyến
+4
+13%
+Video bài giảng
+1
+3%
+Trực tuyến và kết hợp: 29% · ngưỡng nhóm 2 ≥ 20%
+Lượt người học theo thôn/bản/tổ
+So với chỉ tiêu được giao · vạch đậm là chỉ tiêu
+Thôn Nà Pồng
+248
+/ 240 chỉ tiêu
+103%
+Nhà văn hóa xã
+156
+/ 150 chỉ tiêu
+104%
+Thôn Nà Lốc
+121
+/ 130 chỉ tiêu
+93%
+Thôn Phìn Chư
+98
+/ 100 chỉ tiêu
+98%
+Bản Khoang
+71
+/ 90 chỉ tiêu
+79%
+Thôn Lũng Pô
+46
+/ 60 chỉ tiêu
+77%
+Tỷ lệ chuyên cần theo tuần
+8 tuần cuối năm học, các lớp trực tiếp
+60%
+70%
+80%
+90%
+100%
+Mục tiêu 80%
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+T21
+T14: 83%
+T15: 86%
+T16: 84%
+T17: 81%
+T18: 85%
+T19: 87%
+T20: 84%
+T21: 85%
+85%
+Xem bảng số liệu
+Tuần
+Chuyên cần
+T14
+83%
+T15
+86%
+T16
+84%
+T17
+81%
+T18
+85%
+T19
+87%
+T20
+84%
+T21
+85%
+Ẩn bảng số liệu
+22
+Lớp đã mở
++4 so với năm trước
+498
+Học viên
++52 so với năm trước
+643
+Lượt người học
++76 so với năm trước
+81%
+Chuyên cần TB
+-2 điểm so với năm trước
+Lượt người học theo tháng
+So với năm học trước
+Năm học 2024–2025
+Năm học trước
+0
+35
+70
+105
+T9 · Năm trước: 44 lượt
+T9 · Năm nay: 50 lượt
+50
+T9
+T10 · Năm trước: 70 lượt
+T10 · Năm nay: 80 lượt
+80
+T10
+T11 · Năm trước: 81 lượt
+T11 · Năm nay: 92 lượt
+92
+T11
+T12 · Năm trước: 60 lượt
+T12 · Năm nay: 66 lượt
+66
+T12
+T1 · Năm trước: 49 lượt
+T1 · Năm nay: 55 lượt
+55
+T1
+T2 · Năm trước: 70 lượt
+T2 · Năm nay: 79 lượt
+79
+T2
+T3 · Năm trước: 72 lượt
+T3 · Năm nay: 81 lượt
+81
+T3
+T4 · Năm trước: 66 lượt
+T4 · Năm nay: 77 lượt
+77
+T4
+T5 · Năm trước: 55 lượt
+T5 · Năm nay: 63 lượt
+63
+T5
+Xem bảng số liệu
+Tháng
+Năm này
+Năm trước
+Chênh lệch
+T9
+50
+44
++6
+T10
+80
+70
++10
+T11
+92
+81
++11
+T12
+66
+60
++6
+T1
+55
+49
++6
+T2
+79
+70
++9
+T3
+81
+72
++9
+T4
+77
+66
++11
+T5
+63
+55
++8
+Ẩn bảng số liệu
+Lớp học theo hình thức
+22 lớp trong năm học
+Trực tiếp: 19 lớp
+Kết hợp: 1 lớp
+Trực tuyến: 1 lớp
+Video bài giảng: 1 lớp
+22
+lớp
+Trực tiếp
+19
+86%
+Kết hợp
+1
+5%
+Trực tuyến
+1
+5%
+Video bài giảng
+1
+5%
+Trực tuyến và kết hợp: 9% · ngưỡng nhóm 2 ≥ 20%
+Lượt người học theo thôn/bản/tổ
+So với chỉ tiêu được giao · vạch đậm là chỉ tiêu
+Thôn Nà Pồng
+205
+/ 220 chỉ tiêu
+93%
+Nhà văn hóa xã
+131
+/ 140 chỉ tiêu
+94%
+Thôn Nà Lốc
+109
+/ 120 chỉ tiêu
+91%
+Thôn Phìn Chư
+87
+/ 90 chỉ tiêu
+97%
+Bản Khoang
+64
+/ 80 chỉ tiêu
+80%
+Thôn Lũng Pô
+47
+/ 60 chỉ tiêu
+78%
+Tỷ lệ chuyên cần theo tuần
+8 tuần cuối năm học, các lớp trực tiếp
+60%
+70%
+80%
+90%
+100%
+Mục tiêu 80%
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+T21
+T14: 78%
+T15: 80%
+T16: 79%
+T17: 82%
+T18: 80%
+T19: 83%
+T20: 81%
+T21: 81%
+81%
+Xem bảng số liệu
+Tuần
+Chuyên cần
+T14
+78%
+T15
+80%
+T16
+79%
+T17
+82%
+T18
+80%
+T19
+83%
+T20
+81%
+T21
+81%
+Ẩn bảng số liệu

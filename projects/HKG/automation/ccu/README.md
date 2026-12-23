@@ -52,4 +52,7 @@ Bằng chứng thô từng lần chạy: `projects/HKG/results/ccu-<scenario>-<s
 |---|---|---|---|
 | `qa-ccu-01`…`qa-ccu-450` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp / ceiling | QA HKG | `node seed-ccu-users.js --purge` |
 
+**23/12/2026:** pool đã **xóa hết** (450 → 0, đếm lại bằng `node count-ccu-users.cjs`; bằng chứng `results/ccu-purge-20261223/`). Muốn đo CCU tiếp phải seed lại.
+⚠ **Chưa sạch hẳn:** danh bạ `/odata/ObjectAssigns` còn 300 mục CCU (`isNotActive=true`), vẫn hiện trong ô chọn Chủ trì; còn 5 phiếu `QA-AUTOTEST-CCU Phiếu`. Chi tiết `results/ccu-purge-20261223/leftover.json`.
+
 API origin thực tế trên product-qc: `https://imeeting.qchub.vn` (UI `imeeting-qc`).

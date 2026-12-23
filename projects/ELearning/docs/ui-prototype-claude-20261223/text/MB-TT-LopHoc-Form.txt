@@ -1,0 +1,71 @@
+Quản lý trung tâm – Sửa lớp học
+Sửa lớp học
+Đang học · 46/50 học viên · Buổi 7/10
+Thuộc khoá học
+Trồng trọt cây ăn quả
+Kết hợp · Khuyến nông – trồng trọt · 10 buổi × 2 giờ · Miễn phí
+Thông tin cố định theo khoá học, sửa ở màn khoá học.
+Thông tin lớp
+Tên lớp
+*
+Đơn vị tổ chức
+*
+Thôn Nà Pồng
+Trung tâm học tập cộng đồng hoặc thôn/bản/tổ mở lớp. Lượt người học được ghi về đơn vị này.
+Giáo viên và địa điểm
+Giáo viên
+*
+Hoàng Văn Pao · Trung tâm Khuyến nông
+Điểm học tập
+*
+Nhà văn hóa thôn Nà Pồng
+Hệ thống kiểm tra trùng lịch của điểm học tập và giáo viên khi tạo lịch.
+Liên kết phòng học trực tuyến
+Có thể để trống, hệ thống tạo phòng khi lập lịch.
+Thời gian và quy mô
+Ngày bắt đầu
+*
+Ngày kết thúc
+*
+{{ cntLabel }}
+{{ cntHint }} · khoá quy định 10
+Học viên dự kiến
+*
+Lịch học
+Ngày học trong tuần
+*
+T2
+T3
+T4
+T5
+T6
+T7
+CN
+Chọn một hoặc nhiều ngày.
+Cùng khung giờ cho các ngày
+Tắt để đặt giờ riêng cho từng ngày
+Giờ bắt đầu
+*
+Giờ kết thúc
+*
+Khung giờ từng ngày
+*
+{{ sl.day }}
+–
+Lặp lại
+Hằng tuần
+{{ sumTitle }}
+{{ sumText }}
+Thứ Sáu trùng điểm học tập với lớp "Kỹ năng số cơ bản" (3 buổi). Đổi giờ hoặc chọn ngày khác.
+Không trùng lịch giáo viên và điểm học tập
+Từng buổi có thể điều chỉnh riêng trong Quản lý lịch học.
+Bài giảng video
+12 bài giảng · 3 giờ 40 phút
+Chọn từ kho học liệu hoặc tải lên
+Điều kiện hoàn thành
+*
+Xem hết bài giảng và làm bài kiểm tra
+Cho phép tải về để xem khi không có mạng
+Lớp video bài giảng không cần lịch học và điểm học tập. Học viên học theo tiến độ riêng trong thời gian mở lớp.
+Hủy
+Lưu thay đổi

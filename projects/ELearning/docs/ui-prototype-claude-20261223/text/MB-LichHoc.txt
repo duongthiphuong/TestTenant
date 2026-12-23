@@ -1,0 +1,29 @@
+Ứng dụng người dân – Lịch học
+{{ monthLabel }}
+{{ relLabel }}
+{{ yr.label }}
+{{ mo.label }}
+T2
+T3
+T4
+T5
+T6
+T7
+CN
+{{ d.num }}
+Không có buổi học nào trong ngày {{ dayShort }}.
+{{ it.t1 }} – {{ it.t2 }}
+Đang diễn ra
+{{ it.title }}
+{{ it.place }}
+Tham gia
+Điểm danh
+Nhắc lịch
+17
+Trang chủ
+Lịch học
+Quét QR
+Điểm danh
+Quét QR
+Lớp học
+Cá nhân

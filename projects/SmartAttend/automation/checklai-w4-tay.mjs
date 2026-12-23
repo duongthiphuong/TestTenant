@@ -1,0 +1,25 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, deviceUsers, pickSchool } from './checklai-w2-lib.mjs';
+import { now } from './checklai-w3-lib.mjs';
+const s = await open('cl-w4-tay');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await login(page, loadCred()); await pickSchool(page);
+const t = await openSim(s.browser);
+const read = async (tag) => { const a = await deviceUsers(t,'SenseFace 1','9905',`${s.evid}/${tag}.png`); await deviceTab(t,'SenseFace 1','Nhật ký ADMS');
+  console.log(now(),tag,a.summary,JSON.stringify(a.rows), (await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').replace(/(Content|TMP|Template)=\S+/i,'…').slice(0,150)).filter(x=>/^1[5-9]:/.test(x) && /Lệnh /.test(x))); };
+await read('truoc');
+await page.goto(`${BASE}/quan-ly/dong-bo-thiet-bi`); await page.waitForTimeout(8000);
+await page.locator('.ant-select').filter({hasText:'Chọn thiết bị'}).click(); await page.waitForTimeout(800);
+await page.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({hasText:'cổng phía Bắc'}).click(); await page.waitForTimeout(8000);
+const lb = page.locator('label').filter({hasText:'cổng phía Tây'}); await lb.click(); await page.waitForTimeout(1500);
+console.log(await page.locator('input[type=checkbox]').evaluateAll(e=>e.map(x=>x.checked)));
+if (!(await lb.locator('input').isChecked())) process.exit(2);
+const f = api.length; await page.getByRole('button',{name:'Chuyển dữ liệu'}).click(); await page.waitForTimeout(2000);
+await page.locator('.ant-popover:visible, .ant-modal-content:visible').last().locator('button').last().click(); await page.waitForTimeout(3000);
+console.log(now(),'CHUYEN', api.slice(f).filter(a=>a.method!=='GET').map(a=>`${a.status} ${a.body.slice(0,300)}`).join(';'));
+const links = await page.locator('a[href]').filter({hasText:'Lịch sử đồng bộ'}).evaluateAll(e=>e.map(x=>x.getAttribute('href'))); console.log('LINK',links);
+await page.waitForTimeout(300000);
+await read('sau5phut');
+if (links[0]) { await page.goto(`https://i-attendance.ddns.net${links[0]}`); await page.waitForTimeout(12000); console.log((await page.locator('body').innerText()).split('@gmail.com')[1]?.replace(/\n+/g,' | ').slice(0,2000)); await shot('lich-su'); }
+console.log(s.evid); await s.browser.close();

@@ -1,0 +1,48 @@
+Trang công khai – Khóa học trên điện thoại
+TRUNG TÂM HTCĐ
+Xã Tân Lập
+Khóa học
+Chọn lớp phù hợp với bạn.
+Tìm khóa học
+Bộ lọc
+{{ activeCount }}
+{{ fl.label }}
+{{ fl.value }}
+{{ op.label }}
+{{ op.count }}
+Xóa bộ lọc
+5
+khóa học
+Sắp xếp
+Khai giảng sớm nhất
+{{ t.label }}
+Ảnh lớp Tin học
+Tin học ứng dụng
+Trực tiếp
+Tin học cơ bản cho người lớn tuổi
+Khai giảng 06/01/2027 · 12 buổi
+Tối Thứ Ba, Thứ Năm · 19:00 – 21:00
+Nhà văn hóa thôn Nà Pồng
+Còn 8 / 30 chỗ
+Mở đăng ký
+Xem chi tiết
+Ảnh lớp Tiếng Anh
+Ngoại ngữ
+Kết hợp
+Tiếng Anh giao tiếp du lịch cộng đồng
+Khai giảng 06/01/2027 · 16 buổi
+Sáng Chủ nhật · 08:00 – 10:00
+Điểm học tập trung tâm và học trực tuyến
+Còn 4 / 20 chỗ
+Mở đăng ký
+Xem chi tiết
+Ảnh lớp Dịch vụ công
+Chuyển đổi số
+Trực tuyến
+Kỹ năng sử dụng dịch vụ công trực tuyến
+Khai giảng 13/01/2027 · 6 buổi
+Tối Thứ Hai · 20:00 – 21:00
+Học trực tuyến qua điện thoại
+Còn 42 / 60 chỗ
+Mở đăng ký
+Xem chi tiết

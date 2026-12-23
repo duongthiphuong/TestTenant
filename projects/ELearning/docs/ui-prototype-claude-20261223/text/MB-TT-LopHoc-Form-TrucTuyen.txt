@@ -1,0 +1,49 @@
+Quản lý trung tâm – Sửa lớp học trực tuyến
+Sửa lớp học
+Đang học · 28/30 học viên · Buổi 9/12
+Thuộc khoá học
+Kỹ năng số cơ bản
+Trực tuyến · Chuyển đổi số cho người dân · 12 buổi × 2 giờ · Miễn phí
+Thông tin cố định theo khoá học, sửa ở màn khoá học.
+Thông tin lớp
+Tên lớp
+*
+Đơn vị tổ chức
+*
+TTHTCĐ xã Tân Lập
+Giáo viên và phòng học trực tuyến
+Giáo viên
+*
+Nguyễn Thu Hà · TTHTCĐ xã Tân Lập
+Liên kết phòng học trực tuyến
+*
+Dùng chung cho mọi buổi. Có thể đổi link riêng cho từng buổi trong Quản lý lịch học.
+Thời gian và quy mô
+Ngày bắt đầu
+*
+Ngày kết thúc
+*
+Số buổi
+Học viên dự kiến
+*
+Lịch học
+Ngày học trong tuần
+*
+{{ dd.s }}
+Chọn một hoặc nhiều ngày.
+Cùng khung giờ cho các ngày
+Tắt để đặt giờ riêng cho từng ngày
+Giờ bắt đầu
+*
+Giờ kết thúc
+*
+Khung giờ từng ngày
+*
+{{ sl.day }}
+–
+{{ sumTitle }}
+{{ sumText }}
+Thứ Sáu trùng lịch giáo viên với lớp "Phòng chống lừa đảo qua mạng" (3 buổi). Đổi giờ hoặc chọn ngày khác.
+Không trùng lịch giáo viên
+Hủy
+Lưu thay đổi

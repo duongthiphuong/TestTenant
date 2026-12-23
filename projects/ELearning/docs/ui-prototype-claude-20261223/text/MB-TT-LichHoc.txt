@@ -1,0 +1,65 @@
+Quản lý trung tâm – Lịch học
+Quản lý lịch học
+{{ monthLabel }}
+{{ relLabel }}
+{{ yr.label }}
+{{ mo.label }}
+T2
+T3
+T4
+T5
+T6
+T7
+CN
+{{ d.num }}
+Có buổi học
+Trùng lịch
+1 buổi trùng lịch trong tuần này
+{{ sentTxt }}
+{{ dayTitle }}
+07:30 – 09:30
+Trồng trọt cây ăn quả
+Buổi 7/10
+GV. Hoàng Văn Pao
+Nhà văn hóa thôn Nà Pồng
+Nhắc lịch
+14:00 – 16:00
+Kỹ năng số cơ bản
+Buổi 9/12
+GV. Nguyễn Thu Hà
+Nhà văn hóa xã
+Trùng điểm học tập với lớp "Chăn nuôi gia cầm" (14:30 – 16:30)
+Nhắc lịch
+19:30 – 21:00
+Phòng chống lừa đảo qua mạng
+Lớp liên xã
+GV. Lò Văn Thành
+Trực tuyến
+Nhắc lịch
+Khi lịch thay đổi, hệ thống gửi thông báo cho học viên, giáo viên và cán bộ thôn của lớp.
+Chỉnh sửa buổi học
+{{ edTitle }}
+Ngày học
+*
+Bắt đầu
+*
+Kết thúc
+*
+Địa điểm
+*
+{{ edPlace }}
+Link học trực tuyến
+*
+Chỉ thay đổi buổi học này, các buổi khác của lớp giữ nguyên. Học viên và giáo viên sẽ nhận thông báo.
+Huỷ
+Lưu thay đổi
+Nhắc lịch học
+{{ msTitle }}
+Gửi đến
+Học viên của lớp ({{ msHV }})
+Giáo viên ({{ msGV }})
+Nội dung
+{{ msBody }}
+Nhắc lịch gửi qua thông báo ứng dụng và SMS cho người chưa cài ứng dụng.
+Huỷ
+Gửi nhắc lịch

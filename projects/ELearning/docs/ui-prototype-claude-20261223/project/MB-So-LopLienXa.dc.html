@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng Sở GD&amp;ĐT – Lớp liên xã</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.ds-field:focus-within{border-color:#1059BE !important;box-shadow:0 0 0 3px #DCE8FA}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.sr{position:absolute;left:-9999px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E8EE;font-size:16px;line-height:24px}
+.row:last-child{border-bottom:0}
+.row-ic{width:24px;flex:none;display:flex;justify-content:center;padding-top:2px;color:#5F6B7D}
+.row-l{width:120px;flex:none;color:#5F6B7D}
+.row-v{flex:1;min-width:0;color:#1A2233;font-weight:500}
+.h2m{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C}
+.p{margin:0;font-size:16px;line-height:26px;color:#1A2233}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.tabs{display:flex;border-bottom:1px solid #E4E8EE}
+.tab{flex:1 1 0;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab[data-on="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.b-off{background:#EEF1F5;color:#4A5568}
+.f-tt{background:#DDF2F0;color:#0A6B66}.f-on{background:#E4F2FB;color:#0B65A0}.f-kh{background:#DCE8FA;color:#0C4A9E}.f-vd{background:#FDF1D2;color:#8A5A00}
+.b-on{background:#E4F2FB;color:#0B65A0}.b-vid{background:#FDF1D2;color:#8A5A00}.b-ok{background:#E5F4EC;color:#0E7A4F}.b-warn{background:#FEF3E2;color:#A64B06}
+.bar{height:8px;border-radius:999px;background:#EEF1F5;overflow:hidden}.bar>span{display:block;height:100%;border-radius:999px;background:#1059BE}
+.card{border:1px solid #E4E8EE;border-radius:12px;background:#FFFFFF}
+.meta{font-size:16px;line-height:24px;color:#5F6B7D}
+.li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.li:last-child{border-bottom:0}
+.dl{width:48px;height:48px;flex:none;border:0;border-radius:999px;background:transparent;color:#1059BE;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.num{width:36px;height:36px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.n-done{background:#E5F4EC;color:#0E7A4F}.n-cur{background:#1059BE;color:#FFFFFF}.n-todo{background:#EEF1F5;color:#4A5568}
+.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E4E8EE;border-radius:8px;text-decoration:none;color:#1A2233}
+.fic{width:40px;height:40px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.kpi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.kpi strong{font-size:24px;line-height:32px;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;line-height:20px;color:#5F6B7D}
+.chip{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;box-sizing:border-box;border-radius:999px;border:1px solid #D3D9E2;background:#FFFFFF;color:#4A5568;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:#DCE8FA;border-color:#DCE8FA;color:#0C4A9E;font-weight:600}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:14px;line-height:20px;color:#1A2233;cursor:pointer;width:100%}
+.dot{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:700}
+.ok{background:#E5F4EC;color:#0E7A4F}.ng{background:#FDE8E7;color:#C0251C}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header style="flex: none; padding: 52px 16px 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E4E8EE">
+<div style="display: flex; align-items: center; gap: 12px"><h1 style="margin: 0; flex: 1; font-size: 22px; line-height: 30px; font-weight: 700; color: #0A2A5C">Lớp liên xã</h1>
+<a href="MB-So-TaoLopLienXa.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 8px; background: #1059BE; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Tạo lớp</a></div>
+<div class="tabs" role="tablist" style="margin: 0 -16px; padding: 0 16px; border-bottom: 0">
+<button type="button" role="tab" class="tab" style="height: 44px; font-size: 14px" data-on="{{ t0 }}" aria-selected="{{ t0 }}" onClick="{{ go0 }}">Đang diễn ra</button>
+<button type="button" role="tab" class="tab" style="height: 44px; font-size: 14px" data-on="{{ t1 }}" aria-selected="{{ t1 }}" onClick="{{ go1 }}">Sắp tới</button>
+<button type="button" role="tab" class="tab" style="height: 44px; font-size: 14px" data-on="{{ t2 }}" aria-selected="{{ t2 }}" onClick="{{ go2 }}">Đã kết thúc</button>
+</div>
+</header>
+<main style="flex: 1; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border: 1px solid #8792A4; border-radius: 8px; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Tìm kiếm" aria-label="Tìm lớp liên xã" value="{{ q }}" onInput="{{ onQ }}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; line-height: 20px; color: #1A2233"></label>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px 0; text-align: center; font-size: 14px; line-height: 20px; color: #5F6B7D">Không có lớp phù hợp</p></sc-if>
+<sc-if value="{{ is0 }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ v0 }}" hint-placeholder-val="{{ true }}"><a href="MB-So-LopLienXa-ChiTiet.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; text-decoration: none; color: #1A2233">
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: #FDE8E7; color: #C0251C; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 999px; background: #C0251C"></span>Đang phát</span><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: #FDF1D2; color: #8A5A00; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Phát một chiều</span></div>
+<strong style="font-size: 16px; line-height: 24px">Phòng chống lừa đảo qua mạng cho người dân</strong>
+<span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: #4A5568"><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>GV. Lò Văn Thành · Sở GD&amp;ĐT</span><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Hôm nay · 19:30 – 21:00</span></span>
+<div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #E4E8EE"><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">18</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Xã</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">46</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Điểm học tập</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">1.012</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Học viên</span></span></div>
+</a></sc-if>
+</sc-if>
+<sc-if value="{{ is1 }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ v1 }}" hint-placeholder-val="{{ true }}"><a href="MB-So-LopLienXa-ChiTiet.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; text-decoration: none; color: #1A2233">
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: #E4F2FB; color: #0B65A0; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Tương tác hai chiều</span></div>
+<strong style="font-size: 16px; line-height: 24px">Kỹ thuật chăm sóc chè mùa đông</strong>
+<span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: #4A5568"><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>KS. Hoàng Văn Pao · Trung tâm Khuyến nông</span><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Thứ 7, 21/12 · 08:00 – 10:00</span></span>
+<div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #E4E8EE"><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">6</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Xã</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">14</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Điểm học tập</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">—</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Học viên</span></span></div>
+</a></sc-if>
+<sc-if value="{{ v2 }}" hint-placeholder-val="{{ true }}"><a href="MB-So-LopLienXa-ChiTiet.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; text-decoration: none; color: #1A2233">
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: #FDF1D2; color: #8A5A00; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Phát một chiều</span></div>
+<strong style="font-size: 16px; line-height: 24px">Sử dụng dịch vụ công trực tuyến – đợt 2</strong>
+<span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: #4A5568"><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>GV. Nguyễn Thu Hà · Sở GD&amp;ĐT</span><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Thứ 3, 24/12 · 19:30 – 21:00</span></span>
+<div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #E4E8EE"><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">24</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Xã</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">63</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Điểm học tập</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">—</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Học viên</span></span></div>
+</a></sc-if>
+</sc-if>
+<sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ v3 }}" hint-placeholder-val="{{ true }}"><a href="MB-So-LopLienXa-ChiTiet.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; text-decoration: none; color: #1A2233">
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: #FDF1D2; color: #8A5A00; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Phát một chiều</span></div>
+<strong style="font-size: 16px; line-height: 24px">Pháp luật về đất đai cho người dân</strong>
+<span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: #4A5568"><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>GV. Vàng Thị Mỷ · Sở Tư pháp</span><span style="display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Thứ 5, 12/12 · 19:30 – 21:00</span></span>
+<div style="display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #E4E8EE"><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">12</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Xã</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">31</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Điểm học tập</span></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 18px; line-height: 26px; color: #0A2A5C; font-variant-numeric: tabular-nums">684</strong><span style="font-size: 12px; line-height: 16px; color: #5F6B7D">Học viên</span></span></div>
+</a></sc-if>
+</sc-if>
+</main>
+<nav aria-label="Điều hướng chính" style="flex: none; position: sticky; bottom: 0; height: 84px; padding: 4px 0 20px; box-sizing: border-box; display: flex; background: #FFFFFF; border-top: 1px solid #E4E8EE"><a href="MB-So-TongQuan.dc.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; color: #4A5568; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Tổng quan</a><a href="MB-So-Xa.dc.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; color: #4A5568; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M14.1 4.6 9.9 2.4a2 2 0 0 0-1.8 0L3.6 4.7A1 1 0 0 0 3 5.6v14.8a1 1 0 0 0 1.4.9l4.2-2.1a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V3.6a1 1 0 0 0-1.4-.9l-4.2 2.1a2 2 0 0 1-1.8 0z"></path><path d="M15 5.8v15M9 3.2v15"></path></svg>Xã</a><a href="MB-So-LopLienXa.dc.html" aria-current="page" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; color: #0C4A9E; font-weight: 600"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"></path><path d="M2 12a9 9 0 0 1 8 8M2 16a5 5 0 0 1 4 4M2 20h.01"></path></svg><span>Lớp liên xã</span></a><a href="#" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; color: #4A5568; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>Cá nhân</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { t: 0, q: '' }; }
+renderVals() {
+const { t, q } = this.state, qq = q.trim().toLowerCase();
+const L = [['Phòng chống lừa đảo qua mạng cho người dân', 'GV. Lò Văn Thành', 0], ['Kỹ thuật chăm sóc chè mùa đông', 'KS. Hoàng Văn Pao', 1], ['Sử dụng dịch vụ công trực tuyến – đợt 2', 'GV. Nguyễn Thu Hà', 1], ['Pháp luật về đất đai cho người dân', 'GV. Vàng Thị Mỷ', 2]];
+const hit = L.map(x => !qq || (x[0] + ' ' + x[1]).toLowerCase().includes(qq));
+const out = { q, onQ: (e) => this.setState({ q: e.target.value }), empty: !L.some((x, i) => x[2] === t && hit[i]),
+ t0: String(t === 0), t1: String(t === 1), t2: String(t === 2), is0: t === 0, is1: t === 1, is2: t === 2, go0: () => this.setState({ t: 0 }), go1: () => this.setState({ t: 1 }), go2: () => this.setState({ t: 2 }) };
+hit.forEach((h, i) => { out['v' + i] = h; });
+return out;
+}
+}
+</script>
+</body>
+</html>

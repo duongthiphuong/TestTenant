@@ -1,0 +1,13 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w6-form');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await login(page, loadCred()); await pickSchool(page);
+const f = api.length;
+await page.goto(`${BASE}/giam-sat/canh-bao-webhook`); await page.waitForTimeout(10000);
+console.log((await page.locator('body').innerText()).split('@gmail.com')[1]?.replace(/\n+/g,' | ').slice(0,1500)); await shot('truoc');
+console.log(await page.locator('input:visible,textarea:visible').evaluateAll(e=>e.map(x=>x.id+'|'+x.type+'|len='+x.value.length+'|'+(x.value?x.value.replace(/^(https?:\/\/[^\/]+).*/,'$1/…'):'')+'|'+x.placeholder+'|'+x.checked)));
+console.log((await page.locator('button:visible').allInnerTexts()).filter(Boolean).slice(10));
+console.log(api.slice(f).filter(a=>/webhook|alert/i.test(a.url)).map(a=>`${a.method} ${a.status} ${a.url.split('/api/')[1]} ${a.body.replace(/"(secret|signingKey)":"[^"]*"/gi,'"$1":"***"').slice(0,400)}`).join('\n'));
+await s.browser.close();

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản lý trung tâm – Sửa lớp học trực tuyến</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input{font-family:inherit}
+input::placeholder{color:#5F6B7D}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:#EEF1F5}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card2{padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;display:flex;flex-direction:column;gap:12px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>h2{margin:0;padding:0 2px;font-size:14px;line-height:20px;font-weight:600;color:#5F6B7D}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>span{font-size:14px;line-height:20px;font-weight:500;color:#1A2233}
+.fl>span em{font-style:normal;color:#C0251C}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1A2233}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1A2233}
+.hint{font-size:12px;line-height:18px;color:#5F6B7D}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;gap:8px}
+.b40{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}.bp:hover{background:#0C4A9E;border-color:#0C4A9E}
+.bg{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}.bg:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}
+.b48{height:48px;padding:0 20px;font-size:16px;line-height:24px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-LopHoc-ChiTiet.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Sửa lớp học</h1><a href="MB-CaNhan-CanBo.dc.html" aria-label="Đóng quản lý trung tâm" style="width: 28px; height: 28px; flex: none; margin: 0 8px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #1A2233; background: #FFFFFF; border: 1px solid #E4E8EE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #E5F4EC; color: #0E7A4F; font-size: 14px; line-height: 20px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 6 9 17l-5-5"></path></svg>Đang học · 28/30 học viên · Buổi 9/12</div>
+<section class="sec"><h2>Thuộc khoá học</h2><a href="MB-TT-KhoaHoc-ChiTiet-TrucTuyen.dc.html" class="card2" style="flex-direction: row; align-items: flex-start; gap: 12px; text-decoration: none; color: #1A2233"><span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: #E4F2FB; color: #0B65A0; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; line-height: 24px">Kỹ năng số cơ bản</strong><span style="font-size: 14px; line-height: 20px; color: #4A5568">Trực tuyến · Chuyển đổi số cho người dân · 12 buổi × 2 giờ · Miễn phí</span><span style="font-size: 12px; line-height: 18px; color: #5F6B7D">Thông tin cố định theo khoá học, sửa ở màn khoá học.</span></span></a></section>
+<section class="sec"><h2>Thông tin lớp</h2><div class="card2" style="gap: 16px">
+<label class="fl"><span>Tên lớp <em>*</em></span><span class="inp"><input type="text" value="Lớp Kỹ năng số 02"></span></label>
+<label class="fl"><span>Đơn vị tổ chức <em>*</em></span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>TTHTCĐ xã Tân Lập</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span></label>
+</div></section>
+<section class="sec"><h2>Giáo viên và phòng học trực tuyến</h2><div class="card2" style="gap: 16px">
+<label class="fl"><span>Giáo viên <em>*</em></span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>Nguyễn Thu Hà · TTHTCĐ xã Tân Lập</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span></label>
+<label class="fl"><span>Liên kết phòng học trực tuyến <em>*</em></span><span class="inp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"></path><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></svg><input type="url" value="meet.hoctapso.vn/tl-ky-nang-so-02"></span><span class="hint">Dùng chung cho mọi buổi. Có thể đổi link riêng cho từng buổi trong Quản lý lịch học.</span></label>
+</div></section>
+<section class="sec"><h2>Thời gian và quy mô</h2><div class="card2" style="gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fl"><span>Ngày bắt đầu <em>*</em></span><span class="inp"><input type="text" value="04/11/2026"></span></label><label class="fl"><span>Ngày kết thúc <em>*</em></span><span class="inp"><input type="text" value="06/01/2027"></span></label></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fl"><span>Số buổi</span><span class="inp" style="background: #F5F7FA; border-color: #D3D9E2"><input type="text" value="{{ nSess }}" readonly="" aria-readonly="true"></span></label><label class="fl"><span>Học viên dự kiến <em>*</em></span><span class="inp"><input type="number" value="30"></span></label></div>
+</div></section>
+<section class="sec"><h2>Lịch học</h2><div class="card2" style="gap: 16px">
+<div class="fl"><span>Ngày học trong tuần <em>*</em></span><div role="group" aria-label="Ngày học trong tuần" style="display: flex; gap: 6px"><sc-for list="{{ days }}" as="dd" hint-placeholder-count="7"><button type="button" aria-pressed="{{ dd.p }}" aria-label="{{ dd.full }}" onClick="{{ dd.tog }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ dd.bd }}; background: {{ dd.bg }}; color: {{ dd.fg }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">{{ dd.s }}</button></sc-for></div><span class="hint">Chọn một hoặc nhiều ngày.</span></div>
+<label style="display: flex; align-items: center; gap: 12px; cursor: pointer" onClick="{{ toggleSame }}"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Cùng khung giờ cho các ngày</span><span class="hint">Tắt để đặt giờ riêng cho từng ngày</span></span><span role="switch" aria-checked="{{ sameS }}" aria-label="Cùng khung giờ cho các ngày" style="width: 44px; height: 26px; flex: none; border-radius: 999px; background: {{ swBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ swX }}; width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(10,42,92,.25)"></span></span></label>
+<sc-if value="{{ same }}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fl"><span>Giờ bắt đầu <em>*</em></span><span class="inp"><input type="text" value="14:00"></span></label><label class="fl"><span>Giờ kết thúc <em>*</em></span><span class="inp"><input type="text" value="16:00"></span></label></div></sc-if>
+<sc-if value="{{ perDay }}" hint-placeholder-val="{{ false }}"><div class="fl"><span>Khung giờ từng ngày <em>*</em></span><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ slots }}" as="sl" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px"><span style="width: 76px; flex: none; font-size: 14px; line-height: 20px; font-weight: 600">{{ sl.day }}</span><span class="inp" style="flex: 1; min-width: 0; height: 44px; padding: 0 10px"><input type="text" value="{{ sl.a }}" aria-label="Giờ bắt đầu {{ sl.day }}" style="text-align: center; font-variant-numeric: tabular-nums"></span><span style="color: #5F6B7D">–</span><span class="inp" style="flex: 1; min-width: 0; height: 44px; padding: 0 10px"><input type="text" value="{{ sl.b }}" aria-label="Giờ kết thúc {{ sl.day }}" style="text-align: center; font-variant-numeric: tabular-nums"></span></div></sc-for></div></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: #F0F5FD; font-size: 14px; line-height: 20px; color: #0C4A9E"><strong>{{ sumTitle }}</strong><span>{{ sumText }}</span></div>
+<sc-if value="{{ clash }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #FEF3E2; color: #A64B06; font-size: 14px; line-height: 20px"><span style="display: flex; padding-top: 2px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><span style="flex: 1">Thứ Sáu trùng lịch giáo viên với lớp "Phòng chống lừa đảo qua mạng" (3 buổi). Đổi giờ hoặc chọn ngày khác.</span></div></sc-if>
+<sc-if value="{{ noClash }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #E5F4EC; color: #0E7A4F; font-size: 14px; line-height: 20px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 6 9 17l-5-5"></path></svg>Không trùng lịch giáo viên</div></sc-if>
+</div></section>
+</main>
+<div class="foot"><a class="b40 bg b48" href="MB-TT-LopHoc-ChiTiet.dc.html" style="flex: 1">Hủy</a><a class="b40 bp b48" href="MB-TT-LopHoc-ChiTiet.dc.html" style="flex: 2">Lưu thay đổi</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1640}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { d: [false, true, false, true, false, false, false], same: true }; }
+renderVals() {
+const { d, same } = this.state;
+const N = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'], S = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const TA = ['14:00', '14:00', '14:00', '19:30', '14:00', '08:00', '08:00'], TB = ['16:00', '16:00', '16:00', '21:30', '16:00', '10:00', '10:00'];
+let n = 0; const st = new Date(2026, 10, 4), en = new Date(2027, 0, 6);
+for (let x = new Date(st); x <= en; x.setDate(x.getDate() + 1)) { if (d[(x.getDay() + 6) % 7]) n++; }
+const picked = N.filter((_, i) => d[i]);
+const slots = N.map((x, i) => ({ day: x, a: same ? '14:00' : TA[i], b: same ? '16:00' : TB[i], on: d[i] })).filter(x => x.on);
+const days = N.map((full, i) => ({ full, s: S[i], p: String(d[i]), bd: d[i] ? '#1059BE' : '#D3D9E2', bg: d[i] ? '#1059BE' : '#FFFFFF', fg: d[i] ? '#FFFFFF' : '#1A2233', tog: () => { const z = d.slice(); z[i] = !z[i]; this.setState({ d: z }); } }));
+return { days, nSess: String(n), clash: d[4], noClash: !d[4] && picked.length > 0,
+ sumTitle: picked.length ? n + ' buổi học' : 'Chưa chọn ngày học',
+ sumText: picked.length ? slots.map(x => x.day + ' ' + x.a + ' – ' + x.b).join('; ') + ' · hằng tuần · 04/11/2026 – 06/01/2027' : 'Chọn ít nhất một ngày trong tuần.',
+ same, perDay: !same && picked.length > 0, slots, sameS: String(same), toggleSame: () => this.setState({ same: !same }), swBg: same ? '#1059BE' : '#B8C2D0', swX: same ? '21px' : '3px' };
+}
+}
+</script>
+</body>
+</html>

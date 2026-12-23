@@ -1,0 +1,14 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w4-chon');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await login(page, loadCred()); await pickSchool(page);
+await page.goto(`${BASE}/quan-ly/dong-bo-thiet-bi`); await page.waitForTimeout(8000);
+await page.locator('.ant-select').filter({hasText:'Chọn thiết bị'}).click(); await page.waitForTimeout(800);
+const f = api.length;
+await page.locator('.ant-select-dropdown:visible .ant-select-item-option').filter({hasText:'cổng phía Bắc'}).click(); await page.waitForTimeout(8000);
+console.log((await page.locator('body').innerText()).split('@gmail.com')[1]?.replace(/\n+/g,' | ').slice(0,2500)); await shot('chon-nguon');
+console.log(await page.locator('input[type=checkbox], input[type=radio]').evaluateAll(e=>e.map(x=>x.closest('label,tr')?.innerText.replace(/\s+/g,' ')+' :'+x.checked)));
+console.log(api.slice(f).map(a=>`${a.method} ${a.status} ${a.url.split('/api/')[1]} ${a.body.slice(0,400)}`).join('\n'));
+console.log(s.evid); await s.browser.close();

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Khóa học của tôi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.ds-field:focus-within{border-color:#1059BE !important;box-shadow:0 0 0 3px #DCE8FA}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.sr{position:absolute;left:-9999px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E8EE;font-size:16px;line-height:24px}
+.row:last-child{border-bottom:0}
+.row-ic{width:24px;flex:none;display:flex;justify-content:center;padding-top:2px;color:#5F6B7D}
+.row-l{width:120px;flex:none;color:#5F6B7D}
+.row-v{flex:1;min-width:0;color:#1A2233;font-weight:500}
+.h2m{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C}
+.p{margin:0;font-size:16px;line-height:26px;color:#1A2233}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.tabs{display:flex;border-bottom:1px solid #E4E8EE}
+.tab{flex:1 1 0;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab[data-on="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.b-off{background:#EEF1F5;color:#4A5568}
+.f-tt{background:#DDF2F0;color:#0A6B66}.f-on{background:#E4F2FB;color:#0B65A0}.f-kh{background:#DCE8FA;color:#0C4A9E}.f-vd{background:#FDF1D2;color:#8A5A00}
+.b-on{background:#E4F2FB;color:#0B65A0}.b-vid{background:#FDF1D2;color:#8A5A00}.b-ok{background:#E5F4EC;color:#0E7A4F}.b-warn{background:#FEF3E2;color:#A64B06}
+.bar{height:8px;border-radius:999px;background:#EEF1F5;overflow:hidden}.bar>span{display:block;height:100%;border-radius:999px;background:#1059BE}
+.card{border:1px solid #E4E8EE;border-radius:12px;background:#FFFFFF}
+.meta{font-size:16px;line-height:24px;color:#5F6B7D}
+.li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.li:last-child{border-bottom:0}
+.dl{width:48px;height:48px;flex:none;border:0;border-radius:999px;background:transparent;color:#1059BE;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.num{width:36px;height:36px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.n-done{background:#E5F4EC;color:#0E7A4F}.n-cur{background:#1059BE;color:#FFFFFF}.n-todo{background:#EEF1F5;color:#4A5568}
+.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E4E8EE;border-radius:8px;text-decoration:none;color:#1A2233}
+.fic{width:40px;height:40px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<header style="flex: none; height: 56px; margin-top: 44px; padding: 0 8px; display: flex; align-items: center; gap: 4px">
+<a href="MB-CaNhan.dc.html" aria-label="Quay lại" style="width: 48px; height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #1A2233"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+<h1 style="margin: 0; flex: 1; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Khóa học của tôi</h1>
+<button type="button" aria-label="Nghe hướng dẫn màn này" style="margin-right: 8px; width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 1px solid #DCE8FA; background: #F0F5FD; color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button>
+</header>
+<main style="flex: 1; padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 12px; background: #F5F7FA">
+<label style="display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 16px; box-sizing: border-box; border: 1px solid #8792A4; border-radius: 8px; background: #FFFFFF; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="sr">Tìm khóa học của tôi</span><input type="search" placeholder="Tìm khóa học của tôi" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 18px; line-height: 26px; color: #1A2233"></label>
+<p class="meta" style="margin: 0"><strong style="color: #1A2233">3 khóa học</strong> đang tham gia</p>
+<a href="MB-LopHoc-TrucTiep.dc.html" class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; text-decoration: none; color: #1A2233">
+<div style="display: flex; gap: 12px"><span data-picture-slot="" style="width: 88px; height: 66px; flex: none; border-radius: 8px; background: #DCE8FA"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">Tin học văn phòng cơ bản: soạn thảo và bảng tính</span><span style="display: flex"><span class="bdg f-tt">Trực tiếp</span></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 24px"><span style="color: #4A5568">Đã học 9/12 buổi</span><strong style="font-variant-numeric: tabular-nums">75%</strong></div><div class="bar" role="progressbar" aria-label="Đã học 9/12 buổi" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span style="width: 75%"></span></div></div>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #E4E8EE; font-size: 16px; line-height: 24px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1; min-width: 0">Buổi tới: Thứ 5, 19/12 · 19:00</span><span style="color: #8792A4; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></span></div>
+</a>
+<a href="MB-LopHoc-Video.dc.html" class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; text-decoration: none; color: #1A2233">
+<div style="display: flex; gap: 12px"><span data-picture-slot="" style="width: 88px; height: 66px; flex: none; border-radius: 8px; background: #DCE8FA"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">Sử dụng điện thoại thông minh an toàn</span><span style="display: flex"><span class="bdg f-vd">Video bài giảng</span></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 24px"><span style="color: #4A5568">Đã xem 4/8 bài</span><strong style="font-variant-numeric: tabular-nums">50%</strong></div><div class="bar" role="progressbar" aria-label="Đã xem 4/8 bài" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><span style="width: 50%"></span></div></div>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #E4E8EE; font-size: 16px; line-height: 24px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1; min-width: 0">Tiếp tục: Bài 5 · Nhận biết tin nhắn lừa đảo</span><span style="color: #8792A4; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></span></div>
+</a>
+<a href="MB-LopHoc-TrucTiep.dc.html" class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; text-decoration: none; color: #1A2233">
+<div style="display: flex; gap: 12px"><span data-picture-slot="" style="width: 88px; height: 66px; flex: none; border-radius: 8px; background: #DCE8FA"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">Kỹ năng dịch vụ công trực tuyến</span><span style="display: flex"><span class="bdg f-on">Trực tuyến</span></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 24px"><span style="color: #4A5568">Đã học 2/4 buổi</span><strong style="font-variant-numeric: tabular-nums">50%</strong></div><div class="bar" role="progressbar" aria-label="Đã học 2/4 buổi" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><span style="width: 50%"></span></div></div>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #E4E8EE; font-size: 16px; line-height: 24px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1; min-width: 0">Buổi tới: Thứ 2, 23/12 · 20:00</span><span style="color: #8792A4; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></span></div>
+</a>
+<a href="MB-LichSuHocTap.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 48px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none">Xem khóa đã hoàn thành<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 996}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

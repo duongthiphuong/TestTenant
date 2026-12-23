@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Chi tiết khóa học</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.ds-field:focus-within{border-color:#1059BE !important;box-shadow:0 0 0 3px #DCE8FA}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.sr{position:absolute;left:-9999px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E8EE;font-size:16px;line-height:24px}
+.row:last-child{border-bottom:0}
+.row-ic{width:24px;flex:none;display:flex;justify-content:center;padding-top:2px;color:#5F6B7D}
+.row-l{width:112px;flex:none;color:#5F6B7D}
+.row-v{flex:1;min-width:0;color:#1A2233;font-weight:500}
+.h2m{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C}
+.p{margin:0;font-size:16px;line-height:26px;color:#1A2233}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<div style="position: relative; height: 260px; flex: none">
+<div data-picture-slot="" style="position: absolute; inset: 0; background: #DCE8FA; color: #0C4A9E; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 24px; font-weight: 500">Ảnh lớp Tin học văn phòng</div>
+<div style="position: absolute; top: 48px; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px">
+<a href="MB-KhoaHoc.dc.html" aria-label="Quay lại" style="width: 48px; height: 48px; box-sizing: border-box; border-radius: 999px; background: rgba(255,255,255,.94); color: #1A2233; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(16,24,40,.12)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+<span style="flex: 1"></span>
+<button type="button" aria-label="Lưu lớp học" aria-pressed="{{ savedAria }}" onClick="{{ toggleSave }}" style="width: 48px; height: 48px; box-sizing: border-box; border: 0; border-radius: 999px; background: rgba(255,255,255,.94); color: {{ bmColor }}; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(16,24,40,.12); cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; fill: {{ bmFill }}"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg></button>
+<button type="button" aria-label="Nghe hướng dẫn màn này" style="margin-left: auto; margin-right: 8px; width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 0; box-shadow: 0 2px 6px rgba(16,24,40,.12); background: rgba(255,255,255,.94); color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button>
+</div>
+</div>
+<main style="flex: 1; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: #DDF2F0; color: #0A6B66; font-size: 16px; line-height: 24px; font-weight: 600">Tin học</span><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: #E5F4EC; color: #0E7A4F; font-size: 16px; line-height: 24px; font-weight: 600">Miễn phí</span><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: #EEF1F5; color: #4A5568; font-size: 16px; line-height: 24px; font-weight: 600">Trực tiếp</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: #0A2A5C">Tin học văn phòng – lớp Nà Pồng 01</h1><span style="display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; font-weight: 600; color: #1059BE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>Tin học văn phòng cơ bản</span></div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>TTHTCĐ xã Tân Lập · Thôn Nà Pồng</span>
+</div>
+<section aria-label="Thông tin lớp học" style="padding: 4px 16px; border: 1px solid #E4E8EE; border-radius: 12px">
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span class="row-l">Khai giảng</span><span class="row-v">06/01/2027 · 12 buổi</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><span class="row-l">Lịch học</span><span class="row-v">Thứ 3, Thứ 5 · 19:00 – 21:00</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><span class="row-l">Địa điểm</span><span class="row-v">Nhà văn hóa thôn Nà Pồng</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span><span class="row-l">Giáo viên</span><span class="row-v">Lò Văn Hùng</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="row-l">Sĩ số</span><span class="row-v">{{ seatText }}</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><span class="row-l">Hạn đăng ký</span><span class="row-v" style="color: #A64B06">03/01/2027</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9a2.5 2.5 0 0 0-2.5-1.5c-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2.5 0 0 1 9.5 15M12 6v1.5M12 16.5V18"></path></svg></span><span class="row-l">Học phí</span><span class="row-v" style="color: #0E7A4F; font-weight: 600">Miễn phí</span></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2m">Về khóa học</h2><p class="p">Khóa học giúp bạn dùng máy tính để soạn văn bản, lập bảng tính đơn giản và in ấn giấy tờ thường dùng trong gia đình, công việc ở thôn/bản/tổ.</p></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2m">Nội dung học</h2>
+<ol style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 24px">
+<li>Làm quen máy tính, bàn phím, chuột</li><li>Gõ tiếng Việt có dấu</li><li>Soạn và trình bày văn bản</li><li>Lập bảng tính thu chi đơn giản</li><li>In và lưu tài liệu</li></ol></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2m">Bạn cần chuẩn bị</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 24px">
+<li style="display: flex; gap: 8px"><span style="color: #0E7A4F; display: flex; padding-top: 2px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg></span>Căn cước công dân để đối chiếu khi nhập học</li>
+<li style="display: flex; gap: 8px"><span style="color: #0E7A4F; display: flex; padding-top: 2px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg></span>Vở và bút ghi chép; máy tính do Trung tâm chuẩn bị</li></ul></section>
+</main>
+<div style="position: sticky; bottom: 0; padding: 12px 20px 32px; background: #FFFFFF; border-top: 1px solid #E4E8EE; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ notReg }}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; line-height: 24px; color: #4A5568; text-align: center">Còn <strong style="color: #1A2233">{{ left }} chỗ</strong> · Hạn đăng ký 03/01/2027</span><button type="button" class="btn54 btn-p" onClick="{{ ask }}">Đăng ký</button></sc-if>
+<sc-if value="{{ isReg }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #E5F4EC; color: #0E7A4F; font-size: 16px; line-height: 24px; font-weight: 600"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg>Bạn đã đăng ký lớp này</div><div style="display: flex; gap: 8px"><a href="MB-LichHoc.dc.html" class="btn54 btn-o" style="flex: 1">Xem lịch học</a><button type="button" onClick="{{ cancel }}" class="btn54" style="flex: 1; border: 1px solid #D3D9E2; background: #FFFFFF; color: #C0251C">Hủy đăng ký</button></div></sc-if>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50; background: rgba(16,24,40,.56); display: flex; align-items: flex-end">
+<div role="dialog" aria-modal="true" aria-labelledby="cf-h" style="position: sticky; bottom: 0; width: 100%; box-sizing: border-box; padding: 8px 20px 32px; border-radius: 16px 16px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #D3D9E2"></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 id="cf-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #0A2A5C">Đăng ký vào lớp này?</h2><span style="font-size: 16px; line-height: 24px; color: #4A5568">Tin học văn phòng – lớp Nà Pồng 01</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; background: #F5F7FA"><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Đăng ký bằng tài khoản</span><strong style="font-size: 16px; line-height: 24px">Giàng Thị Dua · 0912 *** 678</strong><span style="font-size: 14px; line-height: 20px; color: #4A5568">Thôn Nà Pồng, xã Tân Lập</span><span style="font-size: 14px; line-height: 20px; color: #4A5568">Khai giảng 06/01/2027 · Thứ 3, Thứ 5 · 19:00 – 21:00</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5568">Bạn vào lớp ngay sau khi xác nhận. Lịch học sẽ hiện trong mục Lịch học.</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><button type="button" class="btn54 btn-p" onClick="{{ confirm }}">Xác nhận đăng ký</button><button type="button" class="btn54 btn-o" onClick="{{ closeAsk }}">Để sau</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1616}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { saved: false, reg: false, ask: false }; }
+renderVals() {
+const s = this.state.saved, reg = this.state.reg, used = 22 + (reg ? 1 : 0), left = 30 - used;
+const o = { left: String(left), seatText: used + '/30 học viên · còn ' + left + ' chỗ', isReg: reg, notReg: !reg, asking: this.state.ask,
+ ask: () => this.setState({ ask: true }), closeAsk: () => this.setState({ ask: false }),
+ confirm: () => this.setState({ reg: true, ask: false }), cancel: () => this.setState({ reg: false }) };
+return { ...o, savedAria: s ? 'true' : 'false', bmColor: s ? '#F2A900' : '#1A2233', bmFill: s ? 'currentColor' : 'none', toggleSave: () => this.setState({ saved: !s }) };
+}
+}
+</script>
+</body>
+</html>

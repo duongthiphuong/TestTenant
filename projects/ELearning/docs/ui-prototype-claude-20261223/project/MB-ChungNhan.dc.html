@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Giấy chứng nhận</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.ds-field:focus-within{border-color:#1059BE !important;box-shadow:0 0 0 3px #DCE8FA}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.sr{position:absolute;left:-9999px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E8EE;font-size:16px;line-height:24px}
+.row:last-child{border-bottom:0}
+.row-ic{width:24px;flex:none;display:flex;justify-content:center;padding-top:2px;color:#5F6B7D}
+.row-l{width:120px;flex:none;color:#5F6B7D}
+.row-v{flex:1;min-width:0;color:#1A2233;font-weight:500}
+.h2m{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C}
+.p{margin:0;font-size:16px;line-height:26px;color:#1A2233}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.tabs{display:flex;border-bottom:1px solid #E4E8EE}
+.tab{flex:1 1 0;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab[data-on="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.b-off{background:#EEF1F5;color:#4A5568}
+.f-tt{background:#DDF2F0;color:#0A6B66}.f-on{background:#E4F2FB;color:#0B65A0}.f-kh{background:#DCE8FA;color:#0C4A9E}.f-vd{background:#FDF1D2;color:#8A5A00}
+.b-on{background:#E4F2FB;color:#0B65A0}.b-vid{background:#FDF1D2;color:#8A5A00}.b-ok{background:#E5F4EC;color:#0E7A4F}.b-warn{background:#FEF3E2;color:#A64B06}
+.bar{height:8px;border-radius:999px;background:#EEF1F5;overflow:hidden}.bar>span{display:block;height:100%;border-radius:999px;background:#1059BE}
+.card{border:1px solid #E4E8EE;border-radius:12px;background:#FFFFFF}
+.meta{font-size:16px;line-height:24px;color:#5F6B7D}
+.li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.li:last-child{border-bottom:0}
+.dl{width:48px;height:48px;flex:none;border:0;border-radius:999px;background:transparent;color:#1059BE;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.num{width:36px;height:36px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.n-done{background:#E5F4EC;color:#0E7A4F}.n-cur{background:#1059BE;color:#FFFFFF}.n-todo{background:#EEF1F5;color:#4A5568}
+.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E4E8EE;border-radius:8px;text-decoration:none;color:#1A2233}
+.fic{width:40px;height:40px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<header style="flex: none; height: 56px; margin-top: 44px; padding: 0 8px; display: flex; align-items: center; gap: 4px">
+<a href="MB-LopHoc-KetQua.dc.html" aria-label="Quay lại" style="width: 48px; height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #1A2233"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+<h1 style="margin: 0; flex: 1; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Giấy chứng nhận</h1>
+<button type="button" aria-label="Nghe hướng dẫn màn này" style="margin-right: 8px; width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 1px solid #DCE8FA; background: #F0F5FD; color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button>
+</header>
+<main style="flex: 1; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF">
+<div role="img" aria-label="Giấy chứng nhận hoàn thành khóa học Kỹ thuật trồng chè an toàn, cấp cho Giàng Thị Dua, kết quả Đạt, xếp loại Khá, ngày 30 tháng 10 năm 2026" style="position: relative; aspect-ratio: 1.414; border-radius: 8px; background: #FFFDF6; box-shadow: 0 6px 16px -4px rgba(16,24,40,.16), 0 0 0 1px #E4E8EE; padding: 8px; box-sizing: border-box">
+<div style="height: 100%; box-sizing: border-box; border: 2px solid #0A2A5C; outline: 1px solid #F2A900; outline-offset: -6px; border-radius: 4px; padding: 12px 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; color: #0A2A5C">
+<span style="font-size: 7px; line-height: 10px; font-weight: 600; letter-spacing: .4px">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</span>
+<span style="font-size: 6px; line-height: 9px">Độc lập – Tự do – Hạnh phúc</span>
+<span style="font-size: 16px; line-height: 20px; font-weight: 800; letter-spacing: 1px; color: #8A5A00">GIẤY CHỨNG NHẬN</span>
+<span style="font-size: 7px; line-height: 10px; font-weight: 600; letter-spacing: .4px">HOÀN THÀNH KHÓA HỌC</span>
+<span style="font-size: 7px; line-height: 10px; color: #4A5568">Trung tâm học tập cộng đồng xã Tân Lập chứng nhận</span>
+<span style="font-size: 14px; line-height: 18px; font-weight: 700; font-style: italic">Giàng Thị Dua</span>
+<span style="font-size: 7px; line-height: 10px; color: #4A5568">Ngày sinh: 12/05/1974 · Đã hoàn thành khóa học</span>
+<span style="font-size: 9px; line-height: 12px; font-weight: 700">KỸ THUẬT TRỒNG CHÈ AN TOÀN</span>
+<span style="font-size: 7px; line-height: 10px; color: #4A5568">Thời gian: 02/10 – 30/10/2026 · 8 buổi · Kết quả: <b style="color: #0E7A4F">Đạt – Khá</b></span>
+<div style="align-self: stretch; display: flex; align-items: flex-end; justify-content: space-between; text-align: left">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="width: 30px; height: 30px; background: #FFFFFF; border: 1px solid #D3D9E2; display: flex; align-items: center; justify-content: center; color: #0A2A5C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"></path></svg></span><span style="font-size: 5px; line-height: 7px; color: #5F6B7D">Số: 0128/CN-TTHTCĐ</span></span>
+<span style="position: relative; display: flex; flex-direction: column; align-items: center; font-size: 6px; line-height: 9px"><span>Tân Lập, ngày 30 tháng 10 năm 2026</span><b style="font-size: 7px; line-height: 10px">GIÁM ĐỐC</b><span style="position: absolute; top: 10px; left: 50%; transform: translateX(-60%); width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid rgba(192,37,28,.55); box-sizing: border-box"></span><span style="margin-top: 14px; font-size: 7px; line-height: 10px; font-weight: 600">Vàng A Chư</span></span>
+</div>
+</div>
+</div>
+<p class="meta" style="margin: -4px 0 0; text-align: center">Chạm vào giấy chứng nhận để phóng to</p>
+<section class="card" style="padding: 4px 16px; display: none">
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"></path></svg></span><span class="row-l">Khóa học</span><span class="row-v">Kỹ thuật trồng chè an toàn</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span><span class="row-l">Người nhận</span><span class="row-v">Giàng Thị Dua</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><span class="row-l">Kết quả</span><span class="row-v"><span style="color: #0E7A4F; font-weight: 600">Đạt</span> · Xếp loại Khá</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg></span><span class="row-l">Số hiệu</span><span class="row-v">0128/CN-TTHTCĐ</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span class="row-l">Ngày cấp</span><span class="row-v">30/10/2026</span></div>
+<div class="row"><span class="row-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><span class="row-l">Nơi cấp</span><span class="row-v">TTHTCĐ xã Tân Lập</span></div>
+</section>
+<div style="display: flex; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #E4F2FB; border: 1px solid #9DCCEA; color: #0B65A0"><span style="display: flex; padding-top: 2px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"></path></svg></span><span style="font-size: 16px; line-height: 24px; color: #1A2233">Mã QR trên giấy dùng để tra cứu, xác thực chứng nhận khi nộp hồ sơ.</span></div>
+</main>
+<div style="position: sticky; bottom: 0; padding: 12px 20px 32px; background: #FFFFFF; border-top: 1px solid #E4E8EE; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; color: #0E7A4F; font-weight: 600"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg>Đã lưu vào thư mục Tải xuống</div></sc-if>
+<button type="button" onClick="{{ download }}" class="btn54 btn-p"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"></path></svg>Tải giấy chứng nhận (PDF)</button>
+<div style="display: none; grid-template-columns: 1fr 1fr; gap: 12px">
+<button type="button" onClick="{{ download }}" class="btn54 btn-o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>Lưu ảnh</button>
+<button type="button" class="btn54 btn-o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg>Chia sẻ</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { saved: false }; }
+renderVals() { return { saved: this.state.saved, download: () => this.setState({ saved: true }) }; }
+}
+</script>
+</body>
+</html>

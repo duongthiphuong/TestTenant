@@ -1,0 +1,119 @@
+AdminCenter – Nhánh tỉnh
+Bỏ qua tới nội dung chính
+Trung tâm học tập số
+Cổng vận hành nền tảng
+NỘI BỘ
+Tìm chức năng, hồ sơ, đơn vị…
+Ctrl K
+MÔI TRƯỜNG
+Thử nghiệm · staging
+3
+MK
+Đỗ Minh Khoa
+Kỹ sư vận hành
+Tổng quan vận hành
+TRIỂN KHAI
+Nhánh tỉnh
+6
+Nhóm tenant
+Mẫu khởi tạo
+PHÂN QUYỀN
+Quản trị viên tỉnh
+HỆ THỐNG
+Nhật ký hệ thống
+Sao lưu, khôi phục
+Cấu hình nền tảng
+Thu gọn menu
+AdminCenter 1.0 · React
+Vận hành
+Triển khai
+Nhánh tỉnh
+Nhánh tỉnh
+Cấp nhánh tỉnh, khởi tạo 5 nhóm tenant theo PA3 và giao quyền cho quản trị viên tỉnh
+Xuất báo cáo
+Cấp nhánh tỉnh
+Nhánh Thái Nguyên: tenant Trung tâm khởi tạo lỗi.
+Kết nối cơ sở dữ liệu bị từ chối ở bước 4/5. Chạy lại bước này sau khi kiểm tra cấu hình.
+Xem chi tiết
+NHÁNH TỈNH
+6
+nhánh
+5 đang triển khai · 1 bản nháp
+TENANT SẴN SÀNG
+17
+/ 25
+68,0%
+theo PA3, 5 tenant mỗi tỉnh
+CHỜ GIAO QUYỀN
+2
+tỉnh
+Cần xử lý
+SỰ CỐ MỞ
+1
+sự cố
+Lỗi cấu hình
+Tìm trong danh sách
+Tất cả giai đoạn
+Tất cả tình trạng
+Bộ lọc khác
+Đang lọc:
+Môi trường: Thử nghiệm
+Xóa tất cả
+Nhánh tỉnh
+Mã nhánh
+Tenant sẵn sàng
+Quản trị viên tỉnh
+Giai đoạn
+Cập nhật
+Tình trạng
+Tỉnh Lào Cai
+Nhánh thí điểm
+LCI-01
+5/5
+Trần Quốc Bảo
+Đã nhận quyền 02/12
+GĐ1 · MVP
+15/12/2026 09:10
+Hoạt động
+Tỉnh Tuyên Quang
+Khởi tạo theo mẫu chuẩn
+TQG-01
+5/5
+Phạm Thị Lan
+Đã nhận quyền 05/12
+GĐ0 · Chuẩn bị
+14/12/2026 17:42
+Hoạt động
+Tỉnh Điện Biên
+Khởi tạo theo mẫu chuẩn
+DBN-01
+3/5
+Chưa giao quyền
+Mời lúc 12/12
+GĐ0 · Chuẩn bị
+12/12/2026 11:03
+Đang khởi tạo
+Tỉnh Thái Nguyên
+Khởi tạo theo mẫu chuẩn
+TNN-01
+4/5
+Lê Văn Hùng
+Đã nhận quyền 08/12
+GĐ0 · Chuẩn bị
+11/12/2026 08:27
+Lỗi cấu hình
+Tỉnh Lai Châu
+Bản nháp
+LCU-01
+0/5
+Chưa giao quyền
+—
+Chưa triển khai
+09/12/2026 15:55
+Bản nháp
+Hiển thị 1–5 trên 6 nhánh · Dữ liệu mẫu
+1
+2
+3
+…
+5

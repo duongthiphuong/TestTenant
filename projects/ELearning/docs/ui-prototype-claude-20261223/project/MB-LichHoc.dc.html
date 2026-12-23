@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Lịch học</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; height: 900px; box-sizing: border-box; overflow: hidden; overflow-x: hidden; touch-action: pan-y; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<section aria-label="Lịch tháng" onPointerDown="{{ swipeStart }}" onPointerUp="{{ swipeEnd }}" style="position: relative; flex: none; padding: 52px 16px 8px; background: #FFFFFF; border-radius: 0 0 24px 24px; display: flex; flex-direction: column; gap: 8px; user-select: none; touch-action: pan-y">
+<div style="display: flex; align-items: baseline; gap: 12px; padding: 0 4px">
+<button type="button" aria-haspopup="listbox" aria-expanded="{{ pickerOpen }}" onClick="{{ togglePicker }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 28px; line-height: 36px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums; letter-spacing: -0.28px"><span style="font-weight: 600">{{ monthLabel }}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="{{ chevPath }}"></path></svg></button>
+<span style="font-size: 16px; line-height: 24px; color: #5F6B7D">{{ relLabel }}</span>
+<button type="button" aria-label="Nghe hướng dẫn màn này" style="margin-left: auto; align-self: center; width: 48px; height: 48px; box-sizing: border-box; flex: none; border-radius: 999px; border: 1px solid #DCE8FA; background: #F0F5FD; color: #0C4A9E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></button>
+</div>
+<sc-if value="{{ pickerShown }}" hint-placeholder-val="{{ false }}">
+<div role="listbox" aria-label="Chọn tháng" style="position: absolute; top: 52px; left: 0; right: 0; z-index: 20; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; box-shadow: 0 6px 16px -4px rgba(16,24,40,.12), 0 2px 4px -2px rgba(16,24,40,.06); display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ years }}" as="yr" hint-placeholder-count="2">
+<span style="font-size: 16px; line-height: 24px; font-weight: 600; color: #5F6B7D; padding: 0 4px">{{ yr.label }}</span>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px">
+<sc-for list="{{ yr.months }}" as="mo" hint-placeholder-count="5">
+<button type="button" role="option" aria-selected="{{ mo.selected }}" onClick="{{ mo.pick }}" style="{{ mo.style }}">{{ mo.label }}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 16px; line-height: 24px; font-weight: 500; color: #4A5568; padding-top: 4px"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+<div role="grid" aria-label="{{ monthAria }}" style="display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; justify-items: center">
+<sc-for list="{{ cells }}" as="d" hint-placeholder-count="35">
+<button type="button" aria-selected="{{ d.selected }}" aria-label="{{ d.aria }}" onClick="{{ d.pick }}" style="{{ d.style }}"><span style="font-size: 18px; line-height: 26px; font-weight: 500; font-variant-numeric: tabular-nums">{{ d.num }}</span><span style="{{ d.dotStyle }}"></span></button>
+</sc-for>
+</div>
+<button type="button" aria-label="{{ handleAria }}" onClick="{{ toggleCollapse }}" onPointerDown="{{ dragStart }}" onPointerUp="{{ dragEnd }}" style="touch-action: none; align-self: center; width: 96px; height: 28px; margin-top: 0; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 4px; border-radius: 999px; background: #D3D9E2"></span></button>
+</section>
+<sc-if value="{{ pickerShown }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" onClick="{{ closePicker }}" style="position: absolute; inset: 0; z-index: 15; background: transparent"></div></sc-if>
+<main style="flex: 1; padding: 16px 16px 96px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 20px; border-radius: 12px; background: #FFFFFF; border: 1px dashed #D3D9E2; font-size: 16px; line-height: 24px; color: #5F6B7D">Không có buổi học nào trong ngày {{ dayShort }}.</div>
+</sc-if>
+<sc-for list="{{ sessions }}" as="it" hint-placeholder-count="2">
+<article style="{{ it.cardStyle }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 16px; line-height: 24px; font-weight: 600; color: #0C4A9E; font-variant-numeric: tabular-nums"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>{{ it.t1 }} – {{ it.t2 }}</span>
+<sc-if value="{{ it.current }}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; color: #0E7A4F; font-size: 16px; line-height: 24px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #0E7A4F"></span>Đang diễn ra</span>
+</sc-if>
+</div>
+<h3 style="margin: 0; font-size: 16px; line-height: 24px">{{ it.title }}</h3>
+<span style="display: flex; align-items: flex-start; gap: 6px; font-size: 16px; line-height: 24px; color: #4A5568"><span style="display: flex; padding-top: 2px; color: #5F6B7D"><sc-if value="{{ it.online }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></sc-if><sc-if value="{{ it.offline }}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></sc-if></span><span>{{ it.place }}</span></span>
+<sc-if value="{{ it.join }}" hint-placeholder-val="{{ false }}">
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; box-sizing: border-box; margin-top: 8px; padding: 0 20px; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; border: 1px solid #1059BE; background: #1059BE; color: #FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg>Tham gia</a>
+</sc-if>
+<sc-if value="{{ it.checkin }}" hint-placeholder-val="{{ false }}">
+<a href="#" aria-label="Điểm danh bằng mã QR" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; box-sizing: border-box; margin-top: 8px; padding: 0 20px; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; border: 1px solid #1059BE; background: #1059BE; color: #FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect width="5" height="5" x="7" y="7" rx="1"></rect><path d="M17 7v.01M12 17h.01M17 12v5h-5M7 17h.01"></path></svg>Điểm danh</a>
+</sc-if>
+<sc-if value="{{ it.remind }}" hint-placeholder-val="{{ false }}">
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; box-sizing: border-box; margin-top: 8px; padding: 0 20px; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; border: 1px solid #8792A4; background: #FFFFFF; color: #1A2233; box-shadow: 0 1px 2px rgba(16,24,40,.06)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>Nhắc lịch</a>
+</sc-if>
+</article>
+</sc-for>
+</main>
+<button type="button" aria-label="Về hôm nay, 17/12" onClick="{{ goToday }}" style="position: absolute; right: 16px; bottom: 96px; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 999px; background: #1059BE; color: #FFFFFF; font: inherit; font-size: 20px; line-height: 28px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px -4px rgba(16,24,40,.12), 0 2px 4px -2px rgba(16,24,40,.06); display: flex; align-items: center; justify-content: center">17</button>
+<div style="position: absolute; left: 0; right: 0; bottom: 0">
+<nav aria-label="Điều hướng chính" style="flex: none; position: relative; z-index: 5; height: 88px; padding-top: 4px; padding-bottom: 20px; box-sizing: border-box; display: flex; background: transparent">
+<svg aria-hidden="true" viewBox="0 0 390 88" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; filter: drop-shadow(0 -2px 6px rgba(16,24,40,.06))"><path d="M0 0H141C153 0 157 4 161 12A38 38 0 0 0 229 12C233 4 237 0 249 0H390V88H0Z" fill="#FFFFFF"></path><path d="M0 0.5H141C153 0.5 157 4.5 161 12.5A38 38 0 0 0 229 12.5C233 4.5 237 0.5 249 0.5H390" fill="none" stroke="#E4E8EE" stroke-width="1"></path></svg>
+<a href="MB-TrangChu.dc.html" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; letter-spacing: 0; white-space: nowrap; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Trang chủ</a><a href="MB-LichHoc.dc.html" aria-current="page" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; letter-spacing: 0; white-space: nowrap; color: #0C4A9E; font-weight: 600"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #0C4A9E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Lịch học</a><a href="#" aria-label="Quét mã QR điểm danh" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #0C4A9E"><span style="position: absolute; top: -39px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; border-radius: 999px; background: #1059BE; color: #FFFFFF; box-shadow: 0 6px 14px -4px rgba(16,89,190,.4); display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 28px; height: 28px"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect width="5" height="5" x="7" y="7" rx="1"></rect><path d="M17 7v.01M12 17h.01M17 12v5h-5M7 17h.01"></path></svg></span><span aria-hidden="true" style="height: 28px"></span><span class="qr-lbl" aria-hidden="true"><span class="qr-roll"><span>Quét QR</span><span>Điểm danh</span><span>Quét QR</span></span></span></a><a href="MB-KhoaHoc.dc.html" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; letter-spacing: 0; white-space: nowrap; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span><span>Lớp học</span></a><a href="MB-CaNhan.dc.html" style="flex: 1; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; line-height: 20px; letter-spacing: 0; white-space: nowrap; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span><span>Cá nhân</span></a>
+</nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { y: 2026, m: 11, sel: 17, picker: false, collapsed: false }; }
+renderVals() {
+const C = {
+ th: ['Tin học cơ bản cho người lớn tuổi', 'Nhà văn hóa thôn Nà Pồng', false],
+ kn: ['Kỹ năng dịch vụ công trực tuyến', 'Học trực tuyến', true],
+ cn: ['Chăn nuôi gà thả vườn an toàn dịch bệnh', 'Điểm học tập trung tâm', false],
+ ta: ['Tiếng Anh giao tiếp du lịch cộng đồng', 'Điểm học tập trung tâm', false],
+};
+const WEEK = [[['20:00','21:00','kn']], [['19:00','21:00','th']], [], [['19:00','21:00','th']], [], [['14:00','16:00','cn']], [['08:00','10:00','ta']]];
+const TODAY = new Date(2026, 11, 17);
+const DAY = 86400000;
+const NAMES = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const p2 = n => (n < 10 ? '0' : '') + n;
+const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const sessionsOf = (dt) => {
+ let list = (WEEK[(dt.getDay() + 6) % 7] || []).map(x => x.slice());
+ if (same(dt, TODAY)) list = [['08:00','09:00','kn'], ['19:00','21:00','th']];
+ return list.map(x => ({ t1: x[0], t2: x[1], k: x[2], current: same(dt, TODAY) && x[0] === '19:00', later: dt.getTime() > TODAY.getTime() }));
+};
+const { y, m, collapsed } = this.state;
+const first = new Date(y, m, 1);
+const lead = (first.getDay() + 6) % 7;
+const daysIn = new Date(y, m + 1, 0).getDate();
+const rows = Math.ceil((lead + daysIn) / 7);
+const selDate = new Date(y, m, this.state.sel);
+const selRow = Math.floor((lead + this.state.sel - 1) / 7);
+const cells = [];
+for (let i = 0; i < rows * 7; i++) {
+ if (collapsed && Math.floor(i / 7) !== selRow) continue;
+ const dt = new Date(y, m, 1 - lead + i);
+ const inMonth = dt.getMonth() === first.getMonth();
+ const ss = sessionsOf(dt);
+ const on = inMonth && same(dt, selDate);
+ const today = same(dt, TODAY);
+ const weekend = dt.getDay() === 0 || dt.getDay() === 6;
+ const base = 'width: 44px; height: 44px; padding: 0; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-sizing: border-box; background: transparent; border: 2px solid transparent; ';
+ const txt = inMonth ? (weekend ? '#1059BE' : '#1A2233') : '#9AA4B4';
+ const look = on ? 'background: #1059BE; border-color: #1059BE; color: #FFFFFF' : (today ? 'border-color: #1059BE; color: ' + txt : 'color: ' + txt);
+ const dot = 'width: 4px; height: 4px; border-radius: 999px; background: ' + (ss.length ? (on ? '#FFFFFF' : (inMonth ? '#8792A4' : '#9AA4B4')) : 'transparent');
+ cells.push({
+  num: String(dt.getDate()), selected: on ? 'true' : 'false', style: base + look, dotStyle: dot,
+  aria: NAMES[dt.getDay()] + ', ' + p2(dt.getDate()) + '/' + p2(dt.getMonth() + 1) + '/' + dt.getFullYear() + (today ? ', hôm nay' : '') + ', ' + (ss.length ? ss.length + ' lớp' : 'không có buổi học'),
+  pick: () => { if (this._swiped) { this._swiped = false; return; } this.setState({ y: dt.getFullYear(), m: dt.getMonth(), sel: dt.getDate() }); },
+ });
+}
+const sessions = sessionsOf(selDate).map(x => ({
+ t1: x.t1, t2: x.t2, title: C[x.k][0], place: C[x.k][1], online: C[x.k][2], offline: !C[x.k][2], current: x.current,
+ join: x.current && C[x.k][2], checkin: x.current && !C[x.k][2], remind: x.later,
+ cardStyle: 'display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE',
+}));
+const diff = Math.round((selDate.getTime() - TODAY.getTime()) / DAY);
+const years = [[2026, [8, 9, 10, 11, 12]], [2027, [1, 2, 3, 4, 5, 6, 7]]].map(([yy, ms]) => ({
+ label: 'Năm ' + yy,
+ months: ms.map(mm => {
+  const on = yy === y && mm - 1 === m;
+  const cur = yy === 2026 && mm === 12;
+  return {
+   label: 'Tháng ' + mm, selected: on ? 'true' : 'false',
+   style: 'height: 40px; padding: 0; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #1059BE; color: #FFFFFF; border: 1px solid #1059BE' : (cur ? 'background: #DCE8FA; color: #0C4A9E; border: 1px solid transparent' : 'background: #FFFFFF; color: #1A2233; border: 1px solid #E4E8EE')),
+   pick: () => { const dim = new Date(yy, mm, 0).getDate(); this.setState({ y: yy, m: mm - 1, sel: Math.min(this.state.sel, dim), picker: false }); },
+  };
+ }),
+}));
+const shift = (d) => {
+ if (collapsed) { const n = new Date(y, m, this.state.sel + d * 7); this.setState({ y: n.getFullYear(), m: n.getMonth(), sel: n.getDate() }); return; }
+ const n = new Date(y, m + d, 1); const dim = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(); this.setState({ y: n.getFullYear(), m: n.getMonth(), sel: Math.min(this.state.sel, dim) });
+};
+return {
+ cells, sessions, years, empty: sessions.length === 0,
+ monthLabel: p2(first.getMonth() + 1) + ' / ' + first.getFullYear(),
+ monthAria: 'Tháng ' + (first.getMonth() + 1) + ' năm ' + first.getFullYear(),
+ relLabel: diff === 0 ? 'Hôm nay' : (diff > 0 ? 'Sau ' + diff + ' ngày' : diff * -1 + ' ngày trước'),
+ dayShort: p2(selDate.getDate()) + '/' + p2(selDate.getMonth() + 1),
+ pickerShown: this.state.picker, pickerOpen: this.state.picker ? 'true' : 'false',
+ togglePicker: () => this.setState({ picker: !this.state.picker }),
+ closePicker: () => this.setState({ picker: false }),
+ chevPath: this.state.picker ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6',
+ handleAria: collapsed ? 'Mở rộng lịch tháng' : 'Thu gọn về một tuần',
+ toggleCollapse: () => { if (this._dragged) { this._dragged = false; return; } this.setState({ collapsed: !collapsed }); },
+ dragStart: (e) => {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (e && e.preventDefault) e.preventDefault();
+  const y0 = e.clientY; this._dragged = false;
+  const end = (ev) => {
+   window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+   const pt = ev.changedTouches ? ev.changedTouches[0] : ev;
+   const dy = (pt && pt.clientY != null ? pt.clientY : y0) - y0;
+   if (Math.abs(dy) > 16) { this._dragged = true; this._sx = null; this.setState({ collapsed: dy < 0 }); }
+  };
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+ },
+ dragEnd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+ goToday: () => this.setState({ y: 2026, m: 11, sel: 17 }),
+ swipeStart: (e) => { this._sx = e.clientX; this._swiped = false; },
+ swipeEnd: (e) => { if (this._sx == null) return; const dx = e.clientX - this._sx; this._sx = null; if (Math.abs(dx) > 40) { this._swiped = true; shift(dx < 0 ? 1 : -1); } },
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+Ứng dụng người dân – Làm khảo sát
+Khảo sát nhu cầu học tập
+Nhu cầu học tập năm 2027
+Trung tâm học tập cộng đồng xã Tân Lập
+Trung tâm muốn biết bà con cần học gì để mở lớp phù hợp. Khảo sát mất khoảng 2 phút.
+• 4 câu hỏi, chạm để chọn
+• Mỗi hộ trả lời 1 lần
+• Hạn trả lời:
+31/12/2026
+Câu {{ n }} / 4
+{{ reqText }}
+Bạn muốn học nội dung nào?
+Chọn tối đa 3 nội dung. Đã chọn {{ c1 }}/3.
+{{ o.label }}
+Bạn có thể đi học vào lúc nào?
+Chọn 1 thời gian thuận tiện nhất.
+{{ o.label }}
+Bạn muốn học theo hình thức nào?
+Chọn 1 hình thức.
+{{ o.label }}
+Bạn có góp ý gì thêm cho Trung tâm?
+Không bắt buộc. Bạn có thể bỏ trống và gửi luôn.
+Góp ý của bạn
+Nói thay vì gõ
+Cảm ơn bạn đã trả lời
+Trung tâm sẽ dựa vào ý kiến của bà con để mở lớp năm 2027. Bạn sẽ nhận thông báo khi có lớp phù hợp.
+Bắt đầu
+Quay lại
+{{ nextLabel }}
+Làm khảo sát tiếp theo (còn 2)
+Về trang chủ

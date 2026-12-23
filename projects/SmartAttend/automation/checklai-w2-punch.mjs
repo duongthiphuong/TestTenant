@@ -1,0 +1,22 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w2-punch');
+const t = await openSim(s.browser);
+t.on('dialog', d=>d.accept());
+await deviceTab(t,'Chấm công 2');
+await t.locator('#userFilter').fill('9901'); await t.waitForTimeout(1000);
+await t.locator('table tbody tr').filter({visible:true}).filter({hasText:'9901'}).getByRole('button',{name:/Điểm danh người này/}).click();
+await t.waitForTimeout(2000);
+const m = t.locator('.modal.show');
+if (await m.count()) { console.log('MODAL', await m.innerText()); await m.locator('button[type=submit]').click(); await t.waitForTimeout(2000); }
+await t.locator('#btnFlush').click().catch(()=>{}); 
+console.log('punch', new Date().toISOString());
+await t.waitForTimeout(90000);
+const { page, shot, text } = s;
+await page.setViewportSize({width:1600,height:1000});
+await login(page, loadCred()); await pickSchool(page);
+await page.goto(`${BASE}/khai-bao/chua-anh-xa`); await page.waitForTimeout(8000);
+console.log((await text()).split('UTC+07:00')[1].slice(0,1500)); await shot('chua-anh-xa');
+const r = page.locator('.ant-table-tbody tr').filter({hasText:'9901'});
+if (await r.count()) console.log(await r.locator('button').evaluateAll(e=>e.map(x=>x.getAttribute('aria-label')||x.title||x.innerText)));
+console.log(s.out); await s.browser.close();

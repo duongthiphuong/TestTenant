@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản lý trung tâm – Kết quả nhập Excel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:#EEF1F5}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k3>div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:10px}
+.k3 b{font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.k3 span{font-size:14px;line-height:20px}
+.tabs2{display:flex;border-bottom:1px solid #E4E8EE;margin:0 -16px;padding:0 16px}
+.tabs2 button{flex:1 1 0;min-width:0;height:44px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tabs2 button[aria-selected="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#EEF1F5;color:#4A5568;font-size:12px;line-height:16px}
+.panel{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;overflow:hidden}
+.it{padding:12px 16px;border-bottom:1px solid #EEF1F5;display:flex;flex-direction:column;gap:10px}
+.it:last-child{border-bottom:0}
+.top{display:flex;align-items:flex-start;gap:12px}
+.ln{display:block;font-size:12px;line-height:18px;font-weight:600;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.nm{font-size:16px;line-height:24px;font-weight:600}
+.mt{font-size:14px;line-height:20px;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.err{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:14px;line-height:20px;color:#C0251C}
+.wrn{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:14px;line-height:20px;color:#A64B06}
+.tg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:-6px}
+.b36{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.bo{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4}.bo:hover{border-color:#1059BE;color:#1059BE;background:#F8F9FB}
+.bt{background:#DCE8FA;color:#0C4A9E;border:1px solid #DCE8FA}.bt:hover{background:#CDDFF8}
+.bl{background:transparent;color:#1059BE;border:0;padding:0 8px}.bl:hover{background:#F0F5FD}
+.cmp{border:1px solid #F6C98E;border-radius:10px;background:#FFFBF4;overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.cmp th{font-weight:600;color:#5F6B7D;text-align:left;padding:8px 10px;background:#FEF3E2;font-size:12px;line-height:16px}
+.cmp td{padding:6px 10px;border-top:1px solid #FBE3C2;vertical-align:top;font-variant-numeric:tabular-nums}
+.cmp td:first-child{color:#5F6B7D;width:72px}
+.cmp .diff{color:#C0251C;font-weight:600}
+.cmp .same{color:#1A2233}
+.cmp-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-top:1px solid #FBE3C2}
+.b40{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;width:100%}
+.b48{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}.bp:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}
+.bd{background:#EEF1F5;color:#9AA4B4;border:1px solid #EEF1F5;cursor:not-allowed}
+.ov{position:absolute;inset:0;z-index:50;background:rgba(16,24,40,.56);display:flex;align-items:flex-end}
+.sheet{width:100%;box-sizing:border-box;padding:8px 16px 28px;border-radius:16px 16px 0 0;background:#FFFFFF;display:flex;flex-direction:column;gap:16px;position:sticky;bottom:0}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>span{font-size:14px;line-height:20px;font-weight:500;color:#1A2233}
+.fl>span em{font-style:normal;color:#C0251C}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1A2233}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1A2233}
+.inp:focus-within{border-color:#1059BE;box-shadow:0 0 0 3px #DCE8FA}
+.ferr{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#C0251C}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:#EEF1F5}
+.seg span{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:600;color:#4A5568}
+.seg span[data-on="true"]{background:#FFFFFF;color:#0C4A9E;box-shadow:0 1px 2px rgba(10,42,92,.12)}
+.bdg{background:#FFFFFF;color:#C0251C;border:1px solid #D3D9E2}.bdg:hover{background:#FDE8E7;border-color:#C0251C}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;flex-direction:column;gap:8px}
+button:focus-visible,a:focus-visible{outline:2px solid #1059BE;outline-offset:2px}
+.bdl{color:#C0251C}.bdl:hover{background:#FDECEA;color:#9A1D16}.bdl:active{background:#F1ABA5}.bt[aria-expanded="true"],.bt:active{background:#8DB3E8;border-color:#8DB3E8;color:#0B3A80}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-HocVien.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Kết quả nhập Excel</h1></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+
+<div class="card" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 8px; background: #E5F4EC; color: #0E7A4F; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; font-weight: 700">XLSX</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">DS-hoc-vien-thon-Na-Pong.xlsx</strong><span class="mt">120 dòng · Đã kiểm tra lúc 18:42</span></span>
+<a href="#" style="flex: none; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none">Chọn file khác</a>
+</div>
+
+<div class="k3">
+<div style="background: #E5F4EC; color: #0E7A4F"><b>115</b><span>Hợp lệ</span></div>
+<div style="background: #FEF3E2; color: #A64B06"><b>2</b><span>Trùng</span></div>
+<div style="background: #FDE8E7; color: #C0251C"><b>3</b><span>Có lỗi</span></div>
+</div>
+
+<sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}">
+<div role="status" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FEF3E2; border: 1px solid #F6C98E; font-size: 14px; line-height: 20px; color: #1A2233"><span style="display: flex; color: #A64B06; padding-top: 1px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg></span><span>Còn <strong>{{ pending }} dòng</strong> chưa xử lý. Cán bộ cần sửa hoặc xác nhận trước khi lưu.</span></div>
+</sc-if>
+
+<div class="tabs2" role="tablist" aria-label="Lọc kết quả">
+<button type="button" role="tab" aria-selected="{{ t0 }}" onClick="{{ g0 }}">Trùng<span class="cnt">{{ dupLeft }}</span></button>
+<button type="button" role="tab" aria-selected="{{ t1 }}" onClick="{{ g1 }}">Có lỗi<span class="cnt">{{ errLeft }}</span></button>
+<button type="button" role="tab" aria-selected="{{ t2 }}" onClick="{{ g2 }}">Hợp lệ<span class="cnt">115</span></button>
+</div>
+
+<!-- NGHI TRÙNG -->
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5568">Kiểm tra để so sánh và gộp với hồ sơ đã có, hoặc bỏ qua dòng.</p>
+<div class="panel">
+
+<div class="it">
+<div class="top"><span style="flex: 1; min-width: 0"><span class="ln">Dòng 3</span><span class="nm">Lò Thị Mai</span><span class="mt" style="display: block">0912 ••• 458 · Thôn Nà Pồng</span></span>
+<sc-if value="{{ d0none }}" hint-placeholder-val="{{ true }}"><button type="button" class="b36 bt" aria-haspopup="dialog" onClick="{{ upd0 }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Kiểm tra</button></sc-if>
+<sc-if value="{{ d0done }}" hint-placeholder-val="{{ false }}"><span class="tg" style="{{ d0style }}">{{ d0label }}</span></sc-if>
+</div>
+<sc-if value="{{ d0none }}" hint-placeholder-val="{{ true }}"><div class="acts"><button type="button" class="b36 bl bdl" onClick="{{ skip0 }}" style="margin-left: -8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M18 6 6 18M6 6l12 12"></path></svg>Bỏ qua</button></div></sc-if>
+<sc-if value="{{ d0done }}" hint-placeholder-val="{{ false }}"><div class="acts"><button type="button" class="b36 bl" onClick="{{ undo0 }}">Đổi lựa chọn</button></div></sc-if>
+</div>
+
+<div class="it">
+<div class="top"><span style="flex: 1; min-width: 0"><span class="ln">Dòng 22</span><span class="nm">Hoàng Văn Sinh</span><span class="mt" style="display: block">0397 ••• 645 · Thôn Phìn Chư</span></span>
+<sc-if value="{{ d1none }}" hint-placeholder-val="{{ true }}"><button type="button" class="b36 bt" aria-haspopup="dialog" onClick="{{ upd1 }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Kiểm tra</button></sc-if>
+<sc-if value="{{ d1done }}" hint-placeholder-val="{{ false }}"><span class="tg" style="{{ d1style }}">{{ d1label }}</span></sc-if>
+</div>
+<sc-if value="{{ d1none }}" hint-placeholder-val="{{ true }}"><div class="acts"><button type="button" class="b36 bl bdl" onClick="{{ skip1 }}" style="margin-left: -8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M18 6 6 18M6 6l12 12"></path></svg>Bỏ qua</button></div></sc-if>
+<sc-if value="{{ d1done }}" hint-placeholder-val="{{ false }}"><div class="acts"><button type="button" class="b36 bl" onClick="{{ undo1 }}">Đổi lựa chọn</button></div></sc-if>
+</div>
+
+</div>
+</sc-if>
+
+<!-- CÓ LỖI -->
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5568">Sửa thông tin sai hoặc bỏ qua dòng.</p>
+<div class="panel">
+<div class="it"><div class="top"><span style="flex: 1; min-width: 0"><span class="ln">Dòng 8</span><span class="nm">Sùng Thị Pà</span><span class="mt" style="display: block">Chưa có số điện thoại · Thôn Nà Pồng</span><span class="err"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>Sai số điện thoại</span></span><sc-if value="{{ e0none }}" hint-placeholder-val="{{ true }}"><button type="button" class="b36 bt" onClick="{{ fix0 }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Sửa</button></sc-if><sc-if value="{{ e0done }}" hint-placeholder-val="{{ false }}"><span class="tg" style="{{ e0style }}">{{ e0label }}</span></sc-if></div>
+<sc-if value="{{ e0none }}" hint-placeholder-val="{{ true }}"><div class="acts"><button type="button" class="b36 bl bdl" onClick="{{ skipE0 }}" style="margin-left: -8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M18 6 6 18M6 6l12 12"></path></svg>Bỏ qua</button></div></sc-if>
+<sc-if value="{{ e0done }}" hint-placeholder-val="{{ false }}"><div class="acts"><button type="button" class="b36 bl" onClick="{{ fix0 }}">Sửa lại</button></div></sc-if></div>
+<div class="it"><div class="top"><span style="flex: 1; min-width: 0"><span class="ln">Dòng 15</span><span class="nm">Lò Văn Thắng</span><span class="mt" style="display: block">098 712 45 · Thôn Phìn Chư</span><span class="err"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>Sai số điện thoại</span></span><sc-if value="{{ e1none }}" hint-placeholder-val="{{ true }}"><button type="button" class="b36 bt" onClick="{{ fix1 }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Sửa</button></sc-if><sc-if value="{{ e1done }}" hint-placeholder-val="{{ false }}"><span class="tg" style="{{ e1style }}">{{ e1label }}</span></sc-if></div>
+<sc-if value="{{ e1none }}" hint-placeholder-val="{{ true }}"><div class="acts"><button type="button" class="b36 bl bdl" onClick="{{ skipE1 }}" style="margin-left: -8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M18 6 6 18M6 6l12 12"></path></svg>Bỏ qua</button></div></sc-if>
+<sc-if value="{{ e1done }}" hint-placeholder-val="{{ false }}"><div class="acts"><button type="button" class="b36 bl" onClick="{{ fix1 }}">Sửa lại</button></div></sc-if></div>
+<div class="it"><div class="top"><span style="flex: 1; min-width: 0"><span class="ln">Dòng 41</span><span class="nm">Vàng A Lử</span><span class="mt" style="display: block">0369 450 217 · Thôn Pả Khoang</span><span class="err"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>Sai thôn/bản/tổ</span></span><sc-if value="{{ e2none }}" hint-placeholder-val="{{ true }}"><button type="button" class="b36 bt" onClick="{{ fix2 }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Sửa</button></sc-if><sc-if value="{{ e2done }}" hint-placeholder-val="{{ false }}"><span class="tg" style="{{ e2style }}">{{ e2label }}</span></sc-if></div>
+<sc-if value="{{ e2none }}" hint-placeholder-val="{{ true }}"><div class="acts"><button type="button" class="b36 bl bdl" onClick="{{ skipE2 }}" style="margin-left: -8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M18 6 6 18M6 6l12 12"></path></svg>Bỏ qua</button></div></sc-if>
+<sc-if value="{{ e2done }}" hint-placeholder-val="{{ false }}"><div class="acts"><button type="button" class="b36 bl" onClick="{{ fix2 }}">Sửa lại</button></div></sc-if></div>
+</div>
+<a href="#" style="align-self: flex-start; display: none; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Tải file các dòng lỗi</a>
+</sc-if>
+
+<!-- HỢP LỆ -->
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A5568">115 hồ sơ mới sẽ được thêm vào danh sách học viên.</p>
+<div class="panel">
+<sc-for list="{{ valid }}" as="r" hint-placeholder-count="6"><div class="it"><div class="top"><span style="flex: 1; min-width: 0"><span class="ln">Dòng {{ r.line }}</span><span class="nm">{{ r.name }}</span><span class="mt" style="display: block">{{ r.meta }}</span></span><span class="tg" style="background: #E5F4EC; color: #0E7A4F">Mới</span></div></div></sc-for>
+</div>
+</sc-if>
+</main>
+
+<div class="foot">
+<sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}"><button type="button" class="b48 bd" aria-disabled="true" style="width: 100%">Còn {{ pending }} dòng cần xử lý</button></sc-if>
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 20px; color: #4A5568; text-align: center">{{ summary }}</span><button type="button" class="b48 bp" onClick="{{ save }}" style="width: 100%">Lưu {{ saveCount }} học viên</button></sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #E5F4EC; color: #0E7A4F; font-size: 16px; line-height: 24px; font-weight: 600"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg>Đã lưu {{ saveCount }} học viên</div>
+<a href="MB-TT-HocVien.dc.html" class="b48 bo" style="width: 100%">Về danh sách học viên</a></sc-if>
+</div>
+
+<!-- POP-UP GỘP HỒ SƠ -->
+<sc-if value="{{ merging }}" hint-placeholder-val="{{ false }}">
+<div class="ov">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mg-h">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #D3D9E2"></span>
+<div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><h2 id="mg-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0A2A5C">Kiểm tra hồ sơ trùng</h2><span class="mt">Dòng {{ mLine }}</span></div><button type="button" class="ib" aria-label="Đóng" onClick="{{ closeMerge }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: #5F6B7D; padding-bottom: 6px; border-bottom: 1px solid #E4E8EE"><span>Trường</span><span>Trong file</span><span>Hồ sơ đã có</span></div>
+<sc-for list="{{ mRows }}" as="r" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; font-size: 14px; line-height: 20px; align-items: center"><span style="color: #5F6B7D">{{ r.label }}</span><span style="{{ r.aSt }}">{{ r.a }}</span><span style="{{ r.bSt }}">{{ r.b }}</span></div></sc-for>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #5F6B7D">Giá trị màu xanh sẽ được giữ lại. Lịch sử học và điểm danh được gộp vào hồ sơ chính.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Giữ hồ sơ chính</span><div class="panel">
+<button type="button" onClick="{{ pickExist }}" role="radio" aria-checked="{{ kExist }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-bottom: 1px solid #EEF1F5; background: #FFFFFF; text-align: left; font: inherit; color: inherit; cursor: pointer"><span style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: {{ ringExist }}; box-sizing: border-box"></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">Hồ sơ đã có · {{ mId }}</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">{{ mExistNote }}</span></span></button>
+<button type="button" onClick="{{ pickFile }}" role="radio" aria-checked="{{ kFile }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; background: #FFFFFF; text-align: left; font: inherit; color: inherit; cursor: pointer"><span style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: {{ ringFile }}; box-sizing: border-box"></span><span style="flex: 1; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">Dữ liệu trong file</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Nhập từ Excel · Dòng {{ mLine }}</span></span></button>
+</div></div>
+<div style="display: flex; gap: 8px"><button type="button" class="b48 bo" style="flex: 1" onClick="{{ newMerge }}">Thêm hồ sơ mới</button><button type="button" class="b48 bp" style="flex: 2" onClick="{{ confirmMerge }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m8 6 4-4 4 4"></path><path d="M12 2v10.3a4 4 0 0 1-1.17 2.87L4 22"></path><path d="m20 22-5-5"></path></svg>Gộp hồ sơ</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- POP-UP SỬA DÒNG LỖI -->
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<div class="ov">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ed-h">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #D3D9E2"></span>
+<div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><h2 id="ed-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0A2A5C">Chỉnh sửa hồ sơ</h2><span class="mt">Dòng {{ eLine }} · Sửa trong ứng dụng, không đổi file gốc</span></div><button type="button" class="ib" aria-label="Đóng" onClick="{{ closeEdit }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<label class="fl"><span>Họ và tên <em>*</em></span><span class="inp"><input type="text" value="{{ fName }}"></span></label>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<label class="fl"><span>Ngày sinh <em>*</em></span><span class="inp" style="cursor: pointer"><input type="text" inputmode="numeric" placeholder="dd/mm/yyyy" value="{{ fDob }}" aria-label="Ngày sinh, chọn từ lịch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D; flex: none"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span></label>
+<div class="fl"><span>Giới tính <em>*</em></span><div class="seg" role="radiogroup" aria-label="Giới tính"><span role="radio" tabindex="0" aria-checked="{{ fMale }}" data-on="{{ fMale }}" onClick="{{ setMale }}" style="cursor: pointer">Nam</span><span role="radio" tabindex="0" aria-checked="{{ fFemale }}" data-on="{{ fFemale }}" onClick="{{ setFemale }}" style="cursor: pointer">Nữ</span></div></div>
+</div>
+<label class="fl"><span>Thôn/bản/tổ <em>*</em></span><span class="inp" style="{{ thonSt }}"><input type="text" value="{{ fThon }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><path d="m6 9 6 6 6-6"></path></svg></span><sc-if value="{{ tErr }}" hint-placeholder-val="{{ false }}"><span class="ferr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ errMsg }}</span></sc-if></label>
+<label class="fl"><span>Số điện thoại <em>*</em></span><span class="inp" style="{{ phoneSt }}"><span style="color: #4A5568; padding-right: 8px; border-right: 1px solid #D3D9E2">+84</span><input type="tel" placeholder="0912 345 678" value="{{ fPhone }}"></span><sc-if value="{{ pErr }}" hint-placeholder-val="{{ true }}"><span class="ferr" style="display: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{ errMsg }}</span></sc-if></label>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px">
+<button type="button" class="b48 bp" style="width: 100%" onClick="{{ saveEdit }}">Lưu thay đổi</button>
+<button type="button" class="b36 bl bdl" style="align-self: center" onClick="{{ skipEdit }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M18 6 6 18M6 6l12 12"></path></svg>Bỏ qua</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1240}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { t: 0, open: -1, d: [null, null], e: [null, null, null], saved: false, edit: -1, g: null, mg: -1, mk: 0 }; }
+renderVals() {
+const st = this.state, out = {};
+[0, 1, 2].forEach((k) => { out['t' + k] = String(st.t === k); out['s' + k] = st.t === k; out['g' + k] = () => this.setState({ t: k }); });
+const DL = { skip: ['Bỏ qua', 'background: #EEF1F5; color: #4A5568'], upd: ['Đã gộp hồ sơ', 'background: #DCE8FA; color: #0C4A9E'], new: ['Thêm hồ sơ mới', 'background: #E5F4EC; color: #0E7A4F'] };
+const setD = (i, v) => { const d = st.d.slice(); d[i] = v; this.setState({ d, open: v ? -1 : i }); };
+st.d.forEach((v, i) => {
+  out['d' + i + 'none'] = !v; out['d' + i + 'done'] = !!v;
+  out['d' + i + 'label'] = v ? DL[v][0] : ''; out['d' + i + 'style'] = v ? DL[v][1] : '';
+  out['o' + i] = !v && st.open === i; out['x' + i] = String(!v && st.open === i);
+  out['tg' + i] = () => this.setState({ open: st.open === i ? -1 : i });
+  out['skip' + i] = () => setD(i, 'skip'); out['upd' + i] = () => this.setState({ mg: i, mk: 0 }); out['new' + i] = () => setD(i, 'new');
+  out['undo' + i] = () => setD(i, null);
+});
+const EL = { fix: ['Đã sửa', 'background: #E5F4EC; color: #0E7A4F'], skip: ['Bỏ qua', 'background: #EEF1F5; color: #4A5568'] };
+const setE = (i, v) => { const e = st.e.slice(); e[i] = v; this.setState({ e, edit: -1 }); };
+st.e.forEach((v, i) => {
+  out['e' + i + 'none'] = !v; out['e' + i + 'done'] = !!v;
+  out['e' + i + 'label'] = v ? EL[v][0] : ''; out['e' + i + 'style'] = v ? EL[v][1] : '';
+  out['fix' + i] = () => this.setState({ edit: i, g: null }); out['skipE' + i] = () => setE(i, 'skip');
+});
+const ER = [
+  { line: 8, name: 'Sùng Thị Pà', year: '03/03/1990', male: false, thon: 'Thôn Nà Pồng', phone: '', f: 'p', msg: 'Sai số điện thoại' },
+  { line: 15, name: 'Lò Văn Thắng', year: '13/11/1985', male: true, thon: 'Thôn Phìn Chư', phone: '098 712 45', f: 'p', msg: 'Sai số điện thoại' },
+  { line: 41, name: 'Vàng A Lử', year: '15/01/1979', male: true, thon: 'Thôn Pả Khoang', phone: '0369 450 217', f: 't', msg: 'Sai thôn/bản/tổ' },
+];
+const cur = ER[st.edit] || ER[0], bad = 'border-color: #C0251C; box-shadow: 0 0 0 3px #FDE8E7';
+Object.assign(out, {
+  editing: st.edit >= 0, eLine: String(cur.line), fName: cur.name, fDob: cur.year, fMale: String(st.g === null ? cur.male : st.g), fFemale: String(!(st.g === null ? cur.male : st.g)),
+  setMale: () => this.setState({ g: true }), setFemale: () => this.setState({ g: false }),
+  fThon: cur.thon, fPhone: cur.phone, errMsg: cur.msg, pErr: cur.f === 'p', tErr: cur.f === 't',
+  phoneSt: cur.f === 'p' ? bad : '', thonSt: cur.f === 't' ? bad : '',
+  closeEdit: () => this.setState({ edit: -1 }), stop: (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); },
+  saveEdit: () => setE(st.edit, 'fix'), skipEdit: () => setE(st.edit, 'skip'),
+});
+const MG = [
+  { line: 3, id: 'HV-00214', level: 'Cao', note: 'Đang học Tin học cơ bản · tạo 03/2025', rows: [['Họ và tên', 'Lò Thị Mai', 'Lò Thị Mai'], ['Ngày sinh', '07/02/1988', '07/02/1988'], ['Giới tính', 'Nữ', 'Nữ'], ['Thôn/bản/tổ', 'Thôn Nà Pồng', 'Thôn Nà Pồng'], ['Số điện thoại', '0912 345 458', '0912 345 458']] },
+  { line: 22, id: 'HV-00318', level: 'Trung bình', note: 'Đã học 1 lớp · tạo 08/2025', rows: [['Họ và tên', 'Hoàng Văn Sinh', 'Hoàng Văn Sinh'], ['Ngày sinh', '27/05/1992', '27/05/1992'], ['Giới tính', 'Nam', 'Nam'], ['Thôn/bản/tổ', 'Thôn Phìn Chư', 'Thôn Phìn Chư'], ['Số điện thoại', '0397 812 645', '0386 204 120']] },
+];
+const M = MG[st.mg] || MG[0], keepFile = st.mk === 1;
+const on = 'font-weight: 600; color: #0E7A4F', off = 'color: #8792A4', eq = 'font-weight: 600';
+Object.assign(out, {
+  merging: st.mg >= 0, mLine: String(M.line), mId: M.id, mLevel: M.level, mExistNote: M.note,
+  mRows: M.rows.map(([label, a, b]) => ({ label, a, b, aSt: a === b ? eq : (keepFile ? on : off), bSt: a === b ? eq : (keepFile ? off : on) })),
+  kExist: String(!keepFile), kFile: String(keepFile),
+  ringExist: !keepFile ? '7px solid #1059BE' : '2px solid #8792A4', ringFile: keepFile ? '7px solid #1059BE' : '2px solid #8792A4',
+  pickExist: () => this.setState({ mk: 0 }), pickFile: () => this.setState({ mk: 1 }),
+  closeMerge: () => this.setState({ mg: -1 }),
+  newMerge: () => { const d = st.d.slice(); d[st.mg] = 'new'; this.setState({ d, open: -1, mg: -1 }); },
+  confirmMerge: () => { const d = st.d.slice(); d[st.mg] = 'upd'; this.setState({ d, open: -1, mg: -1 }); },
+});
+const HO = ['Giàng', 'Sùng', 'Lò', 'Hoàng', 'Vàng', 'Lý', 'Nguyễn', 'Đặng', 'Má', 'Thào', 'Lù', 'Tráng'];
+const NAM = ['A Páo', 'Văn Chiến', 'Văn Hùng', 'A Sử', 'Văn Tâm', 'Văn Lâm', 'A Dính', 'Văn Phúc', 'A Chá', 'Văn Khánh', 'A Thào'];
+const NU = ['Thị Mỷ', 'Thị Nga', 'Thị Hoa', 'Thị Dở', 'Thị Lan', 'Thị Sua', 'Thị Chi', 'Thị Hiền', 'Thị Pa', 'Thị Thu'];
+const THON = ['Thôn Nà Pồng', 'Bản Khoang', 'Thôn Phìn Chư', 'Thôn Lũng Pô', 'Thôn Nà Lốc'];
+const PRE = ['0912', '0973', '0354', '0988', '0862', '0386', '0399', '0365', '0915', '0347'];
+const skipLines = [3, 8, 15, 22, 41], valid = [];
+for (let ln = 2, k = 0; ln <= 121; ln++) {
+  if (skipLines.indexOf(ln) >= 0) continue;
+  const male = (k * 7) % 3 !== 0, nm = HO[(k * 5) % HO.length] + ' ' + (male ? NAM[(k * 3) % NAM.length] : NU[(k * 7) % NU.length]);
+  const yr = 1960 + ((k * 17) % 46), ph = PRE[(k * 3) % PRE.length] + ' ••• ' + String(100 + ((k * 137) % 900));
+  const dd = String(1 + (k * 11) % 28).padStart(2, '0'), mm = String(1 + (k * 5) % 12).padStart(2, '0');
+  valid.push({ line: String(ln), name: nm, meta: ph + ' · ' + THON[(k * 2) % THON.length] });
+  k++;
+}
+out.valid = valid;
+const dupLeft = st.d.filter((v) => !v).length, errLeft = st.e.filter((v) => !v).length, pending = dupLeft + errLeft;
+const nNew = 115 + st.d.filter((v) => v === 'new').length + st.e.filter((v) => v === 'fix').length;
+const nUpd = st.d.filter((v) => v === 'upd').length;
+const nSkip = st.d.filter((v) => v === 'skip').length + st.e.filter((v) => v === 'skip').length;
+Object.assign(out, {
+  dupLeft: String(dupLeft), errLeft: String(errLeft), pending: String(pending),
+  hasPending: pending > 0 && !st.saved, ready: pending === 0 && !st.saved,
+  notSaved: !st.saved, saved: st.saved, save: () => this.setState({ saved: true }),
+  saveCount: String(nNew + nUpd),
+  summary: 'Thêm ' + nNew + ' hồ sơ mới, gộp ' + nUpd + ' hồ sơ' + (nSkip ? ', bỏ qua ' + nSkip + ' dòng đã xác nhận.' : '.'),
+});
+return out;
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w2-don3');
+const { page, shot } = s;
+await page.setViewportSize({width:1600,height:1000});
+const t = await openSim(s.browser);
+await deviceTab(t,'Chấm công 2','Nhật ký ADMS');
+console.log((await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').replace(/Content=\S+/,'Content=…').slice(0,260)).filter(x=>/^12:3[4-9]/.test(x) && /Lệnh /.test(x)).join('\n'));
+await t.screenshot({path:`${s.evid}/adms.png`,fullPage:true});
+await login(page, loadCred()); await pickSchool(page);
+await page.goto(`${BASE}/quan-ly/giam-sat-nhap-lieu`); await page.waitForTimeout(12000); console.log((await page.locator('body').innerText()).replace(/\n+/g,' | ').slice(0,1200)); await shot('giam-sat');
+await page.goto(`${BASE}/bao-cao/diem-danh`); await page.waitForTimeout(12000); console.log('BC', (await page.locator('body').innerText()).split('\n').filter(x=>/CL1223/.test(x)).join(' / ')); await shot('bao-cao');
+console.log(s.out); await s.browser.close();

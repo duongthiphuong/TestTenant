@@ -1,0 +1,81 @@
+Ứng dụng người dân – Trang chủ
+GD
+Xin chào,
+Giàng Thị Dua
+2
+Trung tâm cần ý kiến của bạn
+Còn 2 khảo sát cần trả lời
+Đã làm 1/3
+Đánh giá lớp Nà Pồng 01
+Còn 4 ngày · hạn 25/12
+Kỹ năng số cho người cao tuổi
+Hạn 05/01/2027 · khoảng 3 phút
+Khảo sát nhu cầu học tập năm 2027
+Đã trả lời ngày 20/12
+Xem lại
+Làm khảo sát
+Trung tâm cần ý kiến của bạn
+Khảo sát nhu cầu học tập năm 2027
+4 câu hỏi · khoảng 2 phút · hạn 31/12
+Làm khảo sát
+Chuyên cần
+37
+/40 buổi
+5%
+có mặt · vắng 3
+{{ attPct }}
+Tháng trước
+10 buổi
+Tháng này
+12 buổi
++20%
+Giờ đã học
+56
+giờ
+trong tháng này&nbsp;
+Đang học
+2
+lớp
+Đã hoàn thành
+1
+lớp
+Chuỗi học liên tiếp
+5
+tuần
+{{ heading }}
+Hôm nay
+T2
+T3
+T4
+T5
+T6
+T7
+CN
+{{ d.num }}
+Không có lớp học nào.
+{{ it.t1 }} – {{ it.t2 }}
+Đang diễn ra
+{{ it.title }}
+{{ it.place }}
+Tham gia
+Điểm danh
+Nhắc lịch
+Tin tức
+Xem tất cả
+Xã Tân Lập đưa lớp học kết hợp về tận điểm học tập thôn/bản/tổ
+17/12/2026
+Hạn cập nhật dân số 15–60 tuổi năm học 2026–2027
+16/12/2026
+Khai giảng lớp Kỹ thuật trồng chè an toàn tại thôn Nà Pồng
+14/12/2026
+Hướng dẫn cài ứng dụng và đăng ký lớp học trên điện thoại
+12/12/2026
+Bà Giàng Thị Dua: học chữ ở tuổi 52 để tự đọc hướng dẫn trồng chè
+10/12/2026
+Trang chủ
+Lịch học
+Quét QR
+Điểm danh
+Quét QR
+Lớp học
+Cá nhân

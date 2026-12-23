@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng di động – Đổi tài khoản</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px}
+.acc{position:relative;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:14px 8px 14px 16px;border:1px solid #D3D9E2;border-radius:12px;background:#FFFFFF;text-align:left;color:#1A2233}
+.acc[data-on="true"]{border:2px solid #1059BE;padding:13px 7px 13px 15px;background:#F0F5FD}
+.acc-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.acc-main:focus-visible,.more:focus-visible,.add:focus-visible{outline:2px solid #1059BE;outline-offset:2px;border-radius:8px}
+.av{width:48px;height:48px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:26px;font-weight:700}
+.nm{font-size:18px;line-height:26px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:16px;line-height:24px;color:#5F6B7D;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.more{width:44px;height:44px;flex:none;border:0;border-radius:8px;background:transparent;color:#4A5568;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.more:hover{background:#EEF1F5}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:12px;border:1.5px dashed #8DB3E8;background:#FFFFFF;color:#1059BE;font-size:16px;line-height:24px;font-weight:600;text-decoration:none}
+.add:hover{background:#F0F5FD}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; height: 900px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<header style="flex: none; height: 56px; margin-top: 44px; padding: 0 8px; display: flex; align-items: center; gap: 4px">
+<a href="MB-CaNhan.dc.html" aria-label="Quay lại" style="width: 48px; height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #1A2233"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a>
+<span style="font-size: 18px; line-height: 26px; font-weight: 600">Đổi tài khoản</span>
+</header>
+<main style="flex: 1; min-height: 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; color: #0A2A5C">Tài khoản trên thiết bị này</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5568; display: none">Chọn một tài khoản để chuyển ngay, không cần đăng nhập lại.</p>
+</div>
+
+<div role="radiogroup" aria-label="Tài khoản đã đăng nhập" style="display: flex; flex-direction: column; gap: 12px">
+
+<div class="acc" data-on="{{ on0 }}">
+<button type="button" class="acc-main" role="radio" aria-checked="{{ on0 }}" onClick="{{ pick0 }}">
+<span class="av" style="background: #DCE8FA; color: #0C4A9E">GD</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="nm">Giàng Thị Dua</span>
+<span class="sub">0912 *** 678</span>
+<span class="chips"><span class="chip" style="background: #EEF1F5; color: #4A5568">TTHTCĐ xã Tân Lập</span></span>
+</span>
+<sc-if value="{{ cur0 }}" hint-placeholder-val="{{ true }}"><span class="chip" style="align-self: flex-start; background: #E5F4EC; color: #0E7A4F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M20 6 9 17l-5-5"></path></svg>Đang dùng</span></sc-if>
+</button>
+<button type="button" class="more" aria-label="Tùy chọn cho tài khoản Giàng Thị Dua"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div>
+
+<div class="acc" data-on="{{ on1 }}">
+<button type="button" class="acc-main" role="radio" aria-checked="{{ on1 }}" onClick="{{ pick1 }}">
+<span class="av" style="background: #FDF1D2; color: #8A5A00">LP</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="nm">Lò Văn Pao</span>
+<span class="sub">0987 *** 321</span>
+<span class="chips"><span class="chip" style="background: #EEF1F5; color: #4A5568">TTHTCĐ xã Tân Lập</span></span>
+</span>
+<sc-if value="{{ cur1 }}" hint-placeholder-val="{{ false }}"><span class="chip" style="align-self: flex-start; background: #E5F4EC; color: #0E7A4F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M20 6 9 17l-5-5"></path></svg>Đang dùng</span></sc-if>
+</button>
+<button type="button" class="more" aria-label="Tùy chọn cho tài khoản Lò Văn Pao"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div>
+
+<div class="acc" data-on="false">
+<a href="MB-NhapMa.dc.html" class="acc-main" style="text-decoration: none">
+<span class="av" style="background: #EEF1F5; color: #4A5568">VM</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span class="nm">Vàng Thị Mỷ</span>
+<span class="sub">0368 *** 045</span>
+
+</span>
+</a>
+<button type="button" class="more" aria-label="Tùy chọn cho tài khoản Vàng Thị Mỷ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div>
+</div>
+
+<a href="MB-DangNhap.dc.html" class="add"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"></path></svg>Thêm tài khoản</a>
+
+<div style="display: none; gap: 12px; padding: 16px; border-radius: 12px; background: #F5F7FA; border: 1px solid #E4E8EE">
+<span style="display: flex; color: #0E7A4F; padding-top: 2px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+<span style="font-size: 16px; line-height: 24px; color: #4A5568">Mỗi tài khoản được ghi nhớ đăng nhập 30 ngày trên máy này. Nếu dùng chung điện thoại, hãy gỡ tài khoản khi không dùng nữa.</span>
+</div>
+</main>
+
+<sc-if value="{{ switched }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 32px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #0A2A5C; color: #FFFFFF; box-shadow: 0 12px 24px rgba(10,42,92,.24)">
+<span style="display: flex; color: #8FD3B0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span style="flex: 1; min-width: 0; font-size: 16px; line-height: 24px">Đã chuyển sang <strong>{{ curName }}</strong></span>
+<a href="{{ homeHref }}" style="color: #CDDFF8; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; white-space: nowrap">Về trang chủ</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { cur: 0, switched: false }; }
+renderVals() {
+const c = this.state.cur, names = ["Giàng Thị Dua", "Lò Văn Pao"];
+const pick = (k) => () => this.setState({ cur: k, switched: k !== this.state.cur || this.state.switched });
+return {
+on0: String(c === 0), on1: String(c === 1), cur0: c === 0, cur1: c === 1,
+pick0: pick(0), pick1: pick(1),
+switched: this.state.switched, curName: names[c],
+homeHref: c === 1 ? "MB-CaNhan-CanBo.dc.html" : "MB-TrangChu.dc.html",
+};
+}
+}
+</script>
+</body>
+</html>

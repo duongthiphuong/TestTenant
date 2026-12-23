@@ -1,0 +1,125 @@
+Cổng quản trị đơn vị – Tài khoản
+Bỏ qua tới nội dung chính
+Trung tâm học tập số
+Cổng quản trị đơn vị
+Tìm chức năng, hồ sơ, đơn vị…
+Ctrl K
+PHẠM VI QUẢN TRỊ
+Toàn tỉnh · 18 xã
+3
+TB
+Trần Quốc Bảo
+Quản trị viên tỉnh
+Tổng quan
+ĐƠN VỊ
+Cây đơn vị
+Nhóm xã
+NGƯỜI DÙNG
+Tài khoản
+128
+Vai trò và quyền
+CẤU HÌNH
+Ngưỡng và kỳ chỉ số
+Danh mục, biểu mẫu
+Kênh gửi tin
+DỮ LIỆU
+Nhật ký
+Sao lưu, kết xuất
+Bảo vệ dữ liệu cá nhân
+Thu gọn menu
+Phiên bản 1.0 · MVP
+Trang chủ
+Người dùng
+Tài khoản
+Tài khoản
+Phân công tài khoản, vai trò và phạm vi dữ liệu cho cán bộ trong tỉnh
+Nhập từ Excel
+Thêm tài khoản
+Cập nhật quyền có hiệu lực ở lần đăng nhập kế tiếp.
+Mọi thay đổi vai trò và phạm vi được ghi vào nhật ký quản trị.
+Xem nhật ký
+TÀI KHOẢN
+128
+tài khoản
+trên 42 đơn vị
+ĐANG HOẠT ĐỘNG
+116
+tài khoản
+90,6%
+CHỜ KÍCH HOẠT
+9
+tài khoản
+Cần gửi lại lời mời
+TẠM KHÓA
+3
+tài khoản
+Xem lý do
+Tìm trong danh sách
+Tất cả đơn vị
+Tất cả vai trò
+Tất cả trạng thái
+Bộ lọc khác
+Đang lọc:
+Cấp: Xã và Trung tâm
+Xóa tất cả
+Cán bộ
+Đơn vị
+Vai trò
+Điện thoại
+Đăng nhập gần nhất
+Trạng thái
+Thao tác
+Lò Thị Hoa
+hoa.lt@tanlap
+TT HTCĐ xã Tân Lập
+Trung tâm · Xã nhóm 2
+Giám đốc Trung tâm
+0912 *** 678
+15/12/2026 08:42
+Hoạt động
+Vàng A Sử
+su.va@lungvai
+UBND xã Lùng Vai
+Xã · Nhóm 1
+Lãnh đạo xã
+0976 *** 214
+14/12/2026 16:05
+Hoạt động
+Nguyễn Minh Đức
+duc.nm@sogddt
+Sở GD&amp;ĐT
+Cấp tỉnh
+Chuyên viên Sở
+0868 *** 530
+15/12/2026 07:58
+Hoạt động
+Hoàng Văn Thắng
+thang.hv@napong
+Thôn Nà Pồng
+Thôn · xã Tân Lập
+Cán bộ thôn
+0389 *** 902
+—
+Chờ kích hoạt
+Đặng Thu Trang
+trang.dt@tanlap
+TT HTCĐ xã Tân Lập
+Trung tâm · Xã nhóm 2
+Giáo viên
+0905 *** 117
+02/10/2026 10:21
+Tạm khóa
+Sùng Thị Mỷ
+my.st@lungvai
+TT HTCĐ xã Lùng Vai
+Trung tâm · Xã nhóm 1
+Cộng tác viên
+0347 *** 365
+12/12/2026 19:30
+Hoạt động
+Hiển thị 1–6 trên 128 tài khoản · Dữ liệu mẫu
+1
+2
+3
+…
+5

@@ -1,0 +1,12 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w6-tra');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await login(page, loadCred()); await pickSchool(page);
+await page.goto(`${BASE}/giam-sat/canh-bao-webhook`); const i = page.locator('input[placeholder="https://..."]'); await i.waitFor({timeout:40000}); await page.waitForTimeout(3000);
+console.log('truoc', await i.inputValue()); await i.fill(''); const f = api.length; await page.getByRole('button',{name:'Lưu'}).click(); await page.waitForTimeout(3000);
+console.log(api.slice(f).filter(a=>a.method!=='GET').map(a=>`${a.method} ${a.status} ${a.body.slice(0,200)}`), (await page.locator('.ant-message, .ant-notification').allInnerTexts()).join(' '));
+const g = api.length; await page.reload(); await i.waitFor({timeout:40000}); await page.waitForTimeout(4000);
+console.log('doc lai', JSON.stringify(await i.inputValue()), api.slice(g).find(a=>/school-alert-channel/.test(a.url))?.body); await shot('tra-lai');
+await s.browser.close();

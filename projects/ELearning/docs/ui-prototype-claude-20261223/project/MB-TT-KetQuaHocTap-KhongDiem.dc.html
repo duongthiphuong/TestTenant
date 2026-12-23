@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kết quả học tập – không yêu cầu điểm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input{font-family:inherit}
+input::placeholder{color:#5F6B7D}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:#EEF1F5}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card2{padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;display:flex;flex-direction:column;gap:12px}
+.k4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.kpi .kv{display:block;font-size:24px;line-height:32px;font-weight:700;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.kpi .kl{font-size:14px;line-height:20px;color:#5F6B7D}
+.dist{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;background:#FFFFFF}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;line-height:20px;color:#4A5568}
+.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.note{display:flex;gap:8px;padding:10px 12px;border-radius:8px;background:#F0F5FD;color:#0C4A9E;font-size:14px;line-height:20px}
+.tabs2{display:flex;border-bottom:1px solid #E4E8EE;margin:0 -16px;padding:0 16px}
+.tabs2 button{flex:1 1 0;min-width:0;height:44px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tabs2 button[aria-selected="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.panel{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #EEF1F5;color:#1A2233}
+.row:last-child{border-bottom:0}
+.av{width:40px;height:40px;flex:none;border-radius:999px;background:#DCE8FA;color:#0C4A9E;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:700}
+.nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nm strong{font-size:16px;line-height:24px}
+.nm .m{font-size:14px;line-height:20px;color:#5F6B7D}
+.nm .m b{color:#1A2233;font-weight:600}
+.tg{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.t-ok{background:#E5F4EC;color:#0E7A4F}.t-warn{background:#FEF3E2;color:#A64B06}
+.sc{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:36px;padding:0 10px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums;color:#1A2233}
+.sc-nr{border:0;background:transparent;justify-content:flex-end;padding:0 2px;color:#1059BE}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;gap:8px}
+.b40{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}.bp:hover{background:#0C4A9E;border-color:#0C4A9E}
+.bo{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}.bo:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-LopHoc-ChiTiet.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Kết quả học tập</h1><a href="MB-CaNhan-CanBo.dc.html" aria-label="Đóng quản lý trung tâm" style="width: 28px; height: 28px; flex: none; margin: 0 8px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #1A2233; background: #FFFFFF; border: 1px solid #E4E8EE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+<section class="card2">
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px; line-height: 26px">Lớp Bản Khoang 02</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Điều kiện: tham dự ≥ 8/10 buổi · không yêu cầu điểm tối thiểu</span></div>
+<div class="k4"><div class="kpi"><span class="kv" style="color: #0E7A4F">43</span><span class="kl">Đạt / 46</span></div><div class="kpi"><span class="kv">7,4</span><span class="kl">Điểm TB</span></div><div class="kpi"><span class="kv">88%</span><span class="kl">Chuyên cần</span></div></div>
+<div class="dist" role="img" aria-label="43 đạt, 3 thiếu buổi"><span style="flex: 43; background: #0E7A4F"></span><span style="flex: 3; background: #E8A33D"></span></div>
+<div class="lg"><span><i style="background: #0E7A4F"></i>Đạt 43</span><span><i style="background: #E8A33D"></i>Thiếu buổi 3</span></div>
+<div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Điểm kiểm tra chỉ để tham khảo, không ảnh hưởng kết quả khoá học.</span></div>
+</section>
+<div class="tabs2" role="tablist"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<div class="panel">
+<sc-if value="{{ v0 }}" hint-placeholder-val="{{ true }}"><div class="row"><span class="av">TM</span><span class="nm"><strong>Lò Thị Mai</strong><span class="m"><b>10/10</b> buổi · Thôn Nà Pồng</span><span class="tg t-ok">Đạt</span></span><span class="sc sc-nr">9,0</span></div></sc-if>
+<sc-if value="{{ v1 }}" hint-placeholder-val="{{ true }}"><div class="row"><span class="av">VS</span><span class="nm"><strong>Hoàng Văn Sinh</strong><span class="m"><b>10/10</b> buổi · Thôn Phìn Chư</span><span class="tg t-ok">Đạt</span></span><span class="sc sc-nr">8,0</span></div></sc-if>
+<sc-if value="{{ v2 }}" hint-placeholder-val="{{ true }}"><div class="row"><span class="av">VP</span><span class="nm"><strong>Lò Văn Pằn</strong><span class="m"><b style="color: #A64B06">6/10</b> buổi · Thôn Nà Lốc</span><span class="tg t-warn">Thiếu buổi</span></span><span class="sc sc-nr">7,0</span></div></sc-if>
+<sc-if value="{{ v3 }}" hint-placeholder-val="{{ true }}"><div class="row"><span class="av">TD</span><span class="nm"><strong>Giàng Thị Dua</strong><span class="m"><b>9/10</b> buổi · Thôn Lũng Pô</span><span class="tg t-ok">Đạt</span></span><span class="sc sc-nr">6,5</span></div></sc-if>
+<sc-if value="{{ v4 }}" hint-placeholder-val="{{ true }}"><div class="row"><span class="av">AC</span><span class="nm"><strong>Vàng A Chứ</strong><span class="m"><b>8/10</b> buổi · Bản Khoang</span><span class="tg t-ok">Đạt</span></span><span class="sc sc-nr">4,0</span></div></sc-if>
+<sc-if value="{{ v5 }}" hint-placeholder-val="{{ true }}"><div class="row"><span class="av">VT</span><span class="nm"><strong>Nguyễn Văn Tuấn</strong><span class="m"><b>10/10</b> buổi · Thôn Nà Lốc</span><span class="tg" style="{{ tuStyle }}">{{ tuLabel }}</span></span><input type="text" inputmode="decimal" class="sc" placeholder="Nhập" value="{{ val }}" onInput="{{ onVal }}" aria-label="Điểm của Nguyễn Văn Tuấn" style="width: 64px; box-sizing: border-box; font-family: inherit; text-align: center; outline: 0; border: 1px solid {{ inBd }}; color: {{ inFg }}"></div></sc-if>
+</div>
+<span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Hiển thị 6 / 46 học viên. Điểm bài làm trên ứng dụng được chấm tự động; bài trên giấy do cán bộ nhập.</span>
+</main>
+<div class="foot"><button type="button" class="b40 bo" style="flex: 1; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Xuất Excel</button><button type="button" class="b40 bp" style="flex: 1; min-width: 0">Cấp chứng nhận (43)</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1290}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { t: 0, val: '' }; }
+renderVals() {
+const t = this.state.t, v = this.state.val, G = [1, 1, 2, 1, 1, 1];
+const num = parseFloat(String(v).replace(',', '.')), valid = v !== '' && !isNaN(num) && num >= 0 && num <= 10;
+const o = { tabs: ['Tất cả', 'Đạt', 'Chưa đạt'].map((k, i) => ({ label: k, on: String(t === i), pick: () => this.setState({ t: i }) })),
+ val: v, onVal: (e) => this.setState({ val: e.target.value }),
+ inBd: v !== '' && !valid ? '#C0251C' : '#8792A4', inFg: valid ? '#1059BE' : '#1A2233',
+ tuLabel: valid ? 'Đạt' : 'Chưa có điểm', tuStyle: valid ? 'background: #E5F4EC; color: #0E7A4F' : 'background: #EEF1F5; color: #4A5568' };
+G.forEach((g, i) => { o['v' + i] = t === 0 || (t === 1 && g === 1) || (t === 2 && g !== 1); });
+return o;
+}
+}
+</script>
+</body>
+</html>

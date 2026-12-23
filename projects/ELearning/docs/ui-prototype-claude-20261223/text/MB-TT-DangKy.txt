@@ -1,0 +1,53 @@
+Quản lý trung tâm – Đăng ký học
+Quản lý đăng ký học
+{{ t.label }}
+Lớp:
+{{ c }}
+{{ o.label }}
+TH
+Lò Thị Hương
+19/09/1995 · Thôn Nà Pồng
+18/12 · 20:14
+Lớp Nà Pồng 01
+· Trồng trọt cây ăn quả
+Tự đăng ký
+Lớp Nà Pồng 01 đã đủ 50/50 học viên
+Từ chối
+Thêm vào danh sách chờ
+AC
+Vàng A Chứ
+27/04/1975 · Bản Khoang
+18/12 · 09:02
+Lớp Bản Khoang 01
+· Chăn nuôi gia cầm an toàn
+Cán bộ đăng ký hộ · Sùng A Páo
+Từ chối
+Duyệt
+TL
+Hoàng Thị Lan
+15/06/1990 · Thôn Phìn Chư
+17/12 · 21:40
+Lớp Phìn Chư 01
+· Sử dụng dịch vụ công trực tuyến
+Tự đăng ký
+Từ chối
+Duyệt
+VB
+Nguyễn Văn Bình
+02/10/1983 · Thôn Nà Lốc
+15/12 · 10:20
+Lớp Trung tâm xã 01
+· Kỹ năng số cơ bản
+Tự đăng ký
+Đã gửi thông báo cho người đăng ký
+VP
+Lò Văn Pằn
+13/11/1958 · Thôn Nà Lốc
+14/12 · 15:05
+Lớp Nà Pồng 01
+· Trồng trọt cây ăn quả
+Cán bộ đăng ký hộ · Lường Văn Ọn
+Vị trí chờ:
+1
+Duyệt khi có chỗ
+Người dân đăng ký trực tiếp vào lớp. Kết quả duyệt, từ chối hoặc vào danh sách chờ được gửi tới người đăng ký và cán bộ đã đăng ký hộ.

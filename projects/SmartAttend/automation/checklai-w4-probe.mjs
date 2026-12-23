@@ -1,0 +1,12 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w4-probe');
+const { page, shot, api } = s;
+await page.setViewportSize({width:1900,height:1100});
+await login(page, loadCred()); await pickSchool(page);
+const f = api.length;
+await page.goto(`${BASE}/quan-ly/dong-bo-thiet-bi`); await page.waitForTimeout(12000);
+console.log((await page.locator('body').innerText()).split('@gmail.com')[1]?.slice(0,2000)); await shot('trang');
+console.log(await page.locator('main button:visible, .ant-layout-content button:visible').allInnerTexts());
+console.log(api.slice(f).map(a=>`${a.method} ${a.status} ${a.url.split('/api/')[1]}`).join('\n'));
+console.log(s.evid); await s.browser.close();

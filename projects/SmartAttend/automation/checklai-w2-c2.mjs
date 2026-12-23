@@ -1,0 +1,13 @@
+﻿import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { openSim, deviceTab, deviceUsers, pickSchool } from './checklai-w2-lib.mjs';
+const s = await open('cl-w2-c2');
+const { page, shot } = s;
+await page.setViewportSize({width:1600,height:1000});
+const t = await openSim(s.browser);
+console.log((await deviceUsers(t,'Chấm công 2','CL1223')).rows);
+await deviceTab(t,'Chấm công 2','Nhật ký ADMS');
+console.log((await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').replace(/Content=\S+/,'Content=…').slice(0,220)).filter(x=>/OPERLOG|Lệnh/.test(x)).slice(0,8).join('\n'));
+await login(page, loadCred()); await pickSchool(page);
+await page.goto(`${BASE}/khai-bao/chua-anh-xa`); await page.waitForTimeout(12000);
+console.log((await page.locator('.ant-table').innerText()).replace(/\s+/g,' ').slice(0,900)); await shot('ax');
+console.log(new Date().toLocaleTimeString('vi-VN'), s.out); await s.browser.close();

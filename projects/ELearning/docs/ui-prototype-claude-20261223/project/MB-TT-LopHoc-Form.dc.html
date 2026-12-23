@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản lý trung tâm – Sửa lớp học</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.ds-field:focus-within{border-color:#1059BE !important;box-shadow:0 0 0 3px #DCE8FA}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.sr{position:absolute;left:-9999px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E8EE;font-size:16px;line-height:24px}
+.row:last-child{border-bottom:0}
+.row-ic{width:24px;flex:none;display:flex;justify-content:center;padding-top:2px;color:#5F6B7D}
+.row-l{width:120px;flex:none;color:#5F6B7D}
+.row-v{flex:1;min-width:0;color:#1A2233;font-weight:500}
+.h2m{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C}
+.p{margin:0;font-size:16px;line-height:26px;color:#1A2233}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.tabs{display:flex;border-bottom:1px solid #E4E8EE}
+.tab{flex:1 1 0;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab[data-on="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.b-off{background:#EEF1F5;color:#4A5568}
+.f-tt{background:#DDF2F0;color:#0A6B66}.f-on{background:#E4F2FB;color:#0B65A0}.f-kh{background:#DCE8FA;color:#0C4A9E}.f-vd{background:#FDF1D2;color:#8A5A00}
+.b-on{background:#E4F2FB;color:#0B65A0}.b-vid{background:#FDF1D2;color:#8A5A00}.b-ok{background:#E5F4EC;color:#0E7A4F}.b-warn{background:#FEF3E2;color:#A64B06}
+.bar{height:8px;border-radius:999px;background:#EEF1F5;overflow:hidden}.bar>span{display:block;height:100%;border-radius:999px;background:#1059BE}
+.card{border:1px solid #E4E8EE;border-radius:12px;background:#FFFFFF}
+.meta{font-size:16px;line-height:24px;color:#5F6B7D}
+.li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.li:last-child{border-bottom:0}
+.dl{width:48px;height:48px;flex:none;border:0;border-radius:999px;background:transparent;color:#1059BE;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.num{width:36px;height:36px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.n-done{background:#E5F4EC;color:#0E7A4F}.n-cur{background:#1059BE;color:#FFFFFF}.n-todo{background:#EEF1F5;color:#4A5568}
+.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E4E8EE;border-radius:8px;text-decoration:none;color:#1A2233}
+.fic{width:40px;height:40px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.kpi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.kpi strong{font-size:24px;line-height:32px;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.kpi .kv{display:block;font-size:24px;line-height:32px;font-weight:700;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.kpi .kl{font-size:14px;line-height:20px;color:#5F6B7D}
+.chip{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;box-sizing:border-box;border-radius:999px;border:1px solid #D3D9E2;background:#FFFFFF;color:#4A5568;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:#DCE8FA;border-color:#DCE8FA;color:#0C4A9E;font-weight:600}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:14px;line-height:20px;color:#1A2233;cursor:pointer;width:100%}
+.dot{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:700}
+.ok{background:#E5F4EC;color:#0E7A4F}.ng{background:#FDE8E7;color:#C0251C}
+.yr{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 12px;box-sizing:border-box;border:1px solid #D3D9E2;border-radius:8px;background:#FFFFFF;color:#1A2233;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;white-space:nowrap}
+.yr[aria-expanded="true"]{border-color:#1059BE;box-shadow:0 0 0 3px #DCE8FA}
+.menu{position:absolute;right:0;top:44px;z-index:20;min-width:200px;padding:4px;border-radius:8px;background:#FFFFFF;border:1px solid #E4E8EE;box-shadow:0 8px 24px -6px rgba(10,42,92,.18);display:flex;flex-direction:column}
+.opt{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:0;border-radius:6px;background:transparent;font-size:14px;line-height:20px;color:#1A2233;text-align:left;cursor:pointer}
+.opt[aria-selected="true"]{background:#F0F5FD;color:#0C4A9E;font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;background:#F5F7FA}
+.cmp small{font-size:12px;line-height:16px;color:#5F6B7D}
+.cmp b{font-size:14px;line-height:20px;color:#1A2233;font-weight:600}
+.track{position:relative;height:8px;border-radius:999px;background:#EEF1F5}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.track>em{position:absolute;top:-3px;width:2px;height:14px;margin-left:-1px;border-radius:1px}
+.card2{padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;display:flex;flex-direction:column;gap:12px}
+.ch-h{display:flex;flex-direction:column;gap:2px}
+.ch-h h2{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#1A2233}
+.ch-h span{font-size:14px;line-height:20px;color:#5F6B7D}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;line-height:18px;color:#4A5568}
+.lg>span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.k4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.k4 .kv{display:block;font-size:24px;line-height:32px;font-weight:700;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.k4 .kl{font-size:14px;line-height:20px;color:#5F6B7D}
+.k4 .kd{font-size:12px;line-height:18px;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.tbl th{font-weight:500;color:#5F6B7D;text-align:left;padding:6px 0;border-bottom:1px solid #E4E8EE}
+.tbl td{padding:6px 0;border-bottom:1px solid #EEF1F5;font-variant-numeric:tabular-nums}
+.tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right}
+.tlink{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0;border:0;background:none;color:#1059BE;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;color:#5F6B7D}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;line-height:20px;color:#1A2233}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.lc{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.tg{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.mt{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#4A5568}
+.mt .i{color:#5F6B7D}
+.b40{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.bo{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.bg{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.bd{background:#C0251C;color:#FFFFFF;border:1px solid #C0251C}
+.b48{height:48px;padding:0 20px;font-size:16px;line-height:24px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>span{font-size:14px;line-height:20px;font-weight:500;color:#1A2233}
+.fl>span em{font-style:normal;color:#C0251C}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1A2233}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1A2233}
+.hint{font-size:12px;line-height:18px;color:#5F6B7D}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:10px;background:#EEF1F5}
+.seg button{height:40px;border:0;border-radius:8px;background:transparent;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#0C4A9E;box-shadow:0 1px 2px rgba(10,42,92,.12)}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>h2{margin:0;padding:0 2px;font-size:14px;line-height:20px;font-weight:600;color:#5F6B7D}
+.panel{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:#1A2233}
+.row:last-child{border-bottom:0}
+.av{width:40px;height:40px;flex:none;border-radius:999px;background:#DCE8FA;color:#0C4A9E;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:700}
+.cb{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid #8792A4;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FFFFFF;color:#FFFFFF}
+.cb[data-on="true"]{background:#1059BE;border-color:#1059BE}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;gap:8px}
+.tabs2{display:flex;border-bottom:1px solid #E4E8EE;margin:0 -16px;padding:0 16px}
+.tabs2 button{flex:1 1 0;min-width:0;height:44px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tabs2 button[aria-selected="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#EEF1F5;color:#4A5568;font-size:12px;line-height:16px}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-LopHoc-ChiTiet.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Sửa lớp học</h1><a href="MB-CaNhan-CanBo.dc.html" aria-label="Đóng quản lý trung tâm" style="width: 28px; height: 28px; flex: none; margin: 0 8px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #1A2233; background: #FFFFFF; border: 1px solid #E4E8EE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #E5F4EC; color: #0E7A4F; font-size: 14px; line-height: 20px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 6 9 17l-5-5"></path></svg>Đang học · 46/50 học viên · Buổi 7/10</div>
+<section class="sec"><h2>Thuộc khoá học</h2><a href="MB-TT-KhoaHoc-ChiTiet.dc.html" class="card2" style="flex-direction: row; align-items: flex-start; gap: 12px; text-decoration: none; color: #1A2233"><span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: #F0F5FD; color: #1059BE; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; line-height: 24px">Trồng trọt cây ăn quả</strong><span style="font-size: 14px; line-height: 20px; color: #4A5568">Kết hợp · Khuyến nông – trồng trọt · 10 buổi × 2 giờ · Miễn phí</span><span style="font-size: 12px; line-height: 18px; color: #5F6B7D">Thông tin cố định theo khoá học, sửa ở màn khoá học.</span></span></a></section>
+<section class="sec"><h2>Thông tin lớp</h2><div class="card2" style="gap: 16px">
+<label class="fl"><span>Tên lớp <em>*</em></span><span class="inp"><input type="text" value="Lớp Nà Pồng 01"></span></label>
+<label class="fl"><span>Đơn vị tổ chức <em>*</em></span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>Thôn Nà Pồng</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span><span class="hint" style="display: none">Trung tâm học tập cộng đồng hoặc thôn/bản/tổ mở lớp. Lượt người học được ghi về đơn vị này.</span></label>
+
+</div></section>
+<section class="sec"><h2>Giáo viên và địa điểm</h2><div class="card2" style="gap: 16px">
+<label class="fl"><span>Giáo viên <em>*</em></span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>Hoàng Văn Pao · Trung tâm Khuyến nông</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span></label>
+<sc-if value="{{ needPlace }}" hint-placeholder-val="{{ true }}"><label class="fl"><span>Điểm học tập <em>*</em></span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>Nhà văn hóa thôn Nà Pồng</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span><span class="hint" style="display: none">Hệ thống kiểm tra trùng lịch của điểm học tập và giáo viên khi tạo lịch.</span></label></sc-if>
+<sc-if value="{{ needLink }}" hint-placeholder-val="{{ true }}"><label class="fl"><span>Liên kết phòng học trực tuyến</span><span class="inp"><input type="text" value="meet.hoctapso.vn/tl-cay-an-qua"></span><span class="hint" style="display: none">Có thể để trống, hệ thống tạo phòng khi lập lịch.</span></label></sc-if>
+</div></section>
+<section class="sec"><h2>Thời gian và quy mô</h2><div class="card2" style="gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fl"><span>Ngày bắt đầu <em>*</em></span><span class="inp"><input type="text" value="04/11/2026"></span></label><label class="fl"><span>Ngày kết thúc <em>*</em></span><span class="inp"><input type="text" value="06/01/2027"></span></label></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fl"><span>{{ cntLabel }}</span><span class="inp" style="background: #F5F7FA; border-color: #D3D9E2"><input type="text" value="{{ nSess }}" readonly="" aria-readonly="true"></span><span class="hint" style="display: none">{{ cntHint }} · khoá quy định 10</span></label><label class="fl"><span>Học viên dự kiến <em>*</em></span><span class="inp"><input type="number" value="50"></span></label></div>
+</div></section>
+<sc-if value="{{ needSched }}" hint-placeholder-val="{{ true }}"><section class="sec"><h2>Lịch học</h2><div class="card2" style="gap: 16px">
+<div class="fl"><span>Ngày học trong tuần <em>*</em></span><div role="group" aria-label="Ngày học trong tuần" style="display: flex; gap: 6px"><button type="button" aria-pressed="{{ dp0 }}" aria-label="Thứ Hai" onClick="{{ dt0 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db0 }}; background: {{ dbg0 }}; color: {{ dfg0 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">T2</button><button type="button" aria-pressed="{{ dp1 }}" aria-label="Thứ Ba" onClick="{{ dt1 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db1 }}; background: {{ dbg1 }}; color: {{ dfg1 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">T3</button><button type="button" aria-pressed="{{ dp2 }}" aria-label="Thứ Tư" onClick="{{ dt2 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db2 }}; background: {{ dbg2 }}; color: {{ dfg2 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">T4</button><button type="button" aria-pressed="{{ dp3 }}" aria-label="Thứ Năm" onClick="{{ dt3 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db3 }}; background: {{ dbg3 }}; color: {{ dfg3 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">T5</button><button type="button" aria-pressed="{{ dp4 }}" aria-label="Thứ Sáu" onClick="{{ dt4 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db4 }}; background: {{ dbg4 }}; color: {{ dfg4 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">T6</button><button type="button" aria-pressed="{{ dp5 }}" aria-label="Thứ Bảy" onClick="{{ dt5 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db5 }}; background: {{ dbg5 }}; color: {{ dfg5 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">T7</button><button type="button" aria-pressed="{{ dp6 }}" aria-label="Chủ nhật" onClick="{{ dt6 }}" style="flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid {{ db6 }}; background: {{ dbg6 }}; color: {{ dfg6 }}; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer">CN</button></div><span class="hint">Chọn một hoặc nhiều ngày.</span></div>
+<label style="display: flex; align-items: center; gap: 12px; cursor: pointer" onClick="{{ toggleSame }}"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Cùng khung giờ cho các ngày</span><span class="hint">Tắt để đặt giờ riêng cho từng ngày</span></span><span role="switch" aria-checked="{{ sameS }}" aria-label="Cùng khung giờ cho các ngày" style="width: 44px; height: 26px; flex: none; border-radius: 999px; background: {{ swBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ swX }}; width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(10,42,92,.25)"></span></span></label>
+<sc-if value="{{ same }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fl"><span>Giờ bắt đầu <em>*</em></span><span class="inp"><input type="text" value="07:30"></span></label><label class="fl"><span>Giờ kết thúc <em>*</em></span><span class="inp"><input type="text" value="09:30"></span></label></div></sc-if>
+<sc-if value="{{ perDay }}" hint-placeholder-val="{{ true }}"><div class="fl"><span>Khung giờ từng ngày <em>*</em></span><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ slots }}" as="sl" hint-placeholder-count="1"><div style="display: flex; align-items: center; gap: 8px"><span style="width: 76px; flex: none; font-size: 14px; line-height: 20px; font-weight: 600">{{ sl.day }}</span><span class="inp" style="flex: 1; min-width: 0; height: 44px; padding: 0 10px"><input type="text" value="{{ sl.a }}" aria-label="Giờ bắt đầu {{ sl.day }}" style="text-align: center; font-variant-numeric: tabular-nums"></span><span style="color: #5F6B7D">–</span><span class="inp" style="flex: 1; min-width: 0; height: 44px; padding: 0 10px"><input type="text" value="{{ sl.b }}" aria-label="Giờ kết thúc {{ sl.day }}" style="text-align: center; font-variant-numeric: tabular-nums"></span></div></sc-for></div></div></sc-if>
+<label class="fl" style="display: none"><span>Lặp lại</span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>Hằng tuần</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span></label>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: #F0F5FD; font-size: 14px; line-height: 20px; color: #0C4A9E"><strong>{{ sumTitle }}</strong><span>{{ sumText }}</span></div>
+<sc-if value="{{ clash }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #FEF3E2; color: #A64B06; font-size: 14px; line-height: 20px"><span style="display: flex; padding-top: 2px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><span style="flex: 1">Thứ Sáu trùng điểm học tập với lớp "Kỹ năng số cơ bản" (3 buổi). Đổi giờ hoặc chọn ngày khác.</span></div></sc-if>
+<sc-if value="{{ noClash }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #E5F4EC; color: #0E7A4F; font-size: 14px; line-height: 20px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 6 9 17l-5-5"></path></svg>Không trùng lịch giáo viên và điểm học tập</div></sc-if>
+<span class="hint" style="display: none">Từng buổi có thể điều chỉnh riêng trong Quản lý lịch học.</span>
+</div></section></sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><section class="sec"><h2>Bài giảng video</h2><div class="card2" style="gap: 16px">
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; border: 1px solid #D3D9E2; text-decoration: none; color: #1A2233"><span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: #FDF1D2; color: #8A5A00; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-size: 16px; line-height: 24px">12 bài giảng · 3 giờ 40 phút</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Chọn từ kho học liệu hoặc tải lên</span></span><span style="display: flex; color: #8792A4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m9 18 6-6-6-6"></path></svg></span></a>
+<label class="fl"><span>Điều kiện hoàn thành <em>*</em></span><span class="inp" style="justify-content: space-between; cursor: pointer"><span>Xem hết bài giảng và làm bài kiểm tra</span><span style="display: flex; color: #5F6B7D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m6 9 6 6 6-6"></path></svg></span></span></label>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; cursor: pointer"><span class="cb" data-on="true" style="color: #FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>Cho phép tải về để xem khi không có mạng</label>
+<span class="hint">Lớp video bài giảng không cần lịch học và điểm học tập. Học viên học theo tiến độ riêng trong thời gian mở lớp.</span>
+</div></section></sc-if>
+
+
+</main>
+<div class="foot"><a class="b40 bg b48" href="MB-TT-LopHoc-ChiTiet.dc.html" style="flex: 1">Hủy</a><a class="b40 bp b48" href="MB-TT-LopHoc-ChiTiet.dc.html" style="flex: 2">Lưu thay đổi</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1997}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { f: 'Kết hợp', open: false, openP: false, pg: [true, false, true, false, false], d: [false, false, true, false, false, false, false], same: false }; }
+renderVals() {
+const { f, d, open, openP, pg, same } = this.state;
+const TA = ['07:30', '07:30', '07:30', '14:00', '07:30', '14:00', '08:00'], TB = ['09:30', '09:30', '09:30', '16:00', '09:30', '16:00', '10:00'];
+const PG = ['Khuyến nông – trồng trọt', 'Khuyến nông – chăn nuôi', 'Chuyển đổi số cho người dân', 'Pháp luật – đời sống', 'Chăm sóc sức khỏe cộng đồng'];
+const togP = (i) => () => { const z = pg.slice(); z[i] = !z[i]; this.setState({ pg: z }); };
+const N = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
+let n = 0; const st = new Date(2026, 10, 4), en = new Date(2027, 0, 6);
+for (let x = new Date(st); x <= en; x.setDate(x.getDate() + 1)) { if (d[(x.getDay() + 6) % 7]) n++; }
+const picked = N.filter((_, i) => d[i]);
+const slots = N.map((x, i) => { return { day: x, a: same ? '07:30' : TA[i], b: same ? '09:30' : TB[i], on: d[i]}; }).filter(x => x.on);
+const dv = {};
+d.forEach((on, i) => { dv['dp' + i] = String(on); dv['dt' + i] = () => { const z = d.slice(); z[i] = !z[i]; this.setState({ d: z }); }; dv['db' + i] = on ? '#1059BE' : '#D3D9E2'; dv['dbg' + i] = on ? '#1059BE' : '#FFFFFF'; dv['dfg' + i] = on ? '#FFFFFF' : '#1A2233'; });
+return { ...dv, nSess: f === 'Video bài giảng' ? '12' : String(n), clash: d[4], noClash: !d[4] && picked.length > 0,
+ sumTitle: picked.length ? n + ' buổi học' : 'Chưa chọn ngày học',
+ sumText: picked.length ? slots.map(x => x.day + ' ' + x.a + ' – ' + x.b).join('; ') + ' · hằng tuần · 04/11/2026 – 06/01/2027' : 'Chọn ít nhất một ngày trong tuần.',
+ same, perDay: !same && picked.length > 0, slots, sameS: String(same), toggleSame: () => this.setState({ same: !same }), swBg: same ? '#1059BE' : '#B8C2D0', swX: same ? '21px' : '3px',
+ forms: ['Trực tiếp', 'Trực tuyến', 'Kết hợp', 'Video bài giảng'].map(k => ({ label: k, on: String(f === k), pick: () => this.setState({ f: k, open: false }) })), fLabel: f, openF: open, openP, openPS: String(openP), toggleP: () => this.setState({ openP: !openP, open: false }), progs: PG.map((l, i) => ({ label: l, on: String(pg[i]), pick: togP(i) })), progSel: PG.map((l, i) => ({ label: l, off: togP(i), on: pg[i] })).filter(x => x.on), progNone: !pg.some(Boolean), openS: String(open), toggleF: () => this.setState({ open: !open, openP: false }),
+ needPlace: f === 'Trực tiếp' || f === 'Kết hợp', needLink: f === 'Trực tuyến' || f === 'Kết hợp', needSched: f !== 'Video bài giảng', isVideo: f === 'Video bài giảng', cntLabel: f === 'Video bài giảng' ? 'Số bài giảng' : 'Số buổi', cntHint: f === 'Video bài giảng' ? 'Tính theo danh sách bài giảng' : 'Tính theo lịch học',
+ formHint: f === 'Trực tiếp' ? 'Học tại điểm học tập, điểm danh bằng QR hoặc cán bộ.' : f === 'Trực tuyến' ? 'Học qua mạng, tính vào tỷ lệ lớp trực tuyến (chỉ số 6).' : f === 'Kết hợp' ? 'Kết hợp trực tiếp và trực tuyến, tính vào tỷ lệ lớp trực tuyến.' : 'Học viên tự học qua video bài giảng theo tiến độ riêng, không cần lịch học.' };
+}
+}
+</script>
+</body>
+</html>

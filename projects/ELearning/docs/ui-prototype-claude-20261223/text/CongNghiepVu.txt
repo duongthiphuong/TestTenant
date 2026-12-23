@@ -1,0 +1,127 @@
+Cổng nghiệp vụ – Lớp học
+Bỏ qua tới nội dung chính
+Trung tâm học tập số
+Cổng nghiệp vụ · Trung tâm
+Tìm chức năng, hồ sơ, đơn vị…
+Ctrl K
+PHẠM VI ĐƠN VỊ
+TT HTCĐ xã Tân Lập
+3
+LH
+Lò Thị Hoa
+Giám đốc Trung tâm
+Tổng quan
+TỔ CHỨC LỚP
+Điểm học tập
+Chương trình, chủ đề
+Lớp học
+36
+Lịch học
+Hồ sơ học viên
+Điểm danh
+4
+SỐ LIỆU VÀ CHỈ SỐ
+Khóa số liệu
+2
+Chỉ số TT 42
+NỘI DUNG
+Trang thông tin
+Thu gọn menu
+Phiên bản 1.0 · MVP
+Trang chủ
+Tổ chức lớp
+Lớp học
+Lớp học
+Năm học 2026–2027 · Trung tâm học tập cộng đồng xã Tân Lập
+Xuất Excel
+Thêm lớp học
+2 lớp đã kết thúc nhưng chưa khóa số liệu.
+Lượt người học chỉ được ghi nhận chính thức sau khi Giám đốc rà soát và khóa số liệu.
+Rà soát ngay
+LỚP ĐANG MỞ
+12
+lớp
+Kết hợp/trực tuyến 25,0%
+ngưỡng nhóm 2: 20%
+BUỔI CHỜ ĐIỂM DANH
+4
+buổi
+Cần xử lý
+trong 7 ngày qua
+LƯỢT NGƯỜI HỌC
+1.245
+lượt
+Đã khóa 1.012
+chờ xác nhận 233
+MỨC TĂNG LƯỢT HỌC
+3,4
+%
+Đạt
+ngưỡng xã nhóm 2: 3%
+Tìm trong danh sách
+Năm học 2026–2027
+Tất cả hình thức
+Tất cả trạng thái
+Bộ lọc khác
+Đang lọc:
+Chương trình: Tất cả
+Điểm học: 3 điểm
+Xóa tất cả
+Đã chọn 2 lớp
+Khóa số liệu
+Bỏ chọn
+Lớp học
+Điểm học tập
+Hình thức
+Buổi đã học
+Thời gian
+Trạng thái
+Thao tác
+Tin học cơ bản cho người lớn tuổi
+LH-2026-014 · Tin học ứng dụng
+Nhà văn hóa thôn Nà Pồng
+Trực tiếp
+12/18
+18/12 – 30/01
+Đang học
+Kỹ thuật trồng chè an toàn
+LH-2026-011 · Chuyển giao kỹ thuật
+Điểm học tập trung tâm
+Kết hợp
+10/10
+02/12 – 16/12
+Chờ khóa số liệu
+Xóa mù chữ giai đoạn 2 – lớp A
+LH-2026-009 · Xóa mù chữ
+Nhà văn hóa bản Lùng Vai
+Trực tiếp
+24/24
+04/11 – 13/12
+Chờ khóa số liệu
+Kỹ năng sử dụng dịch vụ công trực tuyến
+LH-2026-007 · Chuyển đổi số
+Trực tuyến
+Trực tuyến
+8/8
+10/11 – 24/11
+Đã khóa
+Chăm sóc sức khỏe sinh sản
+LH-2026-006 · Giáo dục sức khỏe
+Trạm y tế xã
+Trực tiếp
+6/6
+28/10 – 11/11
+Đã khóa
+Tiếng Anh giao tiếp du lịch cộng đồng
+LH-2026-015 · Ngoại ngữ
+Điểm học tập trung tâm
+Kết hợp
+0/16
+06/01 – 31/03
+Sắp mở
+Hiển thị 1–6 trên 36 lớp · Dữ liệu mẫu
+1
+2
+3
+…
+5

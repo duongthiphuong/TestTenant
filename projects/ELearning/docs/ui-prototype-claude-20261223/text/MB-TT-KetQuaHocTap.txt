@@ -1,0 +1,67 @@
+Kết quả học tập
+Kết quả học tập
+Lớp Nà Pồng 01
+Điều kiện: tham dự ≥ 8/10 buổi và điểm kiểm tra ≥ 5
+38
+Đạt / 46
+7,4
+Điểm TB
+88%
+Chuyên cần
+Đạt 38
+Thiếu buổi 3
+Chưa đạt điểm 3
+Chưa có điểm 2
+{{ toastTxt }}
+{{ t.label }}
+TM
+Lò Thị Mai
+10/10
+buổi · Thôn Nà Pồng
+Đạt
+9,0
+VS
+Hoàng Văn Sinh
+10/10
+buổi · Thôn Phìn Chư
+Đạt
+8,0
+VP
+Lò Văn Pằn
+6/10
+buổi · Thôn Nà Lốc
+Thiếu buổi
+7,0
+TD
+Giàng Thị Dua
+9/10
+buổi · Thôn Lũng Pô
+Đạt
+6,5
+AC
+Vàng A Chứ
+8/10
+buổi · Bản Khoang
+Chưa đạt điểm
+4,0
+VT
+Nguyễn Văn Tuấn
+10/10
+buổi · Thôn Nà Lốc
+{{ tuLabel }}
+Hiển thị 6 / 46 học viên. Điểm bài làm trên ứng dụng được chấm tự động; bài trên giấy do cán bộ nhập.
+Nhập điểm kiểm tra
+Kiểm tra cuối khoá · làm trên giấy · thang điểm 10
+VT
+Nguyễn Văn Tuấn
+10/10 buổi · Thôn Nà Lốc
+Điểm bài kiểm tra
+*
+/ 10
+Điểm phải từ 0 đến 10
+Kết quả khoá học:
+{{ prevLabel }}
+Lưu điểm
+Huỷ
+Xuất Excel
+Cấp chứng nhận (38)

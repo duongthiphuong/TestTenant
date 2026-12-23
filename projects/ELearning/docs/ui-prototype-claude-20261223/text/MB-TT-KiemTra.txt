@@ -1,0 +1,40 @@
+Kiểm tra cuối khoá
+Tạo bài kiểm tra
+Lớp Nà Pồng 01
+Khoá Trồng trọt cây ăn quả · 46 học viên · kết thúc 06/01/2027
+Điều kiện hoàn thành khoá học
+Số buổi tham dự tối thiểu
+Điểm kiểm tra tối thiểu
+Cấp giấy chứng nhận khi đạt
+Học viên nhận bản điện tử trên ứng dụng
+Bài kiểm tra cuối khoá
+Tên bài kiểm tra
+*
+Hình thức làm bài
+Trên ứng dụng
+Trên giấy
+{{ modeHint }}
+Thời gian làm bài (phút)
+Ngày kiểm tra
+Câu hỏi (3) · mỗi câu {{ pt }} điểm
+Câu 1
+Thời điểm ghép cành cam, bưởi tốt nhất trong năm là khi nào?
+Mùa xuân, khi cây bắt đầu ra lộc
+Đáp án đúng
+Giữa mùa hè nắng gắt
+Mùa đông, khi cây ngủ nghỉ
+Câu 2
+Sau khi ghép, cần làm gì để vết ghép không bị khô?
+Tưới nhiều nước vào gốc
+Quấn kín vết ghép bằng dây nilon
+Đáp án đúng
+Bón phân ngay sau khi ghép
+Câu 3
+Khoảng cách trồng cây có múi trên đất dốc phù hợp là bao nhiêu?
+1 m × 1 m
+4 m × 5 m
+Đáp án đúng
+10 m × 10 m
+Thêm câu hỏi
+Lưu nháp
+Lưu bài kiểm tra

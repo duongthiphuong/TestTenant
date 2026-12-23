@@ -1,0 +1,40 @@
+Quản lý trung tâm – Khảo sát nhu cầu
+Khảo sát
+{{ t.label }}
+Đang mở
+Đóng 31/12/2026
+Nhu cầu học tập năm 2027
+Mỗi hộ 1 phiếu · Tất cả thôn/bản/tổ
+286 phiếu đã thu
+68%
+Đang mở
+Đóng 25/12/2026
+Đánh giá lớp Nà Pồng 01
+Học viên lớp Nà Pồng 01
+18 / 25 học viên đã làm
+72%
+Đang mở
+Đóng 05/01/2027
+Kỹ năng số cho người cao tuổi
+Mỗi người 1 phiếu · Thôn Nà Pồng, Nà Lốc
+64 phiếu đã thu
+32%
+Nháp
+Chưa mở
+Nhu cầu học tập năm 2028
+Mỗi hộ 1 phiếu · 4 câu hỏi
+Sửa lần cuối 21/12/2026
+Đã đóng
+Đóng 31/12/2025
+Nhu cầu học tập năm 2026
+Mỗi hộ 1 phiếu · Tất cả thôn/bản/tổ
+412 phiếu đã thu
+81%
+Đã đóng
+Đóng 30/06/2026
+Khảo sát lớp kỹ năng số
+Học viên 3 lớp kỹ năng số
+158 phiếu đã thu
+74%
+Không có khảo sát phù hợp
+Tạo đợt khảo sát

@@ -1,0 +1,10 @@
+Ứng dụng người dân – Tin tức
+Tin tức
+Tìm tin tức
+{{ c.label }}
+{{ topTitle }}
+{{ topCat }} · {{ topDate }}
+{{ n.title }}
+{{ n.cat }}
+· {{ n.date }}
+Không tìm thấy tin phù hợp.

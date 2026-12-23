@@ -1,0 +1,25 @@
+Ứng dụng Sở GD&amp;ĐT – Danh sách xã
+Danh sách xã
+{{ countLabel }}
+{{ t.label }}
+{{ r.label }}
+{{ g.label }}
+Sắp xếp theo mức độ hoàn thành
+{{ sortLabel }}
+Xã {{ x.name }}
+{{ x.meta }}
+{{ x.badge }}
+{{ d.no }}
+{{ x.n }}/6
+{{ x.cls }}
+lớp
+{{ x.lh }}
+lượt học
+Tăng
+{{ x.inc }}
+/100 người
+Không có xã phù hợp bộ lọc.
+Tổng quan
+Xã
+Lớp liên xã
+Cá nhân

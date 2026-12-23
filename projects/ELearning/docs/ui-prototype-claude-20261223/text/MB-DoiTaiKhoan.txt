@@ -1,0 +1,22 @@
+Ứng dụng di động – Đổi tài khoản
+Đổi tài khoản
+Tài khoản trên thiết bị này
+Chọn một tài khoản để chuyển ngay, không cần đăng nhập lại.
+GD
+Giàng Thị Dua
+0912 *** 678
+TTHTCĐ xã Tân Lập
+Đang dùng
+LP
+Lò Văn Pao
+0987 *** 321
+TTHTCĐ xã Tân Lập
+Đang dùng
+VM
+Vàng Thị Mỷ
+0368 *** 045
+Thêm tài khoản
+Mỗi tài khoản được ghi nhớ đăng nhập 30 ngày trên máy này. Nếu dùng chung điện thoại, hãy gỡ tài khoản khi không dùng nữa.
+Đã chuyển sang
+{{ curName }}
+Về trang chủ

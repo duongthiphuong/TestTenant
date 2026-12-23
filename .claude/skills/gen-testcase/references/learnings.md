@@ -478,3 +478,10 @@ Hoặc:
 - Case cần người dân đăng nhập phải có bước tự đăng ký tài khoản; «hồ sơ học viên» không phải tài khoản.
 - Case chặn trùng lịch: mỗi case một ngày riêng và chỉ trùng đúng chiều đang đo, nếu không sẽ bị chặn vì lý do khác (PASS giả).
 - Vai thực hiện mỗi chuyển trạng thái (vd ai kết thúc lớp) phải ghi rõ theo decisions và được gán trong bước dựng.
+
+### ELearning · UI theo design (2026-12-23 · Phuong, Jordan 7/10, duyệt sửa #1–#18)
+- QA chốt 23/12: design lệch quyết định D-xx → PENDING (ghi Spec mismatch, không chấm), không Failed.
+- QA chốt 23/12: mức gọn; checklist chung chạy một lần mỗi nền tảng (web / app), không lặp theo màn.
+- Nhãn PENDING chỉ phủ đúng kỳ vọng còn treo; phạm vi treo thì đặt ở tiên quyết (Blocked), không nối sau kỳ vọng bảo mật / phân quyền.
+- Trước khi giao: thay mã tạm (Q-NEW-*) bằng mã trong pending/ hoặc D-xx, và rà câu Q-EL đã đóng.
+- Ngưỡng px / cỡ chữ không có trong spec: đo, ghi [ASSUMPTION], không Failed (D-31).

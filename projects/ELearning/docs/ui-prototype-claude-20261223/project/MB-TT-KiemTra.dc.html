@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiểm tra cuối khoá</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+.ds-field:focus-within{border-color:#1059BE !important;box-shadow:0 0 0 3px #DCE8FA}
+.qr-lbl{display:block;height:20px;clip-path:inset(0 -24px);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;text-align:center}
+.qr-roll{display:flex;flex-direction:column;animation:qrRoll 4s ease-in-out infinite}
+@keyframes qrRoll{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-20px)}100%{transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){.qr-roll{animation:none}}
+.sr{position:absolute;left:-9999px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4E8EE;font-size:16px;line-height:24px}
+.row:last-child{border-bottom:0}
+.row-ic{width:24px;flex:none;display:flex;justify-content:center;padding-top:2px;color:#5F6B7D}
+.row-l{width:120px;flex:none;color:#5F6B7D}
+.row-v{flex:1;min-width:0;color:#1A2233;font-weight:500}
+.h2m{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C}
+.p{margin:0;font-size:16px;line-height:26px;color:#1A2233}
+.btn54{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;box-sizing:border-box;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.btn-p{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.btn-o{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.tabs{display:flex;border-bottom:1px solid #E4E8EE}
+.tab{flex:1 1 0;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:16px;line-height:24px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab[data-on="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.b-off{background:#EEF1F5;color:#4A5568}
+.f-tt{background:#DDF2F0;color:#0A6B66}.f-on{background:#E4F2FB;color:#0B65A0}.f-kh{background:#DCE8FA;color:#0C4A9E}.f-vd{background:#FDF1D2;color:#8A5A00}
+.b-on{background:#E4F2FB;color:#0B65A0}.b-vid{background:#FDF1D2;color:#8A5A00}.b-ok{background:#E5F4EC;color:#0E7A4F}.b-warn{background:#FEF3E2;color:#A64B06}
+.bar{height:8px;border-radius:999px;background:#EEF1F5;overflow:hidden}.bar>span{display:block;height:100%;border-radius:999px;background:#1059BE}
+.card{border:1px solid #E4E8EE;border-radius:12px;background:#FFFFFF}
+.meta{font-size:16px;line-height:24px;color:#5F6B7D}
+.li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.li:last-child{border-bottom:0}
+.dl{width:48px;height:48px;flex:none;border:0;border-radius:999px;background:transparent;color:#1059BE;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.num{width:36px;height:36px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.n-done{background:#E5F4EC;color:#0E7A4F}.n-cur{background:#1059BE;color:#FFFFFF}.n-todo{background:#EEF1F5;color:#4A5568}
+.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E4E8EE;border-radius:8px;text-decoration:none;color:#1A2233}
+.fic{width:40px;height:40px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.kpi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE}
+.kpi strong{font-size:24px;line-height:32px;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.kpi .kv{display:block;font-size:24px;line-height:32px;font-weight:700;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.kpi .kl{font-size:14px;line-height:20px;color:#5F6B7D}
+.chip{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 12px;box-sizing:border-box;border-radius:999px;border:1px solid #D3D9E2;background:#FFFFFF;color:#4A5568;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:#DCE8FA;border-color:#DCE8FA;color:#0C4A9E;font-weight:600}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:14px;line-height:20px;color:#1A2233;cursor:pointer;width:100%}
+.dot{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:700}
+.ok{background:#E5F4EC;color:#0E7A4F}.ng{background:#FDE8E7;color:#C0251C}
+.yr{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 12px;box-sizing:border-box;border:1px solid #D3D9E2;border-radius:8px;background:#FFFFFF;color:#1A2233;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;white-space:nowrap}
+.yr[aria-expanded="true"]{border-color:#1059BE;box-shadow:0 0 0 3px #DCE8FA}
+.menu{position:absolute;right:0;top:44px;z-index:20;min-width:200px;padding:4px;border-radius:8px;background:#FFFFFF;border:1px solid #E4E8EE;box-shadow:0 8px 24px -6px rgba(10,42,92,.18);display:flex;flex-direction:column}
+.opt{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:0;border-radius:6px;background:transparent;font-size:14px;line-height:20px;color:#1A2233;text-align:left;cursor:pointer}
+.opt[aria-selected="true"]{background:#F0F5FD;color:#0C4A9E;font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;background:#F5F7FA}
+.cmp small{font-size:12px;line-height:16px;color:#5F6B7D}
+.cmp b{font-size:14px;line-height:20px;color:#1A2233;font-weight:600}
+.track{position:relative;height:8px;border-radius:999px;background:#EEF1F5}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.track>em{position:absolute;top:-3px;width:2px;height:14px;margin-left:-1px;border-radius:1px}
+.card2{padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;display:flex;flex-direction:column;gap:12px}
+.ch-h{display:flex;flex-direction:column;gap:2px}
+.ch-h h2{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#1A2233}
+.ch-h span{font-size:14px;line-height:20px;color:#5F6B7D}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;line-height:18px;color:#4A5568}
+.lg>span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.k4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.k4 .kv{display:block;font-size:24px;line-height:32px;font-weight:700;color:#0A2A5C;font-variant-numeric:tabular-nums}
+.k4 .kl{font-size:14px;line-height:20px;color:#5F6B7D}
+.k4 .kd{font-size:12px;line-height:18px;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.tbl th{font-weight:500;color:#5F6B7D;text-align:left;padding:6px 0;border-bottom:1px solid #E4E8EE}
+.tbl td{padding:6px 0;border-bottom:1px solid #EEF1F5;font-variant-numeric:tabular-nums}
+.tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right}
+.tlink{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0;border:0;background:none;color:#1059BE;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
+.hdr{flex:none;margin-top:44px;padding:4px 8px;display:flex;align-items:center;gap:4px;background:#F5F7FA}
+.ib{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:#1A2233;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.h1{margin:0;flex:1;min-width:0;font-size:20px;line-height:28px;font-weight:600;color:#0A2A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;color:#5F6B7D}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;line-height:20px;color:#1A2233}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.lc{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;text-decoration:none;color:#1A2233}
+.tg{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.mt{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#4A5568}
+.mt .i{color:#5F6B7D}
+.b40{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp{background:#1059BE;color:#FFFFFF;border:1px solid #1059BE}
+.bo{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.bg{background:#FFFFFF;color:#1A2233;border:1px solid #8792A4;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.bd{background:#C0251C;color:#FFFFFF;border:1px solid #C0251C}
+.b48{height:48px;padding:0 20px;font-size:16px;line-height:24px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>span{font-size:14px;line-height:20px;font-weight:500;color:#1A2233}
+.fl>span em{font-style:normal;color:#C0251C}
+.inp{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1A2233}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1A2233}
+.hint{font-size:12px;line-height:18px;color:#5F6B7D}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:10px;background:#EEF1F5}
+.seg button{height:40px;border:0;border-radius:8px;background:transparent;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#0C4A9E;box-shadow:0 1px 2px rgba(10,42,92,.12)}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>h2{margin:0;padding:0 2px;font-size:14px;line-height:20px;font-weight:600;color:#5F6B7D}
+.panel{border-radius:12px;background:#FFFFFF;border:1px solid #E4E8EE;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:#1A2233}
+.row:last-child{border-bottom:0}
+.av{width:40px;height:40px;flex:none;border-radius:999px;background:#DCE8FA;color:#0C4A9E;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:700}
+.cb{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid #8792A4;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FFFFFF;color:#FFFFFF}
+.cb[data-on="true"]{background:#1059BE;border-color:#1059BE}
+.foot{position:sticky;bottom:0;flex:none;padding:12px 16px 28px;background:#FFFFFF;border-top:1px solid #E4E8EE;display:flex;gap:8px}
+.tabs2{display:flex;border-bottom:1px solid #E4E8EE;margin:0 -16px;padding:0 16px}
+.tabs2 button{flex:1 1 0;min-width:0;height:44px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-size:14px;line-height:20px;font-weight:600;color:#4A5568;cursor:pointer;white-space:nowrap}
+.tabs2 button[aria-selected="true"]{color:#1059BE;border-bottom-color:#1059BE}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#EEF1F5;color:#4A5568;font-size:12px;line-height:16px}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+<style>
+.stp{display:inline-flex;align-items:center;gap:4px;height:40px}
+.stp button{width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#1A2233;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stp button:hover{background:#F0F2F5}
+.stp input{width:56px;height:40px;box-sizing:border-box;border:1px solid #8792A4;border-radius:8px;background:#FFFFFF;text-align:center;font:inherit;font-size:16px;line-height:24px;font-weight:600;color:#1A2233;font-variant-numeric:tabular-nums;outline:0}
+.cond{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF1F5}
+.cond:last-child{border-bottom:0;padding-bottom:0}
+.qno{font-size:14px;line-height:20px;font-weight:600;color:#0C4A9E}
+.ans{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;box-sizing:border-box;border:1px solid #D3D9E2;border-radius:8px;font-size:14px;line-height:20px;background:#FFFFFF}
+.ans[data-ok="true"]{border-color:#9FD8BC;background:#E5F4EC;font-weight:600;color:#0E7A4F}
+.ans .rd{width:18px;height:18px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid #8792A4;background:#FFFFFF}
+.ans[data-ok="true"] .rd{border-color:#0E7A4F;box-shadow:inset 0 0 0 4px #FFFFFF;background:#0E7A4F}
+.addq{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:1px dashed #8DB3E8;border-radius:12px;background:#F0F5FD;color:#0C4A9E;font-size:16px;line-height:24px;font-weight:600;cursor:pointer;width:100%;font-family:inherit}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #F5F7FA; color: #1A2233">
+<header class="hdr"><a class="ib" href="MB-TT-LopHoc-ChiTiet.dc.html" aria-label="Quay lại"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="h1">Tạo bài kiểm tra</h1><a href="MB-CaNhan-CanBo.dc.html" aria-label="Đóng quản lý trung tâm" style="width: 28px; height: 28px; flex: none; margin: 0 8px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #1A2233; background: #FFFFFF; border: 1px solid #E4E8EE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></header>
+<main style="flex: 1; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<section class="card2" style="gap: 4px"><strong style="font-size: 18px; line-height: 26px">Lớp Nà Pồng 01</strong><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Khoá Trồng trọt cây ăn quả · 46 học viên · kết thúc 06/01/2027</span></section>
+<div class="sec" style="display: none"><h2>Điều kiện hoàn thành khoá học</h2><div class="card2" style="gap: 0">
+<div class="cond"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Số buổi tham dự tối thiểu</span></span><span class="stp" role="group" aria-label="Số buổi tham dự tối thiểu"><button type="button" aria-label="Giảm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M5 12h14"></path></svg></button><input type="text" inputmode="numeric" value="8" aria-label="Số buổi tham dự tối thiểu"><button type="button" aria-label="Tăng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg></button></span></div>
+<div class="cond"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Điểm kiểm tra tối thiểu</span></span><span class="stp" role="group" aria-label="Điểm kiểm tra tối thiểu"><button type="button" aria-label="Giảm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M5 12h14"></path></svg></button><input type="text" inputmode="numeric" value="5" aria-label="Điểm kiểm tra tối thiểu"><button type="button" aria-label="Tăng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg></button></span></div>
+<label class="cond" style="cursor: pointer"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Cấp giấy chứng nhận khi đạt</span><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Học viên nhận bản điện tử trên ứng dụng</span></span><span role="switch" aria-checked="true" aria-label="Cấp giấy chứng nhận khi đạt" style="width: 44px; height: 26px; flex: none; border-radius: 999px; background: #1059BE; position: relative"><span style="position: absolute; top: 3px; left: 21px; width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF"></span></span></label>
+</div></div>
+<div class="sec"><h2>Bài kiểm tra cuối khoá</h2><div class="card2" style="gap: 16px">
+<label class="fl"><span>Tên bài kiểm tra <em>*</em></span><span class="inp"><input type="text" value="Kiểm tra cuối khoá – Trồng trọt cây ăn quả"></span></label>
+<div class="fl" style="display: none"><span>Hình thức làm bài</span><div class="seg" role="radiogroup" aria-label="Hình thức làm bài" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><button type="button" role="radio" aria-checked="{{ app }}" aria-pressed="{{ app }}" onClick="{{ setApp }}">Trên ứng dụng</button><button type="button" role="radio" aria-checked="{{ paper }}" aria-pressed="{{ paper }}" onClick="{{ setPaper }}">Trên giấy</button></div><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">{{ modeHint }}</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-size: 14px; line-height: 20px; font-weight: 500">Thời gian làm bài (phút)</span><span class="stp" role="group" aria-label="Thời gian làm bài"><button type="button" aria-label="Giảm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M5 12h14"></path></svg></button><input type="text" inputmode="numeric" value="15" aria-label="Thời gian làm bài"><button type="button" aria-label="Tăng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg></button></span></div>
+<label class="fl"><span>Ngày kiểm tra</span><span class="inp" style="cursor: pointer"><input type="text" value="06/01/2027 · Buổi 10" aria-label="Ngày kiểm tra, chọn từ lịch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #5F6B7D"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span></label>
+</div></div>
+<div class="sec"><h2>Câu hỏi (3) · mỗi câu {{ pt }} điểm</h2>
+<div class="card2" style="gap: 10px"><div style="display: flex; align-items: center; gap: 8px"><span class="qno">Câu 1</span><span style="flex: 1"></span><button type="button" class="ib" aria-label="Sửa câu 1" style="width: 32px; height: 32px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg></button><button type="button" class="ib" aria-label="Xoá câu 1" style="width: 32px; height: 32px; color: #C0251C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div><strong style="font-size: 16px; line-height: 24px">Thời điểm ghép cành cam, bưởi tốt nhất trong năm là khi nào?</strong><div class="ans" data-ok="true"><span class="rd"></span><span style="flex: 1">Mùa xuân, khi cây bắt đầu ra lộc</span><span style="font-size: 14px; line-height: 20px; font-weight: 600">Đáp án đúng</span></div><div class="ans" data-ok="false"><span class="rd"></span><span style="flex: 1">Giữa mùa hè nắng gắt</span></div><div class="ans" data-ok="false"><span class="rd"></span><span style="flex: 1">Mùa đông, khi cây ngủ nghỉ</span></div></div>
+<div class="card2" style="gap: 10px"><div style="display: flex; align-items: center; gap: 8px"><span class="qno">Câu 2</span><span style="flex: 1"></span><button type="button" class="ib" aria-label="Sửa câu 2" style="width: 32px; height: 32px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg></button><button type="button" class="ib" aria-label="Xoá câu 2" style="width: 32px; height: 32px; color: #C0251C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div><strong style="font-size: 16px; line-height: 24px">Sau khi ghép, cần làm gì để vết ghép không bị khô?</strong><div class="ans" data-ok="false"><span class="rd"></span><span style="flex: 1">Tưới nhiều nước vào gốc</span></div><div class="ans" data-ok="true"><span class="rd"></span><span style="flex: 1">Quấn kín vết ghép bằng dây nilon</span><span style="font-size: 14px; line-height: 20px; font-weight: 600">Đáp án đúng</span></div><div class="ans" data-ok="false"><span class="rd"></span><span style="flex: 1">Bón phân ngay sau khi ghép</span></div></div>
+<div class="card2" style="gap: 10px"><div style="display: flex; align-items: center; gap: 8px"><span class="qno">Câu 3</span><span style="flex: 1"></span><button type="button" class="ib" aria-label="Sửa câu 3" style="width: 32px; height: 32px; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg></button><button type="button" class="ib" aria-label="Xoá câu 3" style="width: 32px; height: 32px; color: #C0251C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button></div><strong style="font-size: 16px; line-height: 24px">Khoảng cách trồng cây có múi trên đất dốc phù hợp là bao nhiêu?</strong><div class="ans" data-ok="false"><span class="rd"></span><span style="flex: 1">1 m × 1 m</span></div><div class="ans" data-ok="true"><span class="rd"></span><span style="flex: 1">4 m × 5 m</span><span style="font-size: 14px; line-height: 20px; font-weight: 600">Đáp án đúng</span></div><div class="ans" data-ok="false"><span class="rd"></span><span style="flex: 1">10 m × 10 m</span></div></div>
+<button type="button" class="addq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14M5 12h14"></path></svg>Thêm câu hỏi</button>
+</div>
+</main>
+<div class="foot" style="flex-direction: row"><a href="MB-TT-LopHoc-ChiTiet.dc.html" class="b40 bo b48" style="flex: 1">Lưu nháp</a><a href="MB-TT-KetQuaHocTap.dc.html" class="b40 bp b48" style="flex: 2">Lưu bài kiểm tra</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1766}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { app: true }; }
+renderVals() {
+const a = this.state.app;
+return { app: String(a), paper: String(!a), setApp: () => this.setState({ app: true }), setPaper: () => this.setState({ app: false }), pt: '3,3',
+ modeHint: a ? 'Học viên làm bài trên điện thoại, hệ thống tự chấm.' : 'Học viên làm bài trên giấy, cán bộ nhập điểm vào màn Kết quả học tập.' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Layout quản trị dùng chung – Đặc tả khung</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F7FA;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+a{color:#1059BE}a:not([class]):not([style*="background"]):not([style*="border"]):hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.t th{background:#F8F9FB;color:#4A5568;font-size:13px;line-height:18px;font-weight:600;text-align:left;padding:10px 16px;border-bottom:1px solid #E4E8EE}
+.t td{font-size:14px;line-height:22px;padding:12px 16px;border-bottom:1px solid #E4E8EE;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+/* DS states — Button/IconButton README */.bp:hover,.btn-p:hover,.btn-accent:hover,.hero-cta:hover{background:#0C4A9E;border-color:#0C4A9E;color:#FFFFFF}.bp:active,.btn-p:active,.btn-accent:active,.hero-cta:active{background:#0B3A80;border-color:#0B3A80;color:#FFFFFF}button[style*="background: #1059BE"]:hover,a[style*="background: #1059BE"]:hover{background:#0C4A9E !important;border-color:#0C4A9E !important;color:#FFFFFF !important}button[style*="background: #1059BE"]:active,a[style*="background: #1059BE"]:active{background:#0B3A80 !important;border-color:#0B3A80 !important}.bo:hover,.bg:hover,.btn-o:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.bo:active,.bg:active,.btn-o:active{background:#EEF1F5}button[style*="border: 1px solid #8792A4"]:hover,a[style*="border: 1px solid #8792A4"]:hover{background:#F8F9FB !important;border-color:#1059BE !important;color:#1059BE !important}button[style*="border: 1px solid #8792A4"]:active,a[style*="border: 1px solid #8792A4"]:active{background:#EEF1F5 !important}.bd:hover,.bd:active{background:#9A1D16;border-color:#9A1D16;color:#FFFFFF}button[style*="background: #DCE8FA"]:hover,a[style*="background: #DCE8FA"]:hover{background:#CDDFF8 !important}button[style*="background: #DCE8FA"]:active,a[style*="background: #DCE8FA"]:active{background:#8DB3E8 !important;color:#0B3A80 !important}button[style*="color: #1059BE"]:not([style*="border: 1px solid"]):hover,a[style*="color: #1059BE"][style*="height"]:not([style*="border: 1px solid"]):hover{background:#F0F5FD !important;color:#0C4A9E !important}button[style*="background: transparent"][style*="color: #4A5568"]:hover,a[style*="background: transparent"][style*="color: #4A5568"]:hover,button[style*="background: transparent"][style*="color: #5F6B7D"]:hover,button[style*="background: transparent"][style*="color: #1A2233"]:hover{background:#EEF1F5 !important;color:#1A2233 !important}.ib:hover,.more:hover{background:#EEF1F5;color:#1A2233}.ib:active,.more:active{background:#E4E8EE}.hbtn:hover,.nav-arrow:hover,.hero-arr:hover{background:#F8F9FB;border-color:#1059BE;color:#1059BE}.seg button:not([aria-pressed="true"]):hover{color:#1A2233}.tabs2 button:not([aria-selected="true"]):hover{color:#1A2233;border-bottom-color:#8792A4}a.row:hover,button.row:hover{background:#F8F9FB}.b40:focus-visible,.btn54:focus-visible,.ib:focus-visible,.btn-accent:focus-visible,.hero-cta:focus-visible,.hbtn:focus-visible,.nav-arrow:focus-visible,.hero-arr:focus-visible{outline:2px solid #1059BE;outline-offset:2px}.b40:disabled,.b40[aria-disabled="true"],.btn54:disabled,.btn54[aria-disabled="true"],.ib:disabled{background:#EEF1F5;color:#9AA4B4;border-color:transparent;box-shadow:none;cursor:not-allowed}</style>
+</helmet>
+<div style="width: 1440px; height: 1600px; box-sizing: border-box; padding: 56px; background: #F5F7FA; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 820px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #1059BE">DESIGN SPEC · APP SHELL</span>
+<h1 style="margin: 0; font-size: 40px; line-height: 52px; font-weight: 700; letter-spacing: -0.4px">Layout quản trị dùng chung</h1>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #4A5568">Một khung ứng dụng cho cổng vận hành nền tảng, cổng quản trị đơn vị và cổng nghiệp vụ. Ba cổng giữ chung cấu trúc và thành phần; chỉ nhận diện cổng, bộ chọn phạm vi và menu thay đổi theo vai trò.</p>
+</div>
+<div aria-hidden="true" style="width: 240px; height: 96px; flex: none; border-radius: 12px; border: 1px solid #CDDFF8; background-color: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1059BE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 40px; height: 40px"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+</div>
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #5F6B7D">CẤU TRÚC KHUNG · DESKTOP 1440PX</span>
+<div style="height: 540px; border: 1px solid #D3D9E2; border-radius: 12px; overflow: hidden; background: #F5F7FA; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 8px; padding-right: 12px; background: #FFFFFF; border-bottom: 1px solid #E4E8EE">
+<div style="width: 168px; align-self: stretch; box-sizing: border-box; border-right: 1px solid #E4E8EE; display: flex; align-items: center; gap: 8px; padding: 0 12px"><img src="/_blob/d114239186b3c91b7c522cab65cfa81e" alt="" style="width: 26px; height: 26px; flex: none; object-fit: contain"><span style="font-size: 11px; line-height: 14px; font-weight: 600">Tên hệ thống<br><span style="font-weight: 400; color: #5F6B7D">Tên cổng</span></span></div>
+<span style="padding: 2px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D3D9E2; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; display: none">Chuyển cổng</span><span style="padding: 2px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D3D9E2; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap">Tìm kiếm · Ctrl K</span><span style="flex: 1"></span><span style="padding: 2px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D3D9E2; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap">Phạm vi dữ liệu ▾</span><span style="padding: 2px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D3D9E2; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap">Trợ giúp</span><span style="padding: 2px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D3D9E2; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap">Thông báo</span><span style="padding: 2px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D3D9E2; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap">Tài khoản ▾</span>
+</div>
+<div style="flex: 1; display: flex; min-height: 0">
+<div style="width: 168px; flex: none; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E4E8EE; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 9px; line-height: 12px; font-weight: 600; letter-spacing: 0.5px; color: #5F6B7D">NHÓM MENU</span>
+<span style="height: 22px; border-radius: 4px; background: #EEF1F5"></span>
+<span style="height: 22px; border-radius: 4px; background: #DCE8FA; border: 1px solid #8DB3E8"></span>
+<span style="height: 22px; border-radius: 4px; background: #EEF1F5"></span>
+<span style="margin-top: 8px; font-size: 9px; line-height: 12px; font-weight: 600; letter-spacing: 0.5px; color: #5F6B7D">NHÓM MENU</span>
+<span style="height: 22px; border-radius: 4px; background: #EEF1F5"></span>
+<span style="height: 22px; border-radius: 4px; background: #EEF1F5"></span>
+<span style="flex: 1"></span>
+<span style="height: 22px; border-radius: 4px; border: 1px dashed #D3D9E2; font-size: 10px; line-height: 20px; color: #5F6B7D; text-align: center">Thu gọn menu</span>
+</div>
+<div style="flex: 1; min-width: 0; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 22px">Breadcrumbs<span style="font-weight: 500; color: #4A5568">14px</span></div>
+<div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 44px">Tiêu đề trang H2 + mô tả<span style="font-weight: 500; color: #4A5568">32/42</span><span style="padding: 3px 8px; border-radius: 4px; background: #1059BE; color: #FFFFFF; font-size: 11px">Hành động chính</span></div>
+<div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 32px">Alert (khi có)<span style="font-weight: 500; color: #4A5568">radius 8</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 64px">KPI<span style="font-weight: 500; color: #4A5568"></span></div><div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 64px">KPI<span style="font-weight: 500; color: #4A5568"></span></div><div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 64px">KPI<span style="font-weight: 500; color: #4A5568"></span></div><div style="box-sizing: border-box; border: 1px dashed #8DB3E8; background: #F0F5FD; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600; height: 64px">KPI<span style="font-weight: 500; color: #4A5568"></span></div>
+</div>
+<div style="flex: 1; box-sizing: border-box; border: 1px dashed #8DB3E8; background: #FFFFFF; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden">
+<div style="height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-bottom: 1px dashed #CDDFF8; font-size: 11px; color: #0C4A9E; font-weight: 600">Thanh công cụ: tìm · bộ lọc · thao tác hàng loạt</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 10px">
+<span style="height: 10px; border-radius: 3px; background: #EEF1F5"></span><span style="height: 10px; border-radius: 3px; background: #EEF1F5"></span><span style="height: 10px; border-radius: 3px; background: #EEF1F5"></span><span style="height: 10px; border-radius: 3px; background: #EEF1F5"></span>
+</div>
+<div style="height: 30px; display: flex; align-items: center; padding: 0 10px; border-top: 1px dashed #CDDFF8; font-size: 11px; color: #0C4A9E; font-weight: 600">Phân trang</div>
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; line-height: 20px; color: #4A5568">
+<span><strong style="color: #1A2233">Navbar</strong> 64px, sticky, z-sticky</span>
+<span><strong style="color: #1A2233">Sidebar</strong> 264px, item 40px, radius 8</span>
+<span><strong style="color: #1A2233">Vùng nội dung</strong> tối đa 1280px, lề 32, lưới 12 cột, gutter 24</span>
+<span><strong style="color: #1A2233">Khoảng cách</strong> 24 giữa nhóm, 32 giữa section</span>
+</div>
+</div>
+<div style="width: 420px; flex: none; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #5F6B7D">ĐÁP ỨNG THEO MÀN HÌNH</span>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 12px; padding: 16px; display: flex; gap: 16px">
+<div aria-hidden="true" style="width: 88px; height: 64px; flex: none; border: 1px solid #D3D9E2; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; background: #F5F7FA"><span style="height: 9px; background: #FFFFFF; border-bottom: 1px solid #D3D9E2"></span><span style="flex: 1; display: flex"><span style="width: 22px; background: #DCE8FA; border-right: 1px solid #8DB3E8"></span></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Desktop</strong><span style="font-size: 12px; line-height: 18px; color: #5F6B7D">≥ 1024px</span></span>
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: #4A5568; display: flex; flex-direction: column; gap: 2px"><li style="margin: 0">Sidebar mở 264px, nhóm menu có nhãn</li><li style="margin: 0">Lưới 12 cột, gutter 24, lề 32</li><li style="margin: 0">Bảng hiển thị đủ cột, thao tác trên dòng</li></ul>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 12px; padding: 16px; display: flex; gap: 16px">
+<div aria-hidden="true" style="width: 88px; height: 64px; flex: none; border: 1px solid #D3D9E2; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; background: #F5F7FA"><span style="height: 9px; background: #FFFFFF; border-bottom: 1px solid #D3D9E2"></span><span style="flex: 1; display: flex"><span style="width: 8px; background: #DCE8FA; border-right: 1px solid #8DB3E8"></span></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Tablet</strong><span style="font-size: 12px; line-height: 18px; color: #5F6B7D">768–1023px</span></span>
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: #4A5568; display: flex; flex-direction: column; gap: 2px"><li style="margin: 0">Sidebar thu gọn 72px, chỉ icon + tooltip</li><li style="margin: 0">Lưới 8 cột; ô tìm kiếm thu thành nút</li><li style="margin: 0">Bảng cuộn ngang trong khung</li></ul>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 12px; padding: 16px; display: flex; gap: 16px">
+<div aria-hidden="true" style="width: 44px; height: 64px; flex: none; border: 1px solid #D3D9E2; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; background: #F5F7FA"><span style="height: 9px; background: #FFFFFF; border-bottom: 1px solid #D3D9E2"></span><span style="flex: 1; display: flex"></span><span style="height: 10px; background: #FFFFFF; border-top: 1px solid #D3D9E2"></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 16px; line-height: 24px; font-weight: 600">Mobile</strong><span style="font-size: 12px; line-height: 18px; color: #5F6B7D">&lt; 768px</span></span>
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: #4A5568; display: flex; flex-direction: column; gap: 2px"><li style="margin: 0">Header 56px, menu mở dạng drawer</li><li style="margin: 0">Lưới 4 cột, lề 16; KPI xếp 2 cột</li><li style="margin: 0">Hành động chính Lg, full-width ở đáy</li></ul>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 12px; padding: 16px; display: none; flex-direction: column; gap: 6px">
+<strong style="font-size: 14px; line-height: 20px; font-weight: 600">Lối tắt dùng chung</strong>
+<span style="font-size: 13px; line-height: 20px; color: #4A5568"><strong style="color: #1A2233">Ctrl K</strong> tìm chức năng, hồ sơ · <strong style="color: #1A2233">Ctrl B</strong> thu gọn menu · <strong style="color: #1A2233">G rồi H</strong> về trang chủ · <strong style="color: #1A2233">?</strong> xem danh sách phím tắt</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #5F6B7D">BIẾN THỂ THEO CỔNG · PHẦN KHÁC NHAU</span>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 12px; overflow: hidden">
+<table class="t">
+<thead><tr><th scope="col" style="width: 16%">Thành phần</th><th scope="col" style="width: 28%">Cổng vận hành nền tảng (AdminCenter)</th><th scope="col" style="width: 28%">Cổng quản trị đơn vị</th><th scope="col" style="width: 28%">Cổng nghiệp vụ</th></tr></thead>
+<tbody><tr><th scope="row" style="font-weight: 600; color: #1A2233; background: #FFFFFF; font-size: 14px; line-height: 22px; border-bottom: 1px solid #E4E8EE">Người dùng</th><td>Đội vận hành nền tảng</td><td>Quản trị viên tỉnh; xã theo quyền được giao</td><td>Cán bộ Sở, UBND xã, Trung tâm, thôn</td></tr><tr><th scope="row" style="font-weight: 600; color: #1A2233; background: #FFFFFF; font-size: 14px; line-height: 22px; border-bottom: 1px solid #E4E8EE">Navbar</th><td>Nền <code>primary-900</code></td><td>Nền <code>surface</code></td><td>Nền <code>surface</code></td></tr><tr><th scope="row" style="font-weight: 600; color: #1A2233; background: #FFFFFF; font-size: 14px; line-height: 22px; border-bottom: 1px solid #E4E8EE">Bộ chọn phạm vi</th><td>x</td><td>Phạm vi quản trị (toàn tỉnh / xã)</td><td>Đơn vị được giao và năm học</td></tr><tr><th scope="row" style="font-weight: 600; color: #1A2233; background: #FFFFFF; font-size: 14px; line-height: 22px; border-bottom: 1px solid #E4E8EE">Nhóm menu</th><td>Triển khai · Phân quyền · Hệ thống</td><td>Đơn vị · Người dùng · Cấu hình · Dữ liệu</td><td>Hiện theo vai trò: Tổ chức lớp · Số liệu và chỉ số · Nội dung</td></tr><tr style="display: none"><th scope="row" style="font-weight: 600; color: #1A2233; background: #FFFFFF; font-size: 14px; line-height: 22px; border-bottom: 1px solid #E4E8EE">Nền tảng</th><td>React</td><td>Orchard Core</td><td>Orchard Core</td></tr></tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #4A5568"><strong style="color: #1A2233">Giữ nguyên ở cả 3 cổng:</strong> cấu trúc Navbar – Sidebar – Nội dung, kích thước, token màu và chữ, Breadcrumbs, mẫu trang nghiệp vụ (tiêu đề → Alert → KPI → bảng → phân trang), tìm kiếm Ctrl K, thông báo, menu tài khoản và Cài đặt hiển thị.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

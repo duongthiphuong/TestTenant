@@ -1,0 +1,15 @@
+Ứng dụng người dân – Nhập mã xác nhận
+Xác nhận số điện thoại
+Nhập mã xác nhận
+Mã gồm 6 chữ số đã gửi tới
+0912 *** 678
+.
+Đổi số
+4
+8
+2
+7
+Chưa nhận được mã? Gửi lại sau
+00:45
+Xác nhận
+Không chia sẻ mã này cho bất kỳ ai.

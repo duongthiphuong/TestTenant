@@ -85,3 +85,307 @@ Mã `Q-EL-<nn>` đánh số liên tục, **không dùng lại**.
 - **Ảnh hưởng:** phân quyền Trung tâm, khóa và xác nhận
 - **Cần ai trả lời:** BA
 - **Đề xuất:** thêm vai Điều phối viên; cho kiêm hai vai, lưu rõ vai lúc xác nhận.
+
+---
+
+### Q-EL-159 · CCCD và phiếu đồng ý thu ở bước / màn nào (đăng ký portal, app người dân, app cán bộ)? Vai nào xem được số điện thoại đầy đủ?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-3 · blueprint_web Q-NEW-DW-14 · blueprint_mbtt Q-NEW-DT-18
+- **Điền vào:** README §2 · §4; decisions.md
+- **Ảnh hưởng:** UIWDN_07, UIDDK_12, UIDDK_13, UITHV_16, UITHV_31
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-160 · Đăng ký lớp có phải chờ Trung tâm gọi xác nhận / duyệt (design: 2 ngày làm việc) hay vào lớp ngay? Chỗ có bị giữ trong lúc chờ? (D-22 chỉ nói tài khoản không cần duyệt; D-25 chỉ nói hết chỗ thì vào chờ)
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-16 · blueprint_mbtt Q-NEW-DT-17
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UIWDK_09, UIWDK_10, UIDLP_28, UITDK_01, UITDK_02
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-161 · «Hạn đăng ký», «Học phí», «Lưu lớp học», «Thời hạn học» có trong phạm vi không? Hạn do ai đặt, có gồm ngày hạn, quá hạn thì sao; học phí có thu tiền không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-8 · blueprint_web Q-NEW-DW-15 · blueprint_mbtt Q-NEW-DT-11
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UIWDK_07, UIWDK_08, UIWKH_18, UIDLP_21, UIDLP_22, UIDHT_21, UITKH_23
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-162 · Màn «Đăng ký lớp học» (form) còn dùng không, mở từ đâu (quét QR)?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-6
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIDLP_24, UIDLP_25, UIDLP_26, UIDLP_27, UIDLP_28, UIDLP_29, UIDLP_30
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-163 · Người dân chỉ thấy lớp của thôn mình hay của cả Trung tâm?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-7
+- **Điền vào:** README §2 · §4
+- **Ảnh hưởng:** UIDLP_12
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-164 · App di động: một app chọn đơn vị cho mọi vai (kể cả Sở, thôn) hay tách theo domain như web (D-13)? Danh sách chọn hiện tỉnh nào là đúng?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-9
+- **Điền vào:** README §6; decisions.md
+- **Ảnh hưởng:** UIDVA_07, UIDVA_10, UIDVA_13
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-165 · Nhiều tài khoản trên một máy: ghi nhớ bao lâu, «Tùy chọn» gồm gì, đăng xuất áp cho tài khoản nào; có thay STT 155 «nhiều hồ sơ» không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-10
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIDVA_02, UIDCN_29, UIDCN_30, UIDCN_31, UIDCN_32
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-166 · Cảnh báo tài khoản chưa có số điện thoại đang bị ẩn: lối vào xác thực SĐT ở đâu, xác thực / nhập OTP xong quay về màn nào?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-11, Q-NEW-DD-1 (đích của luồng)
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIDDN_34, UIDDN_35, UIDDN_36, UIDCN_01, UIDCN_04, UIDCN_21
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-167 · «Mỗi hộ trả lời 1 lần» có phải luật không, hộ xác định bằng gì; tỉ lệ khảo sát tính theo hộ hay người, mẫu số lấy từ đâu? (D-31 Q-EL-72 mới chốt cách chấm sàn khi trả lời nhiều lần)
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-12 · blueprint_mbtt Q-NEW-DT-20
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UIDKS_19, UITKS_05, UITKS_29
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-168 · Ô «Buổi đã học» có cộng bài video không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-14
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIDKQ_19
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-169 · Design còn thiếu màn: thông báo, quét QR, làm bài kiểm tra, thông tin cá nhân, cỡ chữ, trợ giúp, chi tiết tin, yêu cầu dữ liệu, chứng nhận đã đạt, đề xuất chủ đề, tài liệu / địa điểm (web), gộp hồ sơ, tạo lớp, sửa hồ sơ, thêm học viên vào lớp, chọn / tải mẫu Excel, gia hạn / đóng khảo sát, khóa số liệu, chọn chương trình / khóa khi Sở tạo lớp. Bổ sung khi nào, hay chỉ làm trên web?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-15 · blueprint_mbtt Q-NEW-DT-7 · blueprint_web Q-NEW-DW-17 · blueprint_mbsoxa Q-NEW-DS-6
+- **Điền vào:** README §4 · §6
+- **Ảnh hưởng:** UIWTC_07, UIDDK_21, UIDTC_24, UIDTC_27, UIDTC_29, UIDCN_09, UIDCN_10, UIDCN_11, UIDHT_19, UITLH_32
+- **Cần ai trả lời:** BA / Design
+
+---
+
+### Q-EL-170 · Nút loa và «Nói thay vì gõ» đọc / nhận nội dung gì, bằng tiếng nào?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-16
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIDKS_14
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-171 · Học viên có được xem ảnh minh chứng buổi học không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbdan Q-NEW-DD-17
+- **Điền vào:** README §2; decisions.md
+- **Ảnh hưởng:** UIDHT_51
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-172 · «Video bài giảng» có là hình thức thứ 4 không (STT 12 có 3 hình thức)? Tính vào chỉ số 6 thế nào?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-1
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UITQL_08, UITKH_12
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-173 · Bài kiểm tra soạn ở khóa hay ở lớp; lớp có được đổi điều kiện hoàn thành của khóa không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-3
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UITKH_40, UITKQ_22, UITKQ_23
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-174 · «Nội dung buổi học» sửa ở một buổi có hiệu lực cho riêng lớp đó hay cả khóa?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-4
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UITBH_10
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-175 · Công bố khóa / lớp làm ở đâu trên app cán bộ; «Lưu nháp» bắt buộc những trường nào?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-5
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UITKH_07, UITKH_31
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-176 · Câu hỏi kiểm tra nhanh trong bài đánh dấu đáp án đúng ở đâu?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-6
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UITKH_55
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-177 · Số buổi lệch số khóa quy định, hoặc kết thúc lớp khi chưa đủ buổi: chặn hay chỉ cảnh báo?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-8
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UITLH_09, UITLH_14
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-178 · Liên kết phòng học trực tuyến bắt buộc nhập hay hệ thống tự tạo?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-9
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UITLH_29
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-179 · «Mục tiêu 80%» chuyên cần lấy từ đâu, có cấu hình không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-10 · blueprint_mbsoxa Q-NEW-DS-13
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UITQL_11, UISDQL_20
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-180 · Mất mạng thì học viên tự quét QR điểm danh được không (lưu lượt rồi tự gửi)?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-15
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UITDD_18
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-181 · «Hoàn tất điểm danh»: người chưa đánh dấu có ghi Vắng không? Đi muộn / Về sớm nhập ở đâu?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbtt Q-NEW-DT-16
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UITDD_19
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-182 · Màn Tổng quan / danh sách xã (Sở), Tổng quan / Chỉ số (xã) trên mobile có chọn được năm học hay chỉ hiển thị?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-1
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UISC_06
+- **Cần ai trả lời:** BA / Design
+
+---
+
+### Q-EL-183 · Chỉ số 3 hiển thị «%» (TT 42) hay «lượt/100 người» (design)?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-3
+- **Điền vào:** decisions.md
+- **Ảnh hưởng:** UISXA_22, UISXCS_10, UISXCS_14
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-184 · Sở vào phòng lớp liên xã trên mobile từ đâu (design không có nút)?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-4
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UISLL_26
+- **Cần ai trả lời:** BA / Design
+
+---
+
+### Q-EL-185 · Phát một chiều khi nhiều điểm là «tự áp dụng» (khóa lựa chọn) hay chỉ «đề xuất»?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-7
+- **Điền vào:** decisions.md
+- **Ảnh hưởng:** UISTAO_12
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-186 · Chọn điểm cho lớp liên xã có mặc định chọn hết không; điểm chưa khai báo thiết bị có được mời không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-8
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UISCD_03, UISCD_15
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-187 · «Lượt tăng so với năm trước» của xã có bằng tổng chênh lệch các thôn (cùng kỳ) không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-9
+- **Điền vào:** README §4.2; decisions.md
+- **Ảnh hưởng:** UISXTQ_10, UISXCS_13
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-188 · «Gửi đề nghị mở lớp cho Trung tâm» có thuộc phạm vi không, ai nhận, xem ở đâu, có API chưa?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-10
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UISXCS_16, UISXCS_17, UISXCS_18, UISAU_06
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-189 · Cán bộ thôn vào màn Quản lý điểm học tập từ đâu; lớp sắp mở và danh sách học viên (STT 137) nằm ở màn nào?
+- **Phát sinh:** UI theo design 23/12 — blueprint_mbsoxa Q-NEW-DS-12
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UISDQL_01, UISDQL_02
+- **Cần ai trả lời:** Design / BA
+
+---
+
+### Q-EL-190 · «Bộ lọc khác» ở 3 lưới quản trị gồm những ô nào (design không vẽ)?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-3
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIWL_13
+- **Cần ai trả lời:** BA / Design
+
+---
+
+### Q-EL-191 · Có khóa số liệu hàng loạt không; lớp «Cần kiểm tra» trong lô ghi lý do chung hay từng lớp?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-4
+- **Điền vào:** README §4; decisions.md
+- **Ảnh hưởng:** UIWL_15, UIWL_17
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-192 · Mời tài khoản: «Chờ kích hoạt», gửi lại lời mời, «Xem lý do» tạm khóa có trong phạm vi không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-6
+- **Điền vào:** README §2
+- **Ảnh hưởng:** UIWA_04, UIWA_05, UIWA_06
+- **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-193 · Đổi quyền có hiệu lực ở lần đăng nhập kế tiếp (design). Thu hồi quyền / khóa tài khoản có cắt ngay phiên đang mở không?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-7
+- **Điền vào:** README §2; decisions.md
+- **Ảnh hưởng:** UIWA_07
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-194 · AdminCenter (nhánh tỉnh, tenant) có trong phạm vi đợt này không? Domain, tài khoản? «Chờ giao quyền» đếm gì?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-8
+- **Điền vào:** README §2 · §6; account.md (gitignore)
+- **Ảnh hưởng:** UIWK_24, UIWK_25, UIWAC_01, UIWAC_02, UIWAC_03, UIWAC_04, UIWAC_05, UIWAC_06, UIWAC_07, UIWAC_08, UIWAC_09
+- **Cần ai trả lời:** PO / Dev
+
+---
+
+### Q-EL-195 · «Tìm kiếm trên trang» / «Tìm kiếm» ở cổng công khai mở gì, tìm trong phạm vi nào?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-11
+- **Điền vào:** README §4
+- **Ảnh hưởng:** UIWPK_07, UIWSO_13
+- **Cần ai trả lời:** BA / Design
+
+---
+
+### Q-EL-196 · Nhãn «Đạt Trung tâm học tập số» trên cổng Sở lấy từ đâu (kỳ nào, đã xác nhận hay tạm tính)?
+- **Phát sinh:** UI theo design 23/12 — blueprint_web Q-NEW-DW-21
+- **Điền vào:** README §4.2
+- **Ảnh hưởng:** UIWSO_09
+- **Cần ai trả lời:** BA

@@ -1,0 +1,48 @@
+Chi tiết hồ sơ học viên
+Hồ sơ học viên
+TM
+Lò Thị Mai
+Hồ sơ trùng
+HV-00297 · Tạo 21/12/2026
+Sửa
+Ngày sinh
+07/02/1988
+Giới tính
+Nữ
+Thôn/bản/tổ
+Thôn Nà Pồng
+Số điện thoại
+0912 345 458
+Điện thoại thông minh
+Không có
+Thẻ điểm danh
+Cần cấp thẻ
+Cấp thẻ điểm danh
+Hồ sơ này có thể trùng với
+HV-00214 · Lò Thị Mai
+. Kiểm tra để gộp hoặc xác nhận không trùng.
+Kiểm tra trùng
+{{ resultMsg }}
+Lớp học
+Lớp Nà Pồng 01
+Trồng trọt cây ăn quả · 7/10 buổi
+Đang học
+Lớp Tin học 02
+Tin học cơ bản · 8/8 buổi
+Hoàn thành
+Kiểm tra hồ sơ trùng
+HV-00297 và HV-00214
+Trường
+Hồ sơ này
+Hồ sơ đã có
+{{ r.label }}
+{{ r.a }}
+{{ r.b }}
+Giá trị màu xanh sẽ được giữ lại. Lịch sử học và điểm danh được gộp vào hồ sơ chính.
+Giữ hồ sơ chính
+Hồ sơ đã có · HV-00214
+Đang học Tin học cơ bản · tạo 03/2025
+Hồ sơ này · HV-00297
+Tạo 21/12/2026
+Không trùng
+Gộp hồ sơ

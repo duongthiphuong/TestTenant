@@ -1,0 +1,56 @@
+Quản lý trung tâm – Khoá học
+Khoá học
+{{ c.label }}
+Đang học
+Kết hợp
+Trồng trọt cây ăn quả
+Khuyến nông – trồng trọt
+3
+Lớp · 2 ở thôn
+86/120
+Học viên
+10 buổi
+Mỗi lớp
+Đang học
+Trực tiếp
+Kỹ năng số cơ bản
+Chuyển đổi số cho người dân
+4
+Lớp · 3 ở thôn
+112/140
+Học viên
+12 buổi
+Mỗi lớp
+Mở đăng ký
+Trực tuyến
+Sử dụng dịch vụ công trực tuyến
+Chuyển đổi số cho người dân
+Pháp luật – đời sống
+2
+Lớp · 0 ở thôn
+12/100
+Học viên
+6 buổi
+Mỗi lớp
+Mở đăng ký
+Trực tiếp
+Chăn nuôi gia cầm an toàn
+Khuyến nông – chăn nuôi
+2
+Lớp · 1 ở thôn
+9/60
+Học viên
+8 buổi
+Mỗi lớp
+Đã kết thúc
+Trực tiếp
+Phòng chống mua bán người
+Pháp luật – đời sống
+3
+Lớp · 3 ở thôn
+78/90
+Học viên
+4 buổi
+Mỗi lớp
+Không có khoá học phù hợp
+Tạo khoá học

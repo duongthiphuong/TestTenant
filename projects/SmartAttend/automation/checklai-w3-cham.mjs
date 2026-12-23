@@ -1,0 +1,31 @@
+﻿import fs from 'fs';
+import { open, login, loadCred, BASE } from './checklai-lib.mjs';
+import { DEVICES, openSim, deviceTab, deviceUsers, pickSchool } from './checklai-w2-lib.mjs';
+import { STATE3, now, addUser, punch } from './checklai-w3-lib.mjs';
+const hs = JSON.parse(fs.readFileSync(STATE3,'utf8'));
+const s = await open('cl-w3-cham');
+const { page, shot } = s;
+await page.setViewportSize({width:1900,height:1000});
+const full = [];
+page.on('response', async (r) => { if (r.url().includes('/api/app/') && r.request().method()==='GET') { const b = await r.text().catch(()=>''); if (b.includes('CL1223')) full.push({u:r.url().split('/api/')[1], b}); } });
+await login(page, loadCred()); await pickSchool(page);
+const t = await openSim(s.browser); t.on('dialog', d=>d.accept());
+const users = async (tag) => { for (const [sn,n] of DEVICES) { const a = await deviceUsers(t,n,'990',`${s.evid}/${tag}-${sn}.png`); console.log(now(),tag,n,JSON.stringify(a.rows)); } };
+const report = async (tag) => {
+  full.length = 0; await page.goto(`${BASE}/bao-cao/diem-danh`); await page.waitForTimeout(12000);
+  console.log(now(), 'BC', tag, JSON.stringify((await page.locator('.ant-table-tbody tr').filter({hasText:'CL1223'}).allInnerTexts()).map(x=>x.replace(/\s+/g,' '))));
+  await shot(`bc-${tag}`); fs.writeFileSync(`${s.evid}/bc-${tag}.json`, JSON.stringify(full,null,1));
+};
+await users('TRUOC');
+await report('0-truoc-cham');
+await punch(t,'Chấm công 2',hs.D.pin); await punch(t,'Chấm công 2',hs.E.pin);
+await page.waitForTimeout(100000); await report('1-sau-cham-cong-Bac');
+await addUser(t,'Chấm công 1',hs.D.pin,'QA-AUTOTEST-CL1223-D');
+await punch(t,'Chấm công 1',hs.D.pin);
+await page.waitForTimeout(100000); await report('2-sau-cham-cong-Dong');
+await users('SAU');
+for (const n of ['Chấm công 2','Chấm công 1']) { await deviceTab(t,n,'Nhật ký ADMS');
+  console.log(n, (await t.locator('table tbody tr').filter({visible:true}).allInnerTexts()).map(x=>x.replace(/\s+/g,' ').replace(/Content=\S+/,'…').slice(0,200)).filter(x=>/^15:1|^15:2/.test(x) && /Lệnh|ATTLOG/.test(x))); }
+await page.goto(`${BASE}/bao-cao/diem-danh`); await page.waitForTimeout(10000);
+console.log('API', full.map(x=>x.u).join(' | '));
+console.log(s.out); await s.browser.close();

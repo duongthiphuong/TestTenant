@@ -1,0 +1,11 @@
+﻿import { open } from './checklai-lib.mjs';
+import { openSim, deviceTab } from './checklai-w2-lib.mjs';
+const s = await open('cl-w2-simform');
+const t = await openSim(s.browser);
+await deviceTab(t,'Chấm công 2');
+await t.locator('#btnAddUser').click(); await t.waitForTimeout(1500);
+const m = t.locator('.modal.show, [role=dialog]:visible').first();
+console.log(await m.innerText());
+console.log(await m.locator('input,select,textarea,button').evaluateAll(e=>e.map(x=>[x.tagName,x.id,x.name,x.type,x.value,(x.innerText||x.placeholder||'').trim().slice(0,30)].join('|'))));
+await t.screenshot({path:s.evid+'/form.png'});
+await s.browser.close();

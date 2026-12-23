@@ -1,0 +1,75 @@
+Quản lý trung tâm – Tạo khoá học
+Tạo khoá học
+Thông tin khoá học là cố định, áp dụng cho mọi lớp của khoá. Sau khi tạo xong, vào màn chi tiết khoá để thêm nội dung học, tài liệu, bài giảng và lớp học.
+Thông tin chung
+Tên khoá học
+*
+Chương trình
+*
+Khuyến nông – trồng trọt
+Hình thức tổ chức
+*
+{{ fLabel }}
+{{ o.label }}
+Áp dụng cho mọi lớp của khoá học.
+Nền tảng học trực tuyến
+*
+Phòng học trực tuyến của hệ thống
+Điểm danh tự động khi học viên vào phòng học.
+Giới thiệu
+*
+Kỹ thuật trồng, chăm sóc và thu hoạch cây ăn quả phù hợp vùng núi, giúp tăng thu nhập cho hộ gia đình.
+Ảnh bìa
+Ảnh bìa khoá học
+Thời lượng
+Số buổi mỗi lớp
+*
+Số giờ mỗi buổi
+*
+Thời hạn học
+*
+ngày
+Số bài giảng
+Học viên tự học trong thời hạn kể từ ngày được xếp lớp. Số bài giảng tính theo bài đã soạn ở màn chi tiết khoá.
+Người học
+Đối tượng
+*
+Học phí
+*
+Miễn phí
+đồng / học viên
+Điều kiện hoàn thành
+*
+{{ doneCond }}
+Cấp giấy chứng nhận
+Cấp cho học viên đạt điều kiện hoàn thành
+Cho phép tải bài giảng về máy
+Học viên xem được khi không có mạng
+Học viên cần chuẩn bị
+Căn cước công dân; vở, bút ghi chép
+Điều kiện hoàn thành và chứng nhận
+Tham dự đủ số buổi
+Có mặt tại lớp hoặc vào phòng học trực tuyến
+Số buổi tối thiểu
+/ 10
+Xem bài giảng video
+Tính theo số bài học viên đã xem hết
+Tỷ lệ bài đã xem
+%
+Đạt bài kiểm tra cuối khoá
+Học viên làm bài kiểm tra của khoá
+Điểm tối thiểu
+/ 10
+Bật ít nhất 1 điều kiện để xét hoàn thành khoá học.
+Cấp giấy chứng nhận khi đạt
+Học viên nhận bản điện tử trên ứng dụng
+Điều kiện hoàn thành khoá học
+Số buổi tham dự tối thiểu
+Trên tổng số buổi của khoá
+Điểm kiểm tra tối thiểu
+Thang điểm 10
+Cấp giấy chứng nhận khi đạt
+Học viên nhận bản điện tử trên ứng dụng
+Áp dụng cho mọi lớp của khoá.
+Lưu nháp
+Tạo khoá học

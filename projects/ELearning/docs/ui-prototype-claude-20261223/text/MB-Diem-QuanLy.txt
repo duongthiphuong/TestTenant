@@ -1,0 +1,511 @@
+Ứng dụng cán bộ – Quản lý điểm học tập
+Quản lý điểm học tập
+Thôn Nà Pồng · Xã Tân Lập
+Năm học {{ yearLabel }}
+Năm học {{ o.label }}
+{{ yearNote }}
+86
+Học viên
++9 so với cùng kỳ
+142
+Lượt người học
++22 so với cùng kỳ
+4
+Lớp tại điểm
++1 so với cùng kỳ
+84%
+Chuyên cần TB
+-3 điểm so với cùng kỳ
+Tiến độ chỉ tiêu năm học
+Chỉ tiêu Trung tâm giao cho thôn
+95%
+chỉ tiêu
+Đã đạt
+142 lượt
+Chỉ tiêu
+150 lượt
+Còn thiếu
+8 lượt
+Lượt người học theo tháng
+Năm học này so với cùng kỳ năm trước
+Năm học 2026–2027
+Năm học trước
+0
+10
+20
+30
+40
+50
+T9 · Năm trước: 20 lượt
+T9 · Năm nay: 22 lượt
+22
+T9
+T10 · Năm trước: 33 lượt
+T10 · Năm nay: 38 lượt
+38
+T10
+T11 · Năm trước: 38 lượt
+T11 · Năm nay: 45 lượt
+45
+T11
+T12 · Năm trước: 29 lượt
+T12 · Năm nay: 37 lượt
+37
+T12
+Xem bảng số liệu
+Tháng
+Năm này
+Năm trước
+Chênh lệch
+T9
+22
+20
++2
+T10
+38
+33
++5
+T11
+45
+38
++7
+T12
+37
+29
++8
+Ẩn bảng số liệu
+Học viên theo lớp
+Số học viên so với chỉ tiêu tuyển của lớp
+Trồng trọt cây ăn quả
+46
+/ 50 chỉ tiêu
+92%
+Kỹ năng số cơ bản
+38
+/ 40 chỉ tiêu
+95%
+Chăn nuôi gia cầm
+32
+/ 30 chỉ tiêu
+107%
+Phòng chống mua bán người
+26
+/ 30 chỉ tiêu
+87%
+Học viên theo độ tuổi
+Trong nhóm 15–60 tuổi tính chỉ số
+15–24
+18
+25–34
+27
+35–44
+24
+45–60
+17
+Tỷ lệ chuyên cần theo tuần
+8 tuần gần nhất tại điểm học tập
+60%
+70%
+80%
+90%
+100%
+Mục tiêu 80%
+T44
+T45
+T46
+T47
+T48
+T49
+T50
+T51
+T44: 86%
+T45: 88%
+T46: 85%
+T47: 87%
+T48: 84%
+T49: 86%
+T50: 82%
+T51: 84%
+84%
+Xem bảng số liệu
+Tuần
+Chuyên cần
+T44
+86%
+T45
+88%
+T46
+85%
+T47
+87%
+T48
+84%
+T49
+86%
+T50
+82%
+T51
+84%
+Ẩn bảng số liệu
+77
+Học viên
++11 so với năm trước
+248
+Lượt người học
++31 so với năm trước
+7
+Lớp tại điểm
++2 so với năm trước
+86%
+Chuyên cần TB
++2 điểm so với năm trước
+Tiến độ chỉ tiêu năm học
+Chỉ tiêu Trung tâm giao cho thôn
+103%
+chỉ tiêu
+Đã đạt
+248 lượt
+Chỉ tiêu
+240 lượt
+Vượt chỉ tiêu
+8 lượt
+Lượt người học theo tháng
+So với năm học trước
+Năm học 2025–2026
+Năm học trước
+0
+10
+20
+30
+40
+50
+T9 · Năm trước: 17 lượt
+T9 · Năm nay: 20 lượt
+20
+T9
+T10 · Năm trước: 29 lượt
+T10 · Năm nay: 33 lượt
+33
+T10
+T11 · Năm trước: 33 lượt
+T11 · Năm nay: 38 lượt
+38
+T11
+T12 · Năm trước: 26 lượt
+T12 · Năm nay: 29 lượt
+29
+T12
+T1 · Năm trước: 19 lượt
+T1 · Năm nay: 21 lượt
+21
+T1
+T2 · Năm trước: 27 lượt
+T2 · Năm nay: 30 lượt
+30
+T2
+T3 · Năm trước: 24 lượt
+T3 · Năm nay: 28 lượt
+28
+T3
+T4 · Năm trước: 23 lượt
+T4 · Năm nay: 27 lượt
+27
+T4
+T5 · Năm trước: 19 lượt
+T5 · Năm nay: 22 lượt
+22
+T5
+Xem bảng số liệu
+Tháng
+Năm này
+Năm trước
+Chênh lệch
+T9
+20
+17
++3
+T10
+33
+29
++4
+T11
+38
+33
++5
+T12
+29
+26
++3
+T1
+21
+19
++2
+T2
+30
+27
++3
+T3
+28
+24
++4
+T4
+27
+23
++4
+T5
+22
+19
++3
+Ẩn bảng số liệu
+Học viên theo lớp
+Số học viên so với chỉ tiêu tuyển của lớp
+Trồng lúa nước
+44
+/ 45 chỉ tiêu
+98%
+Tin học văn phòng
+35
+/ 40 chỉ tiêu
+88%
+Chăm sóc trẻ nhỏ
+31
+/ 30 chỉ tiêu
+103%
+Pháp luật đất đai
+28
+/ 30 chỉ tiêu
+93%
+Học viên theo độ tuổi
+Trong nhóm 15–60 tuổi tính chỉ số
+15–24
+15
+25–34
+25
+35–44
+22
+45–60
+15
+Tỷ lệ chuyên cần theo tuần
+8 tuần cuối năm học tại điểm
+60%
+70%
+80%
+90%
+100%
+Mục tiêu 80%
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+T21
+T14: 84%
+T15: 87%
+T16: 85%
+T17: 83%
+T18: 86%
+T19: 88%
+T20: 85%
+T21: 86%
+86%
+Xem bảng số liệu
+Tuần
+Chuyên cần
+T14
+84%
+T15
+87%
+T16
+85%
+T17
+83%
+T18
+86%
+T19
+88%
+T20
+85%
+T21
+86%
+Ẩn bảng số liệu
+66
+Học viên
++6 so với năm trước
+217
+Lượt người học
++26 so với năm trước
+5
+Lớp tại điểm
++1 so với năm trước
+84%
+Chuyên cần TB
+-1 điểm so với năm trước
+Tiến độ chỉ tiêu năm học
+Chỉ tiêu Trung tâm giao cho thôn
+99%
+chỉ tiêu
+Đã đạt
+217 lượt
+Chỉ tiêu
+220 lượt
+Còn thiếu
+3 lượt
+Lượt người học theo tháng
+So với năm học trước
+Năm học 2024–2025
+Năm học trước
+0
+10
+20
+30
+40
+50
+T9 · Năm trước: 15 lượt
+T9 · Năm nay: 17 lượt
+17
+T9
+T10 · Năm trước: 26 lượt
+T10 · Năm nay: 29 lượt
+29
+T10
+T11 · Năm trước: 29 lượt
+T11 · Năm nay: 33 lượt
+33
+T11
+T12 · Năm trước: 23 lượt
+T12 · Năm nay: 26 lượt
+26
+T12
+T1 · Năm trước: 17 lượt
+T1 · Năm nay: 19 lượt
+19
+T1
+T2 · Năm trước: 23 lượt
+T2 · Năm nay: 27 lượt
+27
+T2
+T3 · Năm trước: 21 lượt
+T3 · Năm nay: 24 lượt
+24
+T3
+T4 · Năm trước: 20 lượt
+T4 · Năm nay: 23 lượt
+23
+T4
+T5 · Năm trước: 17 lượt
+T5 · Năm nay: 19 lượt
+19
+T5
+Xem bảng số liệu
+Tháng
+Năm này
+Năm trước
+Chênh lệch
+T9
+17
+15
++2
+T10
+29
+26
++3
+T11
+33
+29
++4
+T12
+26
+23
++3
+T1
+19
+17
++2
+T2
+27
+23
++4
+T3
+24
+21
++3
+T4
+23
+20
++3
+T5
+19
+17
++2
+Ẩn bảng số liệu
+Học viên theo lớp
+Số học viên so với chỉ tiêu tuyển của lớp
+Trồng chè
+39
+/ 40 chỉ tiêu
+98%
+Kỹ năng số cơ bản
+30
+/ 35 chỉ tiêu
+86%
+Chăn nuôi lợn
+26
+/ 30 chỉ tiêu
+87%
+Học viên theo độ tuổi
+Trong nhóm 15–60 tuổi tính chỉ số
+15–24
+12
+25–34
+21
+35–44
+20
+45–60
+13
+Tỷ lệ chuyên cần theo tuần
+8 tuần cuối năm học tại điểm
+60%
+70%
+80%
+90%
+100%
+Mục tiêu 80%
+T14
+T15
+T16
+T17
+T18
+T19
+T20
+T21
+T14: 80%
+T15: 82%
+T16: 81%
+T17: 84%
+T18: 83%
+T19: 85%
+T20: 83%
+T21: 84%
+84%
+Xem bảng số liệu
+Tuần
+Chuyên cần
+T14
+80%
+T15
+82%
+T16
+81%
+T17
+84%
+T18
+83%
+T19
+85%
+T20
+83%
+T21
+84%
+Ẩn bảng số liệu
