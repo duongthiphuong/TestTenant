@@ -472,3 +472,9 @@ Hoặc:
 
 ### CongDuc · W5-B gen (2026-12-15 · Tester B)
 - `CTT_25…60` trên `CTT-BienTap-NhuanBut`: Thống kê lần đầu, Nhuận bút+H4, CTV, Đơn giá, Vai trò NB, Đồng bộ, ĐV cấp dưới. Không gen CTT_01…10 (A).
+
+### ELearning · đợt 1 lớp học (2026-12-23 · Phuong, Jordan 5/10, chọn «tất cả» #1–#25)
+- Case điểm danh ghi giờ buổi theo giờ hiện tại (bắt đầu + 10 phút) và chờ qua giờ bắt đầu; không điểm danh buổi ngày mai (bổ sung R-56).
+- Case cần người dân đăng nhập phải có bước tự đăng ký tài khoản; «hồ sơ học viên» không phải tài khoản.
+- Case chặn trùng lịch: mỗi case một ngày riêng và chỉ trùng đúng chiều đang đo, nếu không sẽ bị chặn vì lý do khác (PASS giả).
+- Vai thực hiện mỗi chuyển trạng thái (vd ai kết thúc lớp) phải ghi rõ theo decisions và được gán trong bước dựng.

@@ -7,9 +7,9 @@
 >
 > **Giai đoạn hiện tại (2026-12-21):** đã có môi trường thử (2 tenant) + 2 TK admin cổng nghiệp vụ.
 > QA đã nhận 10 điểm confirm từ nhóm phát triển — tổng hợp tại `docs/NGHIEP-VU-CONFIRM-20261221.md`.
-> **Chưa gen test case** cho đến khi BA/Dev điền `pending/Cau-hoi-BA-Dev-confirm.xlsx`.
+> **23/12:** BA/Dev đã trả lời (`decisions.md` D-12…D-28). Được viết testcase (blueprint duyệt trước).
 > Việc QA: đối chiếu hệ thật với tài liệu, gom lệch thành `pending/`. Chưa chạy batch ghi dữ liệu
-> cho đến khi chốt mutate (Q-EL-07), dữ liệu thật (Q-EL-08) và phạm vi.
+> cho đến khi chốt mutate (✓ D-13), dữ liệu thật (✓ D-13) và phạm vi.
 >
 > **Phạm vi MVP (khi có bản dựng):** dữ liệu mẫu; luồng mở lớp → điểm danh → khóa → chỉ số tăng lượt.
 > GĐ2+ trong danh mục **chưa** mặc định trong đợt test đầu trừ khi QA mở rộng.
@@ -35,11 +35,11 @@ trong đó **chỉ số tăng lượt người học (chỉ số 3) bắt buộc
 | Đội vận hành nền tảng | Vận hành SaaS | AdminCenter: tạo tỉnh, gói, theo dõi triển khai | ⚠ CHƯA CÓ — Q-EL-01 |
 | Quản trị viên tỉnh | Quản trị đơn vị tỉnh | Đơn vị, tài khoản/quyền, nhóm xã, ngưỡng/kỳ chỉ số, danh mục | ⚠ CHƯA CÓ — Q-EL-01 · 2 TK admin hiện tại không vào `/organization` |
 | Cán bộ Sở GD&ĐT | Sở Giáo dục và Đào tạo | Theo dõi toàn tỉnh, nhắc xã, hậu kiểm (chủ yếu sau MVP) | ✓ `admin_so_gddt` vào cổng nghiệp vụ · Sở |
-| Cán bộ / lãnh đạo UBND xã | UBND xã | Theo dõi xã, nhập/đối soát số liệu gốc, duyệt kế hoạch, xác nhận hồ sơ | ⚠ CHƯA CÓ — Q-EL-01 · vị trí trên cây ⚠ Q-EL-36 · cán bộ xác nhận thay lãnh đạo — ⚠ Q-EL-54 |
-| Ban giám đốc / cán bộ / GV / CTV Trung tâm | Trung tâm học tập cộng đồng | Tổ chức lớp, học viên, điểm danh; Giám đốc khóa số liệu | ✓ `admin_dongkinh` vào cổng nghiệp vụ · Trung tâm (một TK, chưa tách vai trò) · màn chương trình/lớp/lịch không tải hoặc không quyền — ⚠ Q-EL-37 · chỉ số / chỉ tiêu thôn — ⚠ Q-EL-23 · ma trận thao tác / Phó GĐ khóa — ⚠ Q-EL-45 · hồ sơ HV chỉ BGĐ hay cả cán bộ — ⚠ Q-EL-57 |
-| Phân công giáo viên / dạy chéo | Cán bộ Trung tâm | Gán GV theo lớp; hết phân công thì hết quyền lớp | ⚠ CHƯA CÓ — Q-EL-12 ai cấp–thu hồi–thời hạn |
-| Cán bộ thôn/bản/tổ dân phố | Cán bộ địa bàn | Điểm học, đăng ký hộ, điểm danh (MVP hẹp / GĐ1A+) | ⚠ CHƯA CÓ — Q-EL-01 · tạo lớp / sửa lịch / điểm danh lớp TT — ⚠ Q-EL-46 |
-| Tài khoản cấp xã vs quản trị tỉnh | UBND xã / quản trị hệ thống | STT 60 vs STT 103 | ⚠ Q-EL-55 |
+| Cán bộ / lãnh đạo UBND xã | UBND xã | Theo dõi xã, nhập/đối soát số liệu gốc, duyệt kế hoạch, xác nhận hồ sơ | ⚠ CHƯA CÓ — Q-EL-01 · vị trí trên cây ✓ D-15 · cán bộ xác nhận thay lãnh đạo — ✓ D-21 |
+| Ban giám đốc / cán bộ / GV / CTV Trung tâm | Trung tâm học tập cộng đồng | Tổ chức lớp, học viên, điểm danh; Giám đốc khóa số liệu | ✓ `admin_dongkinh` vào cổng nghiệp vụ · Trung tâm (một TK, chưa tách vai trò) · màn chương trình/lớp/lịch không tải hoặc không quyền — ⚠ Q-EL-37 · chỉ số / chỉ tiêu thôn — ⚠ Q-EL-37 · ma trận thao tác / Phó GĐ khóa — ✓ D-33 (Q-EL-45) · hồ sơ HV chỉ BGĐ hay cả cán bộ — ✓ D-24 |
+| Phân công giáo viên / dạy chéo | Cán bộ Trung tâm | Gán GV theo lớp; hết phân công thì hết quyền lớp | ✓ D-33 (Q-EL-12) ai cấp–thu hồi–thời hạn |
+| Cán bộ thôn/bản/tổ dân phố | Cán bộ địa bàn | Điểm học, đăng ký hộ, điểm danh (MVP hẹp / GĐ1A+) | ⚠ CHƯA CÓ — Q-EL-01 · tạo lớp / sửa lịch / điểm danh lớp TT — ✓ D-23 |
+| Tài khoản cấp xã vs quản trị tỉnh | UBND xã / quản trị hệ thống | STT 60 vs STT 103 | ✓ D-27 |
 | Người dân | Công dân | MVP: xem trang công khai (giới thiệu, tin, lớp công bố) không cần TK | Portal công khai xem được không cần TK |
 | Đoàn thẩm định | Thẩm định NTM | Tài khoản chỉ xem có thời hạn — từ GĐ4 | ⚠ CHƯA CÓ — Q-EL-01 |
 
@@ -60,8 +60,8 @@ Phạm vi **MVP** chi tiết hơn ở `docs/MVP-Phan-tich-nghiep-vu.xlsx` (Phầ
 | Chỉ số 03 | Nhập lượt lịch sử + dân số 15–60; theo dõi chỉ số tăng lượt (đạt/chưa đạt) | ✓ | cao |
 | Trang công khai + CMS tin | Giới thiệu TT, lớp công bố, tin bài; nháp → duyệt → công bố | ✓ | cao |
 | Tổng quan / nhật ký | Tổng quan TT (Should); nhật ký thao tác trọng yếu (Could) | ⚠ tùy tiến độ | vừa |
-| Mobile điểm danh offline, QR dân, học online… | GĐ2+ theo tổng quan; nhóm 21/12 đã confirm LiveKit + liên xã | ⚠ Q-EL-28 · đợt test hiện tại có gồm không · app dân ⚠ Q-EL-15 | vừa / cao nếu PO mở |
-| Nguồn chuẩn phạm vi | Danh mục đầy đủ vs file MVP đợt đầu | ⚠ Q-EL-14 chưa chốt bản nào là chuẩn duy nhất | cao nếu gen TC ngoài MVP |
+| Mobile điểm danh offline, QR dân, học online… | GĐ2+ theo tổng quan; nhóm 21/12 đã confirm LiveKit + liên xã | ✓ D-12 · đợt test hiện tại có gồm không · app dân ✓ D-30 | vừa / cao nếu PO mở |
+| Nguồn chuẩn phạm vi | Danh mục đầy đủ vs file MVP đợt đầu | ✓ D-12 chưa chốt bản nào là chuẩn duy nhất | cao nếu gen TC ngoài MVP |
 
 **Nguồn:** `Tong-quan` §3 Giai đoạn 1 · `MVP-Phan-tich-nghiep-vu.xlsx` sheet «Phân tích chức năng»
 
@@ -78,34 +78,28 @@ Phạm vi **MVP** chi tiết hơn ở `docs/MVP-Phan-tich-nghiep-vu.xlsx` (Phầ
 [Chương trình · điểm học · lớp · buổi · học viên]
         │ cán bộ TT
         ▼
-[Điểm danh từng buổi] ──buổi không tổ chức──► [Không tổ chức]
+[Điểm danh từng buổi: Có mặt / Vắng / Đi muộn / Về sớm]   D-19
         │
+        ├──► [Có mặt ≥1 buổi = 1 lượt, tính ngay]           D-17
         ▼
-[Rà soát + lượt dự kiến] ──khóa(Giám đốc)──► [Lớp đã khóa / chỉ đọc]
-        │                                      │
-        │                                      ├─ dấu «Cần kiểm tra»? ⚠ Q-EL-05
-        │                                      ▼
-        │                              [1 lượt / HV có mặt ≥1 buổi]
-        ▼
-[Nhập lượt lịch sử (TT) + dân số 15–60 (UBND xã) → lãnh đạo xã xác nhận]
-        │
+[Giáo viên kết thúc lớp] ──► [Ban giám đốc khóa; sau khóa sửa phải ghi lý do]   D-20
         ▼
 [Chỉ số 03: Δ lượt / dân số × 100 · so ngưỡng nhóm xã · đạt/chưa đạt]
 ```
 
 | Trạng thái / mốc | Ai đưa vào được | Ai thấy | Sửa được không |
 |---|---|---|---|
-| Lớp (vòng đời) | Cán bộ có quyền tạo lớp | Theo phân công | ⚠ CHƯA CÓ đủ bảng — Q-EL-04 · prototype «Chờ khóa số liệu» ⚠ Q-EL-18 (đề xuất: nháp / công bố / đang học / kết thúc / đã khóa + dấu cần kiểm tra tách riêng) |
-| Buổi đã điểm danh | Cán bộ điểm danh | Giám đốc / cán bộ lớp | ⚠ Q-EL-05 khi đã khóa |
-| Số liệu gốc đã xác nhận | Lãnh đạo UBND xã xác nhận | Phạm vi được giao | Sửa → về «Tạm tính» đến khi xác nhận lại — ⚠ Q-EL-58 (ai duyệt đính chính) |
-| Tin công khai | Người có quyền xuất bản | Người dân (sau công bố) | Luồng: nháp → gửi duyệt → công bố / từ chối — ⚠ Q-EL-06 (ai duyệt, kiêm quyền?) |
-| Sinh lượt khi khóa | Giám đốc khóa số liệu | Chỉ số 03 | ⚠ Q-EL-10 · Q-EL-33 · Q-EL-56 thời điểm ghi lượt chính thức · hệ 21/12: chỉ chương trình «Tính vào chỉ số»; BA 07/12: cứ có lớp là tính 1 lượt |
+| Lớp (vòng đời) | Cán bộ có quyền tạo lớp | Theo phân công | ✓ D-32 (Q-EL-04) · «Chờ khóa số liệu» = đã kết thúc chưa khóa ( nháp / công bố / đang học / kết thúc / đã khóa + dấu cần kiểm tra tách riêng) |
+| Buổi đã điểm danh | Cán bộ điểm danh | Giám đốc / cán bộ lớp | ✓ D-20 khi đã khóa |
+| Số liệu gốc đã xác nhận | Lãnh đạo UBND xã xác nhận | Phạm vi được giao | Sửa → về «Tạm tính» đến khi xác nhận lại — ✓ D-21 (ai duyệt đính chính) |
+| Tin công khai | Người có quyền xuất bản | Người dân (sau công bố) | Luồng: nháp → gửi duyệt → công bố / từ chối — ✓ D-33 (Q-EL-06) (ai duyệt, kiêm quyền?) |
+| Sinh lượt khi khóa | Giám đốc khóa số liệu | Chỉ số 03 | ✓ D-17 · ✓ D-17 · ✓ D-17 thời điểm ghi lượt chính thức · hệ 21/12: chỉ chương trình «Tính vào chỉ số»; BA 07/12: cứ có lớp là tính 1 lượt |
 
 **Nhánh rẽ:** buổi hủy/không tổ chức phải có trạng thái rõ trước khi khóa (BA Q2).  
-⚠ Còn buổi chưa điểm danh có được khóa không — Q-EL-40. Trạng thái điểm danh / «có mặt» — Q-EL-39.  
-**Điểm không quay lui:** lớp đã khóa → chỉ đọc (MVP); danh mục STT 23 lại cho sửa có lý do — ⚠ Q-EL-42.  
-⚠ Kết thúc lớp vs khóa số liệu — Q-EL-52. Ai nhập dân số / lượt lịch sử — Q-EL-41. Sĩ số / hết chỗ — Q-EL-48. Trùng lịch — Q-EL-49. Hồ sơ trùng — Q-EL-51.
-⚠ Confirm nhóm 21/12 đề xuất thêm tầng Khóa học chứa lớp — chưa chốt, giữ luồng Chương trình → Lớp hiện tại — Q-EL-26.
+⚠ Còn buổi chưa điểm danh có được khóa không — ✓ D-20. Trạng thái điểm danh / «có mặt» — ✓ D-19.  
+**Điểm không quay lui:** lớp đã khóa → chỉ đọc (MVP); danh mục STT 23 lại cho sửa có lý do — ✓ D-20.  
+⚠ Kết thúc lớp vs khóa số liệu — ✓ D-20. Ai nhập dân số / lượt lịch sử — ✓ D-21. Sĩ số / hết chỗ — ✓ D-25. Trùng lịch — ✓ D-26. Hồ sơ trùng — ✓ D-27.
+⚠ Confirm nhóm 21/12 đề xuất thêm tầng Khóa học chứa lớp — chưa chốt, giữ luồng Chương trình → Lớp hiện tại — ✓ D-16.
 
 **Nguồn:** `Tong-quan` «Luồng nghiệp vụ của bản đầu tiên» · MVP sheet «Câu hỏi về nghiệp vụ» Q2–Q4, Q14
 
@@ -116,8 +110,8 @@ Phạm vi **MVP** chi tiết hơn ở `docs/MVP-Phan-tich-nghiep-vu.xlsx` (Phầ
 ```
 
 Ngưỡng tối thiểu theo nhóm xã 1 / 2 / 3: **5% / 3% / 2%** (tỉnh có thể cao hơn).  
-⚠ Ngưỡng cứng trong code hay danh mục cấu hình — Q-EL-13. KPI «LỚP ĐANG MỞ … Kết hợp/trực tuyến 25%» trên list lớp — ⚠ Q-EL-20.  
-⚠ Đơn vị «một lượt» khi HV học nhiều lớp / ngoài 15–60 / HV xã khác — Q-EL-43. Thiếu dân số, dân số 0, năm trước trống, % âm — Q-EL-50. Năm học của lớp vắt kỳ — Q-EL-44. Đính chính số đã xác nhận — Q-EL-58. Minh chứng / granularity nhập lượt lịch sử — Q-EL-59.  
+⚠ Ngưỡng cứng trong code hay danh mục cấu hình — ✓ D-21. KPI «LỚP ĐANG MỞ … Kết hợp/trực tuyến 25%» trên list lớp — ✓ D-21.  
+⚠ Đơn vị «một lượt» khi HV học nhiều lớp / ngoài 15–60 / HV xã khác — ✓ D-18. Thiếu dân số, dân số 0, năm trước trống, % âm — ✓ D-21. Năm học của lớp vắt kỳ — ✓ D-33 (Q-EL-44). Đính chính số đã xác nhận — ✓ D-21. Minh chứng / granularity nhập lượt lịch sử — ✓ D-21.  
 Xã đạt tiêu chí TT học tập số khi đạt **≥4/6 chỉ số** và **bắt buộc đạt chỉ số 3**.  
 MVP chỉ **hiển thị đầy đủ chỉ số 3**; các chỉ số 1–2, 4–6 theo lộ trình GĐ sau.
 
@@ -131,8 +125,8 @@ MVP chỉ **hiển thị đầy đủ chỉ số 3**; các chỉ số 1–2, 4�
                          └──từ chối──► sửa / gửi lại
 ```
 
-⚠ CHƯA CÓ — Q-EL-06 · ai duyệt; một người có vừa soạn vừa duyệt không; gỡ về đâu.  
-⚠ Công bố lớp / lớp đã khóa còn hiện portal — Q-EL-47.
+✓ D-33 (Q-EL-06) · Ban giám đốc duyệt; đủ quyền được tự duyệt; gỡ → «Đã gỡ».  
+⚠ Công bố lớp / lớp đã khóa còn hiện portal — ✓ D-24.
 
 **Nguồn:** MVP Q14 + dòng web công khai STT 90–91
 
@@ -144,14 +138,16 @@ Nguồn: D-09 · confirm nhóm điểm 6 và 8 · `docs/NGHIEP-VU-CONFIRM-202612
 ```
 Tỉnh
 ├── Sở GD&ĐT
-│   └── Trung tâm          ← TT là con Sở; 1 xã = 1 TT (còn Q-EL-38)
+│   └── Trung tâm          ← TT là con Sở; 1 xã = 1 TT công lập (✓ D-32)
 │       └── Thôn/bản/TDP   ← D-09: 1 thôn = 1 điểm học
 └── UBND xã  —— liên kết Trung tâm cùng xã     (ảnh gốc; nhóm chưa nói lại)
 ```
 
-⚠ Danh mục STT 5 vẫn quản lý «Trung tâm chính và các điểm học». Portal còn lọc «Điểm học tập trung tâm». → Q-EL-32.  
-⚠ Vị trí UBND xã trên cây — Q-EL-36. Cây tenant Sở 21/12 chỉ thấy Phường Đông Kinh · Trung tâm — Q-EL-34.  
-⚠ «1 xã = 1 Trung tâm» vs MVP Q10 «không để 1 Trung tâm chỉ thuộc 1 tỉnh» — Q-EL-38.
+⚠ Danh mục STT 5 vẫn quản lý «Trung tâm chính và các điểm học». Portal còn lọc «Điểm học tập trung tâm». → ✓ D-15.  
+⚠ Vị trí UBND xã trên cây — ✓ D-15. Cây tenant Sở 21/12 chỉ thấy Phường Đông Kinh · Trung tâm — ✓ D-13.  
+⚠ «1 xã = 1 Trung tâm» vs MVP Q10 «không để 1 Trung tâm chỉ thuộc 1 tỉnh» — ✓ D-32 (Q-EL-38): mỗi xã một TT công lập, được dạy cho nhiều xã.
+
+> **TT 105/2026/TT-BGDĐT** (quy chế Trung tâm học tập cộng đồng, hiệu lực 15/01/2027): UBND xã trực tiếp quản lý Trung tâm công lập; Giám đốc là lãnh đạo xã hoặc phòng VH-XH kiêm nhiệm; thêm vị trí Điều phối viên (Q-EL-158).
 
 ### 4.5 Học trực tuyến LiveKit (confirm nhóm 21/12 — STT 96/26)
 
@@ -162,7 +158,7 @@ Nguồn: confirm nhóm điểm 1 · danh mục STT 26/96 · tổng quan xếp G�
         ▼
 [HV bấm «Vào lớp trực tuyến» trên lịch  hoặc  mở đường dẫn được gửi]
         ▼
-[ABP kiểm quyền HV + đã ghi danh + đúng giờ buổi] ──fail──► ⚠ thông báo / chặn thế nào? Q-EL-27
+[ABP kiểm quyền HV + đã ghi danh + đúng giờ buổi] ──fail──► ⚠ thông báo / chặn thế nào? ✓ D-28
         ▼ pass
 [Cấp token LiveKit]
         ▼
@@ -171,7 +167,7 @@ Nguồn: confirm nhóm điểm 1 · danh mục STT 26/96 · tổng quan xếp G�
 [Điểm danh / lượt?]  ⚠ STT 26 nói tự ghi thời gian tham dự — confirm nhóm chưa nói
 ```
 
-⚠ Đợt test có gồm LiveKit không — Q-EL-28. Share màn hình / bảng trắng / chế độ yếu có còn không — Q-EL-27. Nguồn «có mặt» online/kết hợp/liên xã — Q-EL-53.
+⚠ Đợt test có gồm LiveKit không — ✓ D-12. Share màn hình / bảng trắng / chế độ yếu có còn không — ✓ D-28. Nguồn «có mặt» online/kết hợp/liên xã — ✓ D-19.
 
 ### 4.6 Lớp trực tuyến liên xã — ba UC (confirm nhóm 21/12)
 
@@ -179,23 +175,19 @@ Lượt ghi về **đúng xã, thôn của học viên**. Chi tiết + lệch ST
 
 | UC | Ai | STT danh mục | Việc chính | ⚠ |
 |---|---|---|---|---|
-| Sở | Cán bộ Sở / GV cấp tỉnh | 73 (web) · 136 (mobile) | GV tỉnh giảng nhiều xã; điểm thôn nhiều xã; phát một chiều khi nhiều điểm | Ngưỡng «số điểm lớn» chưa có — Q-EL-35 |
-| Trung tâm | BGĐ / cán bộ TT được phân công giảng | 29 · 125 | TT và điểm học của xã tham gia; giảng nhiều xã một buổi | Hệ 21/12: menu TT báo dành cho cán bộ Sở — Q-EL-31 |
+| Sở | Cán bộ Sở / GV cấp tỉnh | 73 (web) · 136 (mobile) | GV tỉnh giảng nhiều xã; điểm thôn nhiều xã; phát một chiều khi nhiều điểm | Ngưỡng «số điểm lớn» chỉ ghi số đo — ✓ D-31 |
+| Trung tâm | BGĐ / cán bộ TT được phân công giảng | 29 · 125 | TT và điểm học của xã tham gia; giảng nhiều xã một buổi | Hệ 21/12: menu TT báo dành cho cán bộ Sở — Q-EL-37 |
 | Thôn | Cán bộ thôn | 83 web · 148 mobile | Kết nối điểm thôn vào lớp liên xã; điểm danh tại chỗ | D-10: bỏ số 146 (nhầm) |
 
 ### 4.7 Tài khoản người dân (confirm nhóm 21/12)
 
 ```
-[Dân đăng ký TK tại Trung tâm hoặc tại thôn]
+[Dân tự tạo TK] ──► [OTP SĐT; môi trường test bypass — D-11] ──► [Dùng được ngay, không cần duyệt — D-22]
         ▼
-[OTP SĐT] ──môi trường test: chưa có OTP thì bypass (D-11)──► bản giao: OTP bật thì expected mã sai/hết hạn ⚠ Q-EL-30
-        ▼
-[Chờ cán bộ xác nhận] ──xác nhận──► [Được dùng / ghi danh lớp]
-        └── từ chối ──► ⚠ Q-EL-29
+[Tự đăng ký khóa / lớp, hoặc cán bộ xã, thôn đăng ký hộ] ──hết chỗ──► [Danh sách chờ — D-25]
 ```
 
-Hệ 21/12 khớp phần «xác nhận mới ghi danh»: menu «Hồ sơ tự đăng ký». Catalog STT 87 = GĐ2. MVP dân xem công khai không cần TK.  
-⚠ Dân tự đăng ký **lớp** hay chỉ đăng ký **tài khoản** — Q-EL-19. OTP / VNeID — Q-EL-16.
+✓ D-29: quy tắc OTP theo NIST; số giây gửi lại chỉ ghi số đo.
 
 ---
 
@@ -211,10 +203,10 @@ Hệ 21/12 khớp phần «xác nhận mới ghi danh»: menu «Hồ sơ tự đ
 | Phân công | Phạm vi tỉnh/xã/TT/lớp được truy cập | Vai trò (thao tác) |
 | Tenant / vùng (PA3) | Vùng dữ liệu trong tỉnh khi khởi tạo | «Một tỉnh = một DB» |
 | Chương trình / chủ đề | Danh mục GDTX (STT 7); hệ 21/12 vẫn menu «Chương trình, chủ đề» | Khóa học trên portal |
-| Chương trình học | Confirm nhóm: chương trình diễn ra mỗi năm — ⚠ Q-EL-26 chưa thấy trên UI | Chương trình danh mục |
-| Khóa học | Portal = từng lớp mở đăng ký; nhóm: khóa trong một khoảng thời gian, chứa lớp — ⚠ Q-EL-26 | Lớp học / chương trình |
+| Chương trình học | Confirm nhóm: chương trình diễn ra mỗi năm — ✓ D-16 chưa thấy trên UI | Chương trình danh mục |
+| Khóa học | Portal = từng lớp mở đăng ký; nhóm: khóa trong một khoảng thời gian, chứa lớp — ✓ D-16 | Lớp học / chương trình |
 | Lớp học | Đơn vị tổ chức + điểm danh + khóa số liệu (tài liệu + hệ) | Khóa học |
-| Thôn / điểm học | D-09: 1 thôn = 1 điểm học; ảnh trên đĩa còn tách cấp (ảnh sai) | Điểm học tập trung tâm trên portal — ⚠ Q-EL-32 |
+| Thôn / điểm học | D-09: 1 thôn = 1 điểm học; ảnh trên đĩa còn tách cấp (ảnh sai) | Điểm học tập trung tâm trên portal — ✓ D-15 |
 | LiveKit | Phòng học trực tuyến team đang dùng | Zoom / tự xây |
 
 ---
@@ -223,17 +215,17 @@ Hệ 21/12 khớp phần «xác nhận mới ghi danh»: menu «Hồ sơ tự đ
 
 | | |
 |---|---|
-| **Trạng thái** | Có hệ thử — smoke chỉ đọc 2026-12-21. Cấp môi trường (dev/stag/uat) ⚠ Q-EL-02 |
+| **Trạng thái** | Có hệ thử — smoke chỉ đọc 2026-12-21. Cấp môi trường (dev/stag/uat) ✓ D-13 |
 | **BASE_URL Sở** | Nghiệp vụ `https://elearning-so-gddt.ddns.net/` · portal `https://elearning-portal-so-gddt.ddns.net/` |
 | **BASE_URL Đông Kinh** | Nghiệp vụ `https://elearning-dongkinh.ddns.net/` · portal `https://elearning-portal-dongkinh.ddns.net/` |
 | **SSO** | `https://authserver-qctech.ddns.net/` · tenant SSO quan sát `elearningcenter_langson` |
-| **Hệ khác cùng tồn tại** | 2 tenant × (host nghiệp vụ + host portal). Cùng host nghiệp vụ có 3 cổng: `/gioi-thieu` · `/admin` · `/organization`. ⚠ Q-EL-03 · Q-EL-17 |
+| **Hệ khác cùng tồn tại** | 2 tenant × (host nghiệp vụ + host portal). Cùng host nghiệp vụ có 3 cổng: `/gioi-thieu` · `/admin` · `/organization`. ✓ D-13 · ✓ D-13 |
 | Tài khoản | `account.md` (gitignore) — 2 alias `admin_so_gddt` / `admin_dongkinh`. Thiếu vai trò khác — Q-EL-01 · `admin_dongkinh` không tải nhiều list MVP — ⚠ Q-EL-37 |
-| **Được mutate dữ liệu** | ⚠ CHƯA CÓ — Q-EL-07 · hỏi khi có hệ (doc: MVP dùng dữ liệu mẫu) |
-| **Có dữ liệu thật của người dùng** | ⚠ CHƯA CÓ — Q-EL-08 · hỏi khi có hệ |
-| **Tên đơn vị / số liệu portal** | Portal Đông Kinh title vs header ⚠ Q-EL-21 · portal Sở 128 TT / 42 xã đạt vs dashboard 0/0 ⚠ Q-EL-22 |
-| **App mobile dân** | ⚠ Q-EL-15 — thuộc đợt đầu hay không |
-| **Cây tenant trên hệ** | ⚠ Q-EL-34 — UBND xã / thôn trên tenant Sở |
+| **Được mutate dữ liệu** | ⚠ CHƯA CÓ — ✓ D-13 · hỏi khi có hệ (doc: MVP dùng dữ liệu mẫu) |
+| **Có dữ liệu thật của người dùng** | ⚠ CHƯA CÓ — ✓ D-13 · hỏi khi có hệ |
+| **Tên đơn vị / số liệu portal** | Portal Đông Kinh title vs header ✓ D-14 · portal Sở 128 TT / 42 xã đạt vs dashboard 0/0 ✓ D-14 |
+| **App mobile dân** | ✓ D-30 — thuộc phạm vi, chờ bản dựng |
+| **Cây tenant trên hệ** | ✓ D-13 — UBND xã / thôn trên tenant Sở |
 
 > ⚠ Có nhiều host cùng chạy. Chạy nhầm tenant/cổng **không** làm script chết — báo cáo hợp lý và sai (`E-02`).
 > Smoke 2026-12-21: `results/env-probe-20261221/ENV-SMOKE.md`.
@@ -263,7 +255,7 @@ Hiện **không có**. Mọi dữ liệu tạo trong lúc test phải dọn ngay
 | `docs/PHAN-TICH-SPEC-THIEU-RULE-LUONG-20261221.md` | spec còn thiếu rule, luồng, vai trò — nếu A / nếu B chưa viết |
 | `docs/legal_refs/TT-42-2026-TT-BGDDT.pdf` | Thông tư 42/2026/TT-BGDĐT (assert pháp lý phải trích từ đây, không từ trí nhớ) |
 | `docs/_extract/` | bản text rút từ docx/xlsx — chỉ hỗ trợ đọc nhanh, **không** thay file gốc |
-| `pending/Cau-hoi-BA-Dev-confirm.xlsx` | **file duy nhất** hỏi BA/Dev — mỗi câu có cột đề xuất / hỏi ngược; điền xong mới gen TC |
+| `pending/Cau-hoi-BA-Dev-confirm.xlsx` | **file duy nhất** hỏi BA/Dev — sheet «Hỏi BA», «Hỏi Dev - môi trường» là câu còn mở (điền cột «Trả lời»); sheet «Đã trả lời…» là câu đã confirm; bản cũ ở `docs/_archive/cau-hoi-20261223/` |
 
 ---
 
@@ -281,15 +273,14 @@ Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá
 
 ```bash
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
-# rồi mới testproject.yml / automation — chờ Q-EL-07/08 + QA duyệt phạm vi
+# rồi mới testproject.yml / automation — chờ ✓ D-13/08 + QA duyệt phạm vi
 ```
 
 ---
 
 ## 11. Ràng buộc riêng
 
-- **Giai đoạn hiện tại:** đã có môi trường; **không gen test case** cho đến khi BA/Dev điền
-  `pending/Cau-hoi-BA-Dev-confirm.xlsx` và chốt Q-EL-07/08 + phạm vi. Ưu tiên đối chiếu
+- **Giai đoạn hiện tại:** viết testcase theo blueprint đã duyệt (D-12…D-28). Ưu tiên đối chiếu
   hệ thật với `docs/` + `pending/`. Đã chốt D-09 · D-10 · D-11; các lệch còn lại nằm trong file Excel duy nhất.
 - **Assert pháp lý / chỉ số / ngưỡng:** chỉ trích `docs/legal_refs/TT-42-2026-TT-BGDDT.pdf` hoặc câu
   đã chốt trong `decisions.md` — không lấy từ trí nhớ (`K-01`).
