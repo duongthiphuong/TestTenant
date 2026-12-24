@@ -95,6 +95,7 @@ Q-SA-06.
         │                                         └──cảnh báo──► [Thông báo]
         ▼
 [Đăng ký định danh trên TB: khuôn mặt / vân tay / thẻ]
+        │  ⚠ PIN 1001 máy 8465561899 trường hthvietteltest — Q-SA-24
         │ đồng bộ ↔ PM quản lý trường (? chi tiết — Q-SA-06)
         ▼
 [Thiết bị gửi dữ liệu điểm danh (push/pull/realtime)]

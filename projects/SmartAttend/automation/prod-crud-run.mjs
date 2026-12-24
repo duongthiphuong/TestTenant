@@ -34,7 +34,7 @@ const fill = (v) => h.modal().locator('#name').fill(v);
 const CFG = {
   KV: { path: '/thiet-lap/khu-vuc', add: 'Thêm khu vực', fill: async (n) => fill(n) },
   NH: { path: '/khai-bao/danh-muc', tab: 'Năm học', add: 'Thêm năm học', fill: async (n) => { await fill(n); await h.range('01/09/2090', '31/05/2091'); } },
-  CA: { path: '/thiet-lap/ca', add: 'Thêm mới', fill: async (n, t = ['02:00', '02:30', '02:10']) => { await fill(n); await h.time('startTime', t[0]); await h.time('endTime', t[1]); if (await h.modal().locator('#lateFrom').isVisible().catch(() => false)) await h.time('lateFrom', t[2]); } },
+  CA: { path: '/thiet-lap/ca', add: 'Thêm mới', fill: async (n, t = ['02:00:00', '02:30:00', '02:10:00']) => { await fill(n); await h.time('startTime', t[0]); await h.time('endTime', t[1]); if (await h.modal().locator('#lateFrom').isVisible().catch(() => false)) await h.time('lateFrom', t[2]); } },
   LH: { path: '/thiet-lap/lich-hoc', add: 'Thêm ngày nghỉ', fill: async (n) => { await fill(n); await h.range('10/06/2091', '11/06/2091'); } },
   HS: { path: '/khai-bao/khuon-mat', add: 'Thêm mới', nameId: 'fullName', fill: async (n) => { await h.modal().locator('#fullName').fill(n); await h.select('classRoomId', '10A'); } },
   NP: {
@@ -106,6 +106,7 @@ async function editCase(id, cfg, k) {
   const name = uniq(k);
   await create(cfg, name);
   if (!(await exists(cfg, name))) { await shot(id); return BLOCKED('DATA', 'Không tạo được bản ghi tiền đề'); }
+  if (!(await h.row(name).getByRole('button', { name: /Sửa/ }).count())) { await shot(id); return res('NOT_TEST', 'Hàng không có nút Sửa'); }
   await h.row(name).getByRole('button', { name: /Sửa/ }).first().click(); await h.settle();
   const edited = `${name}-S`;
   await h.modal().locator(`#${cfg.nameId || 'name'}`).fill(edited);
@@ -219,7 +220,7 @@ const RUN = {
   SATUI_046: (i) => addCase(i, CFG.KV, 'KV'), SATUI_047: (i) => negCase(i, CFG.KV), SATUI_048: (i) => editCase(i, CFG.KV, 'KV'), SATUI_049: (i) => delCase(i, CFG.KV, 'KV'),
   SATUI_130: (i) => addCase(i, CFG.NH, 'NH'), SATUI_131: (i) => negCase(i, CFG.NH), SATUI_132: (i) => editCase(i, CFG.NH, 'NH'), SATUI_133: (i) => delCase(i, CFG.NH, 'NH'),
   SATUI_145: (i) => addCase(i, CFG.CA, 'CA'), SATUI_146: (i) => negCase(i, CFG.CA), SATUI_147: (i) => editCase(i, CFG.CA, 'CA'), SATUI_148: (i) => delCase(i, CFG.CA, 'CA'),
-  SATUI_152: async (i) => { const n = uniq('CA'); const msg = await create(CFG.CA, n, ['02:30', '02:00', '02:40']); const saved = await exists(CFG.CA, n); await shot(i); return check(!saved, `Kết thúc 02:00 < Bắt đầu 02:30 → đã lưu=${saved} (D-05 yêu cầu chặn); thông báo: ${msg}`); },
+  SATUI_152: async (i) => { const n = uniq('CA'); const msg = await create(CFG.CA, n, ['02:30:00', '02:00:00', '02:40:00']); const saved = await exists(CFG.CA, n); await shot(i); return check(!saved, `Kết thúc 02:00 < Bắt đầu 02:30 → đã lưu=${saved} (D-05 yêu cầu chặn); thông báo: ${msg}`); },
   SATUI_156: (i) => addCase(i, CFG.LH, 'LH'), SATUI_157: (i) => negCase(i, CFG.LH), SATUI_158: (i) => editCase(i, CFG.LH, 'LH'), SATUI_159: (i) => delCase(i, CFG.LH, 'LH'),
   SATUI_062: (i) => addCase(i, CFG.HS, 'HS'), SATUI_063: (i) => negCase(i, CFG.HS), SATUI_064: (i) => editCase(i, CFG.HS, 'HS'), SATUI_065: (i) => delCase(i, CFG.HS, 'HS'),
   SATUI_080: leaveCase, SATUI_081: (i) => negCase(i, CFG.NP), SATUI_082: leaveCase, SATUI_083: leaveCase, SATUI_221: leaveCase, SATUI_223: leaveCase,
@@ -248,8 +249,8 @@ const RUN = {
   SATUI_231: (i) => hasCols(i, '/giam-sat/truc-tiep', ['Có mặt', 'Vắng', 'Có phép', 'Ngoài khu vực']),
   SATUI_233: (i) => view(i, '/giam-sat/truc-tiep', async () => { const rs = await h.rows().evaluateAll((els) => els.map((r) => [...r.cells].map((c) => c.innerText.trim()))); if (!rs.length) return BLOCKED('DATA', 'Không có dòng lớp để kiểm bất biến'); return check(rs.every((c) => parseInt(c[1], 10) >= parseInt(c[2], 10)), `(sĩ số, có mặt)=${rs.map((c) => `(${c[1]},${c[2]})`).join(' ')}`); }),
   SATUI_190: (i) => view(i, '/giam-sat/canh-bao-webhook', async () => { const u = await page.getByPlaceholder(/https/).count(); const b = await page.getByRole('button', { name: /^Lưu$/ }).count(); return check(u > 0 && b > 0, `ô URL=${u}, nút Lưu=${b} (không lưu)`); }),
-  SATUI_252: (i) => view(i, '/dashboard', async () => { await page.getByText('GIÁM SÁT', { exact: true }).click(); await page.locator('a[href$="canh-bao-webhook"]').click(); await h.settle(); return check(/canh-bao-webhook/.test(page.url()), `→ ${page.url().replace(T, '')}`); }),
-  SATUI_210: (i) => view(i, '/dashboard', async () => { await page.getByText('KẾT NỐI VÀ ĐỒNG BỘ', { exact: true }).click(); await page.locator('a[href$="giam-sat-nhap-lieu"]').click(); await h.settle(); return check(/giam-sat-nhap-lieu/.test(page.url()), `→ ${page.url().replace(T, '')}`); }),
+  SATUI_252: (i) => view(i, '/dashboard', async () => { await page.locator('aside, .ant-layout-sider, nav').first().getByText(/^\s*giám sát\s*$/i).first().click(); await page.waitForTimeout(800); await page.locator('aside, .ant-layout-sider, nav').first().getByText(/cảnh báo/i).first().click(); await h.settle(); return check(/canh-bao-webhook/.test(page.url()), `→ ${page.url().replace(T, '')}`); }),
+  SATUI_210: (i) => view(i, '/dashboard', async () => { await page.locator('aside, .ant-layout-sider, nav').first().getByText(/^\s*kết nối và đồng bộ\s*$/i).first().click(); await page.waitForTimeout(800); await page.locator('aside, .ant-layout-sider, nav').first().getByText(/nhập dữ liệu|nhập liệu/i).first().click(); await h.settle(); return check(/giam-sat-nhap-lieu/.test(page.url()), `→ ${page.url().replace(T, '')}`); }),
   SATUI_246: (i) => view(i, '/thiet-lap/thiet-bi', async () => { await page.getByRole('button', { name: /Chi tiết/ }).first().click(); await h.settle(); const b = await text(page); return check(/Serial/i.test(b) && /Trường/.test(b) && /Khuôn mặt/i.test(b), 'mở chi tiết: thấy Serial / Trường / Khuôn mặt'); }),
 };
 

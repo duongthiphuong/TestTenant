@@ -203,6 +203,14 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
+### Q-SA-24 · PIN 1001 trên máy trường hthvietteltest gắn hồ sơ học sinh nào?
+- **Phát sinh:** Lượt phương thức 24/12/2026 — máy 8465561899 có PIN 1001 (mặt, ngón 0, mật khẩu), danh sách 81 HS không có PIN này; lịch sử 24/12 vẫn hiện mã `HS61840204`; lượt ngày tương lai PIN 1001 máy đẩy + ADMS 200 nhưng lịch sử trống
+- **Điền vào:** `README.md` luồng đăng ký định danh trên TB · `results/QUESTIONS-HTH.md` Q6
+- **Ảnh hưởng:** case vân tay / mật khẩu trên bộ dữ liệu sẵn có trường này
+- **Cần ai trả lời:** QA / Dev
+
+---
+
 ### Q-UI-01 · Copy thông báo lỗi validation / Quên MK / format URL webhook / khoảng ngày báo cáo
 - **Phát sinh:** Jordan SATUI · expected PENDING trên nhiều màn
 - **Điền vào:** expected các case SATUI validation

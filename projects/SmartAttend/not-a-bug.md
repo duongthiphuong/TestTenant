@@ -36,3 +36,25 @@ FAIL đã phân loại **không phải lỗi sản phẩm**, kèm lý do (`K-03`
 - **Nhãn:** Testcase Issue
 - **Lý do:** Bản ghi tạo qua import luôn mặc định Hoạt động, không cần cột Trạng thái. Không bắt bug.
 - **Case:** `SATIMP_03` (chuyển Passed), `SATIMP_09` (vẫn Failed vì lỗi khác — #9406)
+
+## NAB-SA-06 · SATUI_001 landing không thấy nút VNeID
+- **Chốt:** 2026-12-24 · QA (Phuong)
+- **Triệu chứng:** Lượt prod 23/12 runner không thấy «Đăng nhập VNeID» trên trang chủ.
+- **Nhãn:** không phải bug
+- **Lý do:** QA xác nhận trên giao diện có nút VNeID. Không log.
+- **Case:** `SATUI_001`
+
+## NAB-SA-07 · SATUI_029 file xuất Trường học không có cột Cập nhật
+- **Chốt:** 2026-12-24 · QA (Phuong)
+- **Triệu chứng:** Lưới Trường học có cột Cập nhật; file Xuất Excel không có cột này.
+- **Nhãn:** không phải bug
+- **Lý do:** QA: Cập nhật là thời gian cập nhật, không cần đưa vào file export. Không log. Phần Trường học thiếu Cập nhật trên #9411 cần QA xem lại với Dev nếu ticket vẫn đang mở.
+- **Case:** `SATUI_029`
+
+## NAB-SA-08 · Ma trận M02–M04 / Q07–Q09 không phải lỗi: first-in last-out bỏ lượt ngoài ca
+- **Chốt:** 2026-12-24 · QA (Phuong) — nhắc rule first-in last-out đã áp 21/12 (`D-14`)
+- **Triệu chứng:** Lượt `matrix-hth-2026-12-24T07-45-39` ghi FAIL vì file test mong Ra = Về sớm / Đúng giờ. Thực tế: lượt ngoài ca giữ nhãn Ngoài ca; lần đầu trong ca gắn Đúng giờ hoặc Muộn.
+- **Nhãn:** Testcase Issue
+- **Lý do:** Expected file `docs/test_cham_cong_buoi_sang.md` (giả định 3: mỗi lượt vào/ra có trạng thái riêng) lệch rule QA đã chốt. Thực tế khớp D-14. Không log bug.
+- **Case:** `M02`, `M03`, `M04`, `Q07`, `Q08`, `Q09`
+- **Nguồn:** `results/BANG-CHAM-CONG-2026-12-21.md` · `results/matrix-hth-2026-12-24T07-45-39/`

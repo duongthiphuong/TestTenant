@@ -536,3 +536,75 @@ Kiểm lần cuối: **2026-12-22** · Nguồn: `manual` · ADO: Portal / Portal
 **ADO:** #9426 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9426
 
 ---
+
+### L-34 · [Điểm danh thông minh][Lịch sử điểm danh] File xuất thiếu cột Phương thức so với danh sách — **Thấp (mức 4)**
+
+**Luật:** D-11
+
+**Môi trường:** prod `https://diemdanhqc.langson.edu.vn/sgddtlangson` · đối chiếu UAT `https://i-attendance.ddns.net/sgddtlangson` · v1.1.2.2 · 23–24/12/2026
+
+**Tái hiện:** Báo cáo → Lịch sử điểm danh → đọc cột danh sách → Xuất báo cáo → mở file
+
+**Mong đợi:** File xuất có đủ cột dữ liệu trên danh sách, kể cả Phương thức
+
+**Thực tế:** Danh sách có Phương thức. File không có Phương thức; file có cột Đồng bộ mà danh sách không hiện. UAT 24/12 cùng lệch.
+
+**Case:** `SATUI_236` · **Chạy lại:** `manual`
+
+**ADO:** #9436 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9436
+
+---
+
+### L-35 · [Điểm danh thông minh][Hoạt động thiết bị] File xuất thiếu cột so với danh sách — **Thấp (mức 4)**
+
+**Luật:** D-11
+
+**Môi trường:** prod + UAT · v1.1.2.2 · 23–24/12/2026
+
+**Tái hiện:** Báo cáo → Hoạt động thiết bị → Xuất báo cáo → đối chiếu cột sheet đầu với danh sách
+
+**Mong đợi:** File xuất có đủ cột dữ liệu trên danh sách
+
+**Thực tế:** Sheet đầu chỉ có Thiết bị, Serial, Đổi trạng thái, Lệnh, Lượt điểm danh. Thiếu Trường, Kết nối hiện tại, Kết nối gần nhất, Mất kết nối, Lượt gần nhất. UAT 24/12 cùng lệch.
+
+**Case:** `SATUI_240` · **Chạy lại:** `manual`
+
+**ADO:** #9437 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9437
+
+---
+
+### L-36 · [Điểm danh thông minh][Nghỉ phép, bỏ tiết] Danh sách không có cột Buổi, đang ghi Phạm vi — **Thấp (mức 4)**
+
+**Luật:** —
+
+**Môi trường:** prod + UAT · v1.1.2.2 · 23–24/12/2026
+
+**Tái hiện:** Học sinh → Nghỉ phép, bỏ tiết → đọc tiêu đề cột danh sách
+
+**Mong đợi:** Danh sách có cột Buổi
+
+**Thực tế:** Cột: Mã, Họ tên, Lớp, Từ ngày, Đến ngày, Phạm vi, Lý do. Không có cột Buổi. SATUI_078 và SATUI_222 cùng một điểm. UAT 24/12 cùng bộ cột.
+
+**Case:** `SATUI_078, SATUI_222` · **Chạy lại:** `manual`
+
+**ADO:** #9438 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9438
+
+---
+
+### L-37 · [Điểm danh thông minh][Năm học, khối, lớp] Danh sách Năm học không có cột Đang dùng — **Thấp (mức 4)**
+
+**Luật:** —
+
+**Môi trường:** prod + UAT · v1.1.2.2 · 23–24/12/2026
+
+**Tái hiện:** Danh mục nhà trường → Năm học, khối, lớp → tab Năm học → đọc tiêu đề cột
+
+**Mong đợi:** Danh sách Năm học có cột Đang dùng
+
+**Thực tế:** Chỉ có Tên, Từ, Đến. Không có cột Đang dùng. UAT 24/12 cùng thiếu.
+
+**Case:** `SATUI_128` · **Chạy lại:** `manual`
+
+**ADO:** #9439 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9439
+
+---

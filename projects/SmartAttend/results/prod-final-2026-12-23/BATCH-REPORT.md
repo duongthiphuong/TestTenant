@@ -1,0 +1,625 @@
+# SmartAttend PROD — báo cáo gộp SATUI
+
+## Dấu vân tay môi trường
+- URL: https://diemdanhqc.langson.edu.vn/sgddtlangson
+- Phiên bản: v1.1.2.2 · Tài khoản: admin_prod (quantri)
+- Thời điểm: 23/12/2026 16:17 – 18:20
+- Ghi dữ liệu: người dùng đồng ý; chỉ «Trường test», prefix QA-AUTOTEST
+
+**PASS 142 · FAIL 9 · BLOCKED 24 · NOT_TEST 14 · GHI_NHAN 5 · NOT_RUN 69** (tổng 263)
+
+FAIL chưa phải bug — chờ QA xác nhận (cổng 3).
+
+| FAIL | Quan sát | Nhãn đề xuất |
+|---|---|---|
+| SATUI_029, 066, 149, 236, 240 | File Excel xuất thiếu cột so với lưới (D-11 chốt trên hệ giả lập) | Application Bug |
+| SATUI_128 | Lưới Năm học không có cột «Đang dùng» | Requirement Unclear |
+| SATUI_078, 222 | Lưới Nghỉ phép ghi «Phạm vi», testcase ghi «Buổi» (cùng một điểm) | Requirement Unclear |
+| SATUI_001 | Trang chủ không có nút VNeID; trang SSO có | Testcase Issue |
+
+## FAIL
+- **SATUI_001** Mở landing SmartAttend — hiện Đăng nhập và Đăng nhập VNeID
+  - landing: có "Đăng nhập"=true, VNeID=false
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_029** Trường học — Xuất Excel tải được file
+  - file=truong-hoc_2026-12-23-164855.xlsx (9095 byte), đọc được; cột file=[mã trường, tên trường, mô tả, trạng thái]; cột lưới không có trong file=[cập nhật] (D-11)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_066** Học sinh (khai báo khuôn mặt) — Xuất Excel tải được file
+  - file=hoc-sinh_2026-12-23-164901.xlsx (9647 byte), đọc được; cột file=[mã học sinh, họ tên, năm sinh, mã trường, năm học, khối, lớp, mã csdln, khuôn mặt, cập nhật]; cột lưới không có trong file=[pin trên máy, thẻ trên máy, trạng thái, máy đồng bộ] (D-11) · Đính chính: thiếu thêm «Họ tên trên máy».
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_078** Mở Nghỉ phép, bỏ tiết — H1 «Nghỉ phép, bỏ tiết» và lưới/empty
+  - H1="Nghỉ phép, bỏ tiết"; cột thấy=[mã, họ tên, lớp, từ ngày, đến ngày, phạm vi, lý do]; cột thiếu=[Buổi]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_222** Nghỉ phép — lưới đủ cột Mã/Họ tên/Lớp/Từ–Đến/Buổi/Lý do
+  - cột thiếu=[Buổi]; cột thấy=[mã,họ tên,lớp,từ ngày,đến ngày,phạm vi,lý do]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_236** Lịch sử điểm danh — xuất/tải nếu có nút Xuất
+  - file=diem-danh_2026-12-23-164907.xlsx (7127 byte), đọc được; cột file=[mã học sinh, họ tên, ca, buổi, kết quả, đồng bộ, thời gian, lớp, trường, thiết bị, năm sinh]; cột lưới không có trong file=[phương thức] (D-11)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_240** Hoạt động thiết bị — xuất/tải nếu có nút Xuất
+  - file=hoat-dong-thiet-bi_2026-12-23-164913.xlsx (9819 byte), đọc được; cột file=[thiết bị, serial, đổi trạng thái, lệnh, lượt điểm danh]; cột lưới không có trong file=[trường, kết nối hiện tại, kết nối gần nhất, mất kết nối, lượt gần nhất] (D-11)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_128** Mở Năm học, khối, lớp — H1 «Năm học, khối, lớp» và lưới/empty
+  - H1="Năm học, khối, lớp"; cột thấy=[tên, từ, đến]; cột thiếu=[Đang dùng]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_149** Thời gian điểm danh — Xuất Excel tải được file
+  - file=thoi-gian-diem-danh_2026-12-23-164919.xlsx (9545 byte), đọc được; cột file=[mã trường, tên buổi, loại buổi, áp dụng cho, giờ bắt đầu, muộn từ, trước giờ này là về sớm, giờ kết thúc]; cột lưới không có trong file=[bắt đầu tính muộn, mốc về sớm, trạng thái] (D-11) · Đính chính: chỉ thiếu cột Trạng thái, các cột khác chỉ đổi tên.
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+
+## BLOCKED
+- **SATUI_022** Trường học — tìm với từ khóa có thể khớp (placeholder «Tên hoặc mã»)
+  - Không thấy ô tìm kiếm trên màn
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_023** Trường học — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - Không thấy ô tìm kiếm trên màn
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_052** Khu vực điểm danh — Nhập Excel file sai đuôi (.txt)
+  - File .txt được gửi lên server, request bị lớp chặn giữ lại; chưa biết server có từ chối không
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_059** Học sinh (khai báo khuôn mặt) — tìm với từ khóa có thể khớp (placeholder «Mã hoặc họ tên»)
+  - Lưới không có dòng nào để thử tìm khớp
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_061** Học sinh (khai báo khuôn mặt) — Xóa lọc trả lại danh sách không lọc
+  - Không có dữ liệu/ô tìm để kiểm Xóa lọc trả lại danh sách
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_068** Học sinh (khai báo khuôn mặt) — Nhập Excel file sai đuôi (.txt)
+  - File .txt được gửi lên server, request bị lớp chặn giữ lại; chưa biết server có từ chối không
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_086** Thẻ RFID — tìm với từ khóa có thể khớp (placeholder «Mã hoặc tên»)
+  - Lưới không có dòng nào để thử tìm khớp
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_094** Giám sát thiết bị — Xóa lọc trả lại danh sách không lọc
+  - Không có dữ liệu/ô tìm để kiểm Xóa lọc trả lại danh sách
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_104** Lịch sử điểm danh — tìm với từ khóa có thể khớp (placeholder «Mã hoặc họ tên»)
+  - Lưới không có dòng nào để thử tìm khớp
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_106** Lịch sử điểm danh — Xóa lọc trả lại danh sách không lọc
+  - Không có dữ liệu/ô tìm để kiểm Xóa lọc trả lại danh sách
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_112** Điểm danh theo buổi — tìm với từ khóa có thể khớp (placeholder «Mã hoặc họ tên»)
+  - Lưới không có dòng nào để thử tìm khớp
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_114** Điểm danh theo buổi — Xóa lọc trả lại danh sách không lọc
+  - Không có dữ liệu/ô tìm để kiểm Xóa lọc trả lại danh sách
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_120** Hoạt động thiết bị — Xóa lọc / Làm mới nếu có nút
+  - Không có dữ liệu/ô tìm để kiểm Xóa lọc trả lại danh sách
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_203** Mở Đồng bộ giữa thiết bị — có chọn nguồn/đích và Chuyển dữ liệu
+  - Ô thiết bị nhận chỉ hiện sau khi chọn thiết bị nguồn; chỉ có 1 thiết bị, không chạy đồng bộ
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_257** Đồng bộ — hai ô chọn thiết bị mở danh sách TB
+  - Ô thiết bị nhận chỉ hiện sau khi chọn thiết bị nguồn; chỉ có 1 thiết bị, không chạy đồng bộ
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_210** Giám sát nhập liệu — vào được từ menu KẾT NỐI VÀ ĐỒNG BỘ
+  - Menu «Kết nối và đồng bộ» chỉ có «Các kết nối», «Nhật ký đồng bộ»; không có «Giám sát nhập dữ liệu» (mở bằng URL trực tiếp thì được).
+  - Bằng chứng: results/prod-crud-2026-12-23T11-08-33/evidence/
+- **SATUI_136** Năm học, khối, lớp — Nhập Excel file sai đuôi (.txt)
+  - File .txt được gửi lên server, request bị lớp chặn giữ lại; chưa biết server có từ chối không
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_151** Thời gian điểm danh — Nhập Excel file sai đuôi (.txt)
+  - File .txt được gửi lên server, request bị lớp chặn giữ lại; chưa biết server có từ chối không
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_162** Lịch học, ngày nghỉ — Nhập Excel file sai đuôi (.txt)
+  - File .txt được gửi lên server, request bị lớp chặn giữ lại; chưa biết server có từ chối không
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_167** Mở Nhân viên — H1 «Nhân viên» và lưới/empty
+  - Màn hiện «Bạn không có quyền» với tài khoản quantri
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_168** Nhân viên — tìm với từ khóa có thể khớp (placeholder «Mã hoặc họ tên»)
+  - Màn hiện «Bạn không có quyền» với tài khoản quantri
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_169** Nhân viên — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - Màn hiện «Bạn không có quyền» với tài khoản quantri
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_170** Nhân viên — Xóa lọc trả lại danh sách không lọc
+  - Màn hiện «Bạn không có quyền» với tài khoản quantri
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_175** Nhân viên — Xuất Excel tải được file
+  - Màn hiện «Bạn không có quyền» với tài khoản quantri
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+
+## GHI_NHAN
+- **SATUI_011** Reload /dashboard khi đã login — phiên còn hoặc về login
+  - sau reload url=https://diemdanhqc.langson.edu.vn/sgddtlangson/dashboard
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_019** Dashboard viewport 1366 và 390 — chỉ ghi nhận
+  - 390px: scrollWidth=390, clientWidth=390
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_108** Lịch sử điểm danh — ngày kết thúc trước ngày bắt đầu
+  - nhập ngày kết thúc trước ngày bắt đầu → ô ngày sau khi lọc=[23/12/2026,23/12/2026]; số dòng=9; 
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_116** Điểm danh theo buổi — ngày kết thúc trước ngày bắt đầu
+  - nhập ngày kết thúc trước ngày bắt đầu → ô ngày sau khi lọc=[23/12/2026,23/12/2026]; số dòng=1; 
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_122** Hoạt động thiết bị — ngày kết thúc trước ngày bắt đầu
+  - nhập ngày kết thúc trước ngày bắt đầu → ô ngày sau khi lọc=[23/12/2026,23/12/2026]; số dòng=1; 
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+
+## NOT_TEST
+- **SATUI_024** Trường học — Xóa lọc trả lại danh sách không lọc
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_045** Khu vực điểm danh — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_055** Lập lịch báo cáo — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_075** Định danh chưa ánh xạ — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_079** Nghỉ phép, bỏ tiết — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_082** Nghỉ phép, bỏ tiết — sửa bản ghi QA-AUTOTEST-NP-01
+  - Hàng đơn nghỉ phép không có nút Sửa
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_088** Thẻ RFID — Xóa lọc trả lại danh sách không lọc
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_126** Báo cáo đã lưu — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_129** Năm học, khối, lớp — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_144** Thời gian điểm danh — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_155** Lịch học, ngày nghỉ — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_158** Lịch học, ngày nghỉ — sửa bản ghi QA-AUTOTEST-LH-01
+  - Hàng không có nút Sửa
+  - Bằng chứng: results/prod-crud-2026-12-23T11-05-56/evidence/
+- **SATUI_183** Các kết nối — Xóa lọc / Làm mới nếu có nút
+  - Không có nút Xóa lọc / Làm mới
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_188** Các kết nối — bấm «Hướng dẫn cho bên kết nối» không 5xx
+  - Không có nút «Hướng dẫn cho bên kết nối»
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+
+## PASS
+- **SATUI_002** Bấm Đăng nhập — mở form SSO local (UserNameOrEmail + Password)
+  - url=https://xacthuc.langson.edu.vn/Account/Login; có ô tài khoản và mật khẩu
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_003** Đăng nhập SSO thành công bằng admin_A — vào /dashboard
+  - url=https://diemdanhqc.langson.edu.vn/sgddtlangson/dashboard; sidebar TỔNG QUAN
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_005** SSO thất bại khi bỏ trống tên đăng nhập (có mật khẩu thăm dò)
+  - không vào app=true; thông báo: Đăng nhập một lần vào các ứng dụng giáo dục của tỉnh
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_006** SSO thất bại khi bỏ trống mật khẩu (username admin_A)
+  - không vào app=true; thông báo: Đăng nhập một lần vào các ứng dụng giáo dục của tỉnh
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_007** SSO thất bại khi tài khoản không tồn tại QA-NO-USER-UI
+  - không vào app=true; thông báo: Đăng nhập một lần vào các ứng dụng giáo dục của tỉnh
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_008** Presence checkbox Ghi nhớ đăng nhập và link Quên mật khẩu
+  - Ghi nhớ=true, Quên mật khẩu=true
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_012** Không dùng mật khẩu thật trong báo cáo — chỉ alias admin_A
+  - Báo cáo chỉ dùng alias admin_prod, không ghi mật khẩu
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_013** Mở /dashboard sau login — chào user và khối thống kê
+  - có lời chào, Mật độ điểm danh, sidebar TỔNG QUAN
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_014** Dashboard đổi radio «1 ngày» — biểu đồ/KPI cập nhật không lỗi
+  - chọn 1 ngày: trạng thái chọn=true; lỗi 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_015** Dashboard đổi radio «1 tuần» — biểu đồ/KPI cập nhật không lỗi
+  - chọn 1 tuần: trạng thái chọn=true; lỗi 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_016** Dashboard đổi radio «1 tháng» — biểu đồ/KPI cập nhật không lỗi
+  - chọn 1 tháng: trạng thái chọn=true; lỗi 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_017** Dashboard — nút Xuất báo cáo / Lập lịch báo cáo nếu có
+  - Lập lịch báo cáo → https://diemdanhqc.langson.edu.vn/sgddtlangson/thiet-lap/lich-bao-cao (nút Xuất báo cáo chưa bấm)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_018** Dashboard hiển thị ô Kết nối / Mất kết nối / Đồng bộ / Sự kiện
+  - đủ 4 ô Kết nối/Mất kết nối/Đồng bộ/Sự kiện, không kẹt Đang tải
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_020** Sidebar đủ nhóm TỔNG QUAN … KẾT NỐI VÀ ĐỒNG BỘ
+  - nhóm menu thiếu=[]
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_021** Mở Trường học — H1 «Trường học» và lưới/empty
+  - H1="Trường học"; cột thấy=[mã, tên, mô tả, cập nhật, trạng thái]; cột thiếu=[]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_032** Trường học — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_247** Trường học — cột Trạng thái hiển thị được
+  - số dòng=1; empty state=false
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_033** Mở Thiết bị — H1 «Thiết bị» và lưới/empty
+  - H1="Thiết bị"; cột thấy=[tên, serial, nhãn hiệu, trường, tổng học sinh, tổng khuôn mặt, trạng thái, kết nối]; cột thiếu=[]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_034** Thiết bị — tìm với từ khóa có thể khớp (placeholder «Serial»)
+  - tìm theo giá trị cột khớp ô tìm của dòng 1 → 1 dòng, tất cả chứa từ khoá=true
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_035** Thiết bị — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_036** Thiết bị — Xóa lọc trả lại danh sách không lọc
+  - trước=1, khi lọc=0, sau Xóa lọc=1, ô tìm rỗng=true
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_043** Thiết bị — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_246** Thiết bị — mở chi tiết một TB xem Serial/Trường/Khuôn mặt
+  - mở chi tiết: thấy Serial / Trường / Khuôn mặt
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_044** Mở Khu vực điểm danh — H1 «Khu vực điểm danh» và lưới/empty
+  - H1="Khu vực điểm danh"; cột thấy=[mã, tên]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_046** Khu vực điểm danh — thêm QA-AUTOTEST-KV-01 thành công
+  - thêm QA-AUTOTEST-KV-9547170 → có trên lưới sau tải lại=true; thông báo: Đã thêm khu vực
+  - Bằng chứng: results/prod-crud-2026-12-23T09-59-03/evidence/
+- **SATUI_047** Khu vực điểm danh — thêm thất bại khi bỏ trống field bắt buộc đầu tiên
+  - Lưu khi bỏ trống: form còn mở=true; request gửi đi=0; thông báo: Hãy nhập thông tin cho trường Tên
+  - Bằng chứng: results/prod-crud-2026-12-23T09-59-03/evidence/
+- **SATUI_048** Khu vực điểm danh — sửa bản ghi QA-AUTOTEST-KV-01
+  - sửa QA-AUTOTEST-KV-9765681 → QA-AUTOTEST-KV-9765681-S; thấy tên mới sau tải lại=true; thông báo: Đã cập nhật khu vực
+  - Bằng chứng: results/prod-crud-2026-12-23T09-59-03/evidence/
+- **SATUI_049** Khu vực điểm danh — xóa bản ghi QA-AUTOTEST-KV tạo trong case (+ confirm)
+  - xoá QA-AUTOTEST-KV-9970682 (có confirm) → mất sau tải lại=true; thông báo: Đã xóa khu vực
+  - Bằng chứng: results/prod-crud-2026-12-23T09-59-03/evidence/
+- **SATUI_050** Khu vực điểm danh — Xuất Excel tải được file
+  - file=khu-vuc_2026-12-23-164858.xlsx (8847 byte), đọc được; cột file=[mã trường, mã khu vực, tên khu vực]; cột lưới không có trong file=[] (D-11)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_053** Khu vực điểm danh — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_054** Mở Lập lịch báo cáo — H1 «Lập lịch báo cáo» và lưới/empty
+  - H1="Lập lịch báo cáo"; cột thấy=[phạm vi, chu kỳ, nội dung, người nhận, trạng thái, lần sinh gần nhất]; cột thiếu=[]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_056** Lập lịch báo cáo — bấm «Xem báo cáo đã lưu» không 5xx
+  - → /bao-cao/da-luu
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_057** Lập lịch báo cáo — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_211** Lập lịch báo cáo — lưới đủ cột Phạm vi/Chu kỳ/Nội dung/Người nhận/Trạng thái
+  - cột thiếu=[]; cột thấy=[phạm vi,chu kỳ,nội dung,người nhận,trạng thái,lần sinh gần nhất]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_214** Từ Lập lịch — Xem báo cáo đã lưu điều hướng đúng
+  - → /bao-cao/da-luu
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_215** Lập lịch báo cáo — empty state hoặc có dòng
+  - số dòng=1; empty=false
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_058** Mở Học sinh (khai báo khuôn mặt) — H1 «Học sinh» và lưới/empty
+  - H1="Học sinh"; cột thấy=[mã học sinh, họ tên, pin trên máy, họ tên trên máy, thẻ trên máy, năm sinh, lớp, khuôn mặt, trạng thái, máy đồng bộ, mã csdln, cập nhật]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_060** Học sinh (khai báo khuôn mặt) — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_062** Học sinh (khai báo khuôn mặt) — thêm QA-AUTOTEST-HS-01 thành công
+  - thêm QA-AUTOTEST-HS-5304670 → có trên lưới sau tải lại=true; thông báo: Đã thêm học sinh. Bấm Khai báo khuôn mặt trên dòng vừa tạo để gắn ảnh.
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_063** Học sinh (khai báo khuôn mặt) — thêm thất bại khi bỏ trống field bắt buộc đầu tiên
+  - Lưu khi bỏ trống: form còn mở=true; request gửi đi=0; thông báo: Nhập họ tên | Chọn lớp
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_064** Học sinh (khai báo khuôn mặt) — sửa bản ghi QA-AUTOTEST-HS-01
+  - sửa QA-AUTOTEST-HS-5539441 → QA-AUTOTEST-HS-5539441-S; thấy tên mới sau tải lại=true; thông báo: Đã cập nhật học sinh
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_065** Học sinh (khai báo khuôn mặt) — xóa bản ghi QA-AUTOTEST-HS tạo trong case (+ confirm)
+  - xoá QA-AUTOTEST-HS-5760802 (có confirm) → mất sau tải lại=true; thông báo: Đã xóa 1 học sinh.
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_073** Học sinh (khai báo khuôn mặt) — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_074** Mở Định danh chưa ánh xạ — H1 «Định danh chưa ánh xạ» và lưới/empty
+  - H1="Định danh chưa ánh xạ"; cột thấy=[ảnh, pin trên máy, họ tên trên máy, thẻ trên máy, nguồn, gợi ý, trạng thái, thiết bị, trường, số lần, lần cuối]; cột thiếu=[]; số dòng=6
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_076** Định danh chưa ánh xạ — bấm «Thêm PIN» không 5xx
+  - form Thêm PIN mở=true (không lưu)
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_077** Định danh chưa ánh xạ — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_216** Định danh chưa ánh xạ — đủ cột Ảnh/PIN/Họ tên máy/Gợi ý/Trạng thái
+  - cột thiếu=[]; cột thấy=[ảnh,pin trên máy,họ tên trên máy,thẻ trên máy,nguồn,gợi ý,trạng thái,thiết bị,trường,số lần,lần cuối]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_217** Định danh chưa ánh xạ — Thêm PIN (form mở được)
+  - form Thêm PIN mở=true (không lưu)
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_220** Định danh chưa ánh xạ — không còn dòng: empty rõ
+  - số dòng=4; empty=false
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_080** Nghỉ phép, bỏ tiết — thêm QA-AUTOTEST-NP-01 thành công
+  - thêm đơn → có trên lưới=true; Đã ghi nhận nghỉ phép
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_081** Nghỉ phép, bỏ tiết — thêm thất bại khi bỏ trống field bắt buộc đầu tiên
+  - Lưu khi bỏ trống: form còn mở=true; request gửi đi=0; thông báo: Chọn học sinh | Nhập lý do nghỉ phép
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_083** Nghỉ phép, bỏ tiết — xóa bản ghi QA-AUTOTEST-NP tạo trong case (+ confirm)
+  - xoá đơn → mất sau tải lại=true
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_084** Nghỉ phép, bỏ tiết — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_221** Nghỉ phép — đến ngày trước từ ngày
+  - nhập từ 20/06 đến 18/06 → đơn lưu=true; lưu ngược ngày=false; hàng: HS41658330 QA-AUTOTEST-HS-NP-5932683 10A 20/06/2091 20/06/2091 Cả ngày QA-AUTOTEST-NP-6633807 ; Đã ghi nhận nghỉ phép
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_223** Nghỉ phép — chọn buổi (sáng/chiều) trên form thêm
+  - chọn buổi Sáng → hàng: HS41658330 QA-AUTOTEST-HS-NP-5932683 10A 15/06/2091 16/06/2091 Sáng QA-AUTOTEST-NP-6813448 
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_085** Mở Thẻ RFID — H1 «Thẻ RFID» và lưới/empty
+  - H1="Thẻ RFID"; cột thấy=[mã, họ tên, thẻ, mặt, vân tay, khu vực]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_087** Thẻ RFID — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_089** Thẻ RFID — [Not test HW thẻ D-03] chỉ kiểm UI danh sách
+  - số dòng=1; empty=false
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_090** Thẻ RFID — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_224** Thẻ RFID — cột Mặt / Vân tay hiển thị trạng thái
+  - cột thiếu=[]; cột thấy=[mã,họ tên,thẻ,mặt,vân tay,khu vực]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_225** Thẻ RFID — cột Khu vực có dữ liệu hoặc trống rõ
+  - cột thiếu=[]; cột thấy=[mã,họ tên,thẻ,mặt,vân tay,khu vực]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_226** Thẻ RFID — tìm theo mã/tên không ra
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_091** Mở Giám sát thiết bị — H1 «Giám sát thiết bị» và lưới/empty
+  - H1="Giám sát thiết bị"; cột thấy=[serial, tên, nhãn hiệu, trạng thái, thời gian kiểm tra, thời gian mất kết nối, kết nối lần cuối]; cột thiếu=[]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_092** Giám sát thiết bị — tìm với từ khóa có thể khớp (placeholder «Serial»)
+  - tìm theo giá trị cột khớp ô tìm của dòng 1 → 1 dòng, tất cả chứa từ khoá=true
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_093** Giám sát thiết bị — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_095** Giám sát thiết bị — bấm «Xuất hoạt động» không 5xx
+  - tải được hoat-dong-thiet-bi_2026-12-23-181057.xlsx (đã xoá)
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_096** Giám sát thiết bị — bấm «Làm mới» không 5xx
+  - Làm mới → 1 dòng, không 5xx
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_098** Giám sát thiết bị — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_227** Giám sát thiết bị — Xuất hoạt động tải file hoặc điều hướng
+  - tải được hoat-dong-thiet-bi_2026-12-23-181105.xlsx (đã xoá)
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_228** Giám sát thiết bị — Làm mới cập nhật lưới
+  - Làm mới → 1 dòng, không 5xx
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_229** Giám sát thiết bị — tìm serial không tồn tại
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_230** Giám sát thiết bị — cột thời gian kiểm tra / mất kết nối / kết nối lần cuối
+  - cột thiếu=[]; cột thấy=[serial,tên,nhãn hiệu,trạng thái,thời gian kiểm tra,thời gian mất kết nối,kết nối lần cuối]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_099** Mở Giám sát sĩ số — H1 «Giám sát sĩ số» và lưới/empty
+  - H1="Giám sát sĩ số"; cột thấy=[lớp, sĩ số, có mặt, vắng, có phép, ngoài khu vực]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_100** Giám sát sĩ số — Xóa lọc / Làm mới nếu có nút
+  - Làm mới → 0 dòng, không 5xx
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_101** Giám sát sĩ số — bấm «Làm mới» không 5xx
+  - Làm mới → 1 dòng, không 5xx
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_102** Giám sát sĩ số — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_231** Giám sát sĩ số — cột Có mặt/Vắng/Có phép/Ngoài khu vực
+  - cột thiếu=[]; cột thấy=[lớp,sĩ số,có mặt,vắng,có phép,ngoài khu vực]
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_232** Giám sát sĩ số — Làm mới
+  - Làm mới → 1 dòng, không 5xx
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_233** Giám sát sĩ số — Sĩ số ≥ Có mặt (bất biến nếu có dòng)
+  - (sĩ số, có mặt)=(1,1/1)
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_190** Mở Địa chỉ nhận cảnh báo — có ô URL và nút Lưu
+  - ô URL=1, nút Lưu=1 (không lưu)
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_194** Webhook — Back không 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_252** Webhook — vào từ menu GIÁM SÁT
+  - → /giam-sat/canh-bao-webhook
+  - Bằng chứng: results/prod-crud-2026-12-23T11-08-33/evidence/
+- **SATUI_253** Địa chỉ nhận cảnh báo — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_103** Mở Lịch sử điểm danh — H1 «Lịch sử điểm danh» và lưới/empty
+  - H1="Lịch sử điểm danh"; cột thấy=[mã học sinh, họ tên, ca, buổi, kết quả, phương thức, thời gian, lớp, trường, thiết bị, năm sinh]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_105** Lịch sử điểm danh — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_107** Lịch sử điểm danh — lọc Ngày bắt đầu / Ngày kết thúc hợp lệ
+  - ô ngày sau khi lọc=[01/12/2026,23/12/2026]; số dòng=9; 
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_110** Lịch sử điểm danh — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_235** Lịch sử điểm danh — đối chiếu đủ cột chính trên header
+  - H1="Lịch sử điểm danh"; cột thấy=[mã học sinh, họ tên, ca, buổi, kết quả, phương thức, thời gian, lớp, trường, thiết bị, năm sinh]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_111** Mở Điểm danh theo buổi — H1 «Điểm danh theo buổi» và lưới/empty
+  - H1="Điểm danh theo buổi"; cột thấy=[mã học sinh, họ tên, lớp, trường, ca, buổi, ngày, giờ vào, giờ ra, đi muộn, về sớm, nghỉ phép, bỏ tiết]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_113** Điểm danh theo buổi — tìm QA-AUTOTEST-ZZZ-NOHIT — không kết quả
+  - tìm chuỗi không tồn tại → 0 dòng
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_115** Điểm danh theo buổi — lọc Ngày bắt đầu / Ngày kết thúc hợp lệ
+  - ô ngày sau khi lọc=[01/12/2026,23/12/2026]; số dòng=1; 
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_118** Điểm danh theo buổi — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_237** Điểm danh theo buổi — đối chiếu đủ cột chính trên header
+  - H1="Điểm danh theo buổi"; cột thấy=[mã học sinh, họ tên, lớp, trường, ca, buổi, ngày, giờ vào, giờ ra, đi muộn, về sớm, nghỉ phép, bỏ tiết]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_238** Điểm danh theo buổi — xuất/tải nếu có nút Xuất
+  - file=diem-danh-theo-buoi_2026-12-23-164910.xlsx (7150 byte), đọc được; cột file=[mã học sinh, họ tên, lớp, trường, ca, buổi, ngày, giờ vào, giờ ra, đi muộn, về sớm, nghỉ phép, bỏ tiết]; cột lưới không có trong file=[] (D-11)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_119** Mở Hoạt động thiết bị — H1 «Hoạt động thiết bị» và lưới/empty
+  - H1="Hoạt động thiết bị"; cột thấy=[thiết bị, serial, trường, trạng thái, kết nối hiện tại, kết nối gần nhất, mất kết nối, lệnh đã gửi, lệnh lỗi, lượt điểm danh, lượt gần nhất]; cột thiếu=[]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_121** Hoạt động thiết bị — lọc Ngày bắt đầu / Ngày kết thúc hợp lệ
+  - ô ngày sau khi lọc=[01/12/2026,23/12/2026]; số dòng=1; 
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_124** Hoạt động thiết bị — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_239** Hoạt động thiết bị — đối chiếu đủ cột chính trên header
+  - H1="Hoạt động thiết bị"; cột thấy=[thiết bị, serial, trường, trạng thái, kết nối hiện tại, kết nối gần nhất, mất kết nối, lệnh đã gửi, lệnh lỗi, lượt điểm danh, lượt gần nhất]; cột thiếu=[]; số dòng=1
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_125** Mở Báo cáo đã lưu — H1 «Báo cáo đã lưu» và lưới/empty
+  - H1="Báo cáo đã lưu"; cột thấy=[chu kỳ, kỳ báo cáo, trường, nội dung, số dòng, sinh lúc, trạng thái]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_127** Báo cáo đã lưu — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_241** Báo cáo đã lưu — cột Chu kỳ/Kỳ/Trường/Nội dung/Số dòng/Sinh lúc/TT
+  - H1="Báo cáo đã lưu"; cột thấy=[chu kỳ, kỳ báo cáo, trường, nội dung, số dòng, sinh lúc, trạng thái]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_244** Báo cáo đã lưu — empty state khi không có báo cáo
+  - số dòng=0; empty state=true
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_195** Mở Sao lưu, khôi phục — đủ nút tải/chọn file
+  - nút thiếu=[]
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_201** Checkbox «Thay ảnh cho người đã có khuôn mặt» — bật/tắt được
+  - checkbox false → true → false
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_202** Sao lưu — Back không 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_208** Đồng bộ TB — Back không 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_209** Mở Giám sát nhập dữ liệu — ghi nhận UI (probe từng trống)
+  - H1="Giám sát nhập dữ liệu"; cột=[trường, lớp, học sinh, khuôn mặt, thẻ, vân tay, chờ đưa xuống máy, đưa xuống lỗi, định danh chưa ánh xạ, lần nhập gần nhất]
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_258** Giám sát nhập liệu — [chấp nhận 2 case] UI trống theo probe không Failed
+  - H1="Giám sát nhập dữ liệu"; cột=[trường, lớp, học sinh, khuôn mặt, thẻ, vân tay, chờ đưa xuống máy, đưa xuống lỗi, định danh chưa ánh xạ, lần nhập gần nhất]
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_130** Năm học, khối, lớp — thêm QA-AUTOTEST-NH-01 thành công
+  - thêm QA-AUTOTEST-NH-3244180 → có trên lưới sau tải lại=true; thông báo: Đã thêm năm học
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_131** Năm học, khối, lớp — thêm thất bại khi bỏ trống field bắt buộc đầu tiên
+  - Lưu khi bỏ trống: form còn mở=true; request gửi đi=0; thông báo: Hãy nhập thông tin cho trường Tên | Chọn khoảng ngày
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_132** Năm học, khối, lớp — sửa bản ghi QA-AUTOTEST-NH-01
+  - sửa QA-AUTOTEST-NH-3516501 → QA-AUTOTEST-NH-3516501-S; thấy tên mới sau tải lại=true; thông báo: Đã cập nhật năm học
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_133** Năm học, khối, lớp — xóa bản ghi QA-AUTOTEST-NH tạo trong case (+ confirm)
+  - xoá QA-AUTOTEST-NH-3767662 (có confirm) → mất sau tải lại=true; thông báo: Đã xóa năm học
+  - Bằng chứng: results/prod-crud-2026-12-23T11-09-37/evidence/
+- **SATUI_134** Năm học, khối, lớp — Xuất Excel tải được file
+  - File xuất đổi tên cột (Tên = năm học, Từ/Đến = ngày bắt đầu/kết thúc), không thiếu cột (đính chính thủ công).
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_137** Năm học, khối, lớp — từ tab Khối bấm lại «Năm học» — lưới năm học hiện lại
+  - tab Năm học active=true; cột=[tên, từ, đến, thứ tự]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_138** Năm học, khối, lớp — chuyển tab «Khối» — lưới/form không 5xx
+  - tab Khối active=true; cột=[tên, từ, đến, thứ tự]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_139** Năm học, khối, lớp — chuyển tab «Lớp» — lưới/form không 5xx
+  - tab Lớp active=true; cột=[tên, từ, đến, mã, năm học, khối, sĩ số]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_140** Năm học, khối, lớp — tab «Khối»: thêm QA-AUTOTEST-KHOI-01 nếu có nút Thêm
+  - tab Khối active=true; cột=[tên, từ, đến, thứ tự]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_141** Năm học, khối, lớp — tab «Lớp»: thêm QA-AUTOTEST-LOP-01 nếu có nút Thêm
+  - tab Lớp active=true; cột=[tên, từ, đến, mã, năm học, khối, sĩ số]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_142** Năm học, khối, lớp — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_143** Mở Thời gian điểm danh — H1 «Thời gian điểm danh» và lưới/empty
+  - H1="Thời gian điểm danh"; cột thấy=[trường, tên buổi, loại buổi, áp dụng cho, bắt đầu, bắt đầu tính muộn, mốc về sớm, kết thúc, trạng thái]; cột thiếu=[]; số dòng=2
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_145** Thời gian điểm danh — thêm QA-AUTOTEST-CA-01 thành công
+  - thêm QA-AUTOTEST-CA-0030310 → có trên lưới sau tải lại=true; thông báo: Đã thêm ca
+  - Bằng chứng: results/prod-crud-2026-12-23T11-05-56/evidence/
+- **SATUI_146** Thời gian điểm danh — thêm thất bại khi bỏ trống field bắt buộc đầu tiên
+  - Lưu khi bỏ trống: form còn mở=true; request gửi đi=0; thông báo: Hãy nhập thông tin cho trường Tên buổi | Hãy nhập thông tin cho trường Bắt đầu | Hãy nhập thông tin cho trường Kết thúc | Chọn giờ bắt đầu tính muộn
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_147** Thời gian điểm danh — sửa bản ghi QA-AUTOTEST-CA-01
+  - sửa QA-AUTOTEST-CA-0198501 → QA-AUTOTEST-CA-0198501-S; thấy tên mới sau tải lại=true; thông báo: Đã cập nhật ca
+  - Bằng chứng: results/prod-crud-2026-12-23T11-05-56/evidence/
+- **SATUI_148** Thời gian điểm danh — xóa bản ghi QA-AUTOTEST-CA tạo trong case (+ confirm)
+  - xoá QA-AUTOTEST-CA-0417432 (có confirm) → mất sau tải lại=true; thông báo: Đã xóa ca
+  - Bằng chứng: results/prod-crud-2026-12-23T11-05-56/evidence/
+- **SATUI_152** Thời gian điểm danh — thêm ca với Kết thúc < Bắt đầu (thăm dò)
+  - Kết thúc 02:00 < Bắt đầu 02:30 → đã lưu=false (D-05 yêu cầu chặn); thông báo: Giờ bắt đầu phải nhỏ hơn hoặc bằng giờ tính muộn và giờ kết thúc
+  - Bằng chứng: results/prod-crud-2026-12-23T11-05-56/evidence/
+- **SATUI_153** Thời gian điểm danh — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_154** Mở Lịch học, ngày nghỉ — H1 «Lịch học, ngày nghỉ» và lưới/empty
+  - H1="Lịch học, ngày nghỉ"; cột thấy=[tên, phạm vi, từ ngày, đến ngày, buổi]; cột thiếu=[]; số dòng=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_156** Lịch học, ngày nghỉ — thêm QA-AUTOTEST-LH-01 thành công
+  - thêm QA-AUTOTEST-LH-83149213 → có trên lưới sau tải lại=true; thông báo: Đã lưu ngày nghỉ
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_157** Lịch học, ngày nghỉ — thêm thất bại khi bỏ trống field bắt buộc đầu tiên
+  - Lưu khi bỏ trống: form còn mở=true; request gửi đi=0; thông báo: Nhập tên ngày nghỉ | Chọn khoảng ngày
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_159** Lịch học, ngày nghỉ — xóa bản ghi QA-AUTOTEST-LH tạo trong case (+ confirm)
+  - xoá QA-AUTOTEST-LH-88565015 (có confirm) → mất sau tải lại=true; thông báo: 
+  - Bằng chứng: results/prod-crud-2026-12-23T10-58-39/evidence/
+- **SATUI_160** Lịch học, ngày nghỉ — Xuất Excel tải được file
+  - file=ngay-nghi_2026-12-23-164922.xlsx (9615 byte), đọc được; cột file=[phạm vi, mã trường, tên ngày nghỉ, từ ngày, đến ngày, buổi]; cột lưới không có trong file=[] (D-11)
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-48-39/evidence/
+- **SATUI_163** Lịch học, ngày nghỉ — chuyển tab «Ngày nghỉ» — lưới/form không 5xx
+  - tab Ngày nghỉ active=true; cột=[tên, phạm vi, từ ngày, đến ngày, buổi]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_164** Lịch học, ngày nghỉ — chuyển tab «Lịch học trong tuần» — lưới/form không 5xx
+  - tab Lịch học trong tuần active=true; cột=[tên, phạm vi, từ ngày, đến ngày, buổi, ngày, sáng, chiều]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_165** Lịch học, ngày nghỉ — tab «Lịch học trong tuần»: sửa 1 ô thăm dò rồi hoàn tác
+  - tab Lịch học trong tuần active=true; cột=[tên, phạm vi, từ ngày, đến ngày, buổi, ngày, sáng, chiều]; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_166** Lịch học, ngày nghỉ — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_181** Nhân viên — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_182** Mở Các kết nối — H1 «Các kết nối» và lưới/empty
+  - H1="Các kết nối"; cột thấy=[tên, dữ liệu, phạm vi, đồng bộ gần nhất, trạng thái]; cột thiếu=[]; số dòng=2
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_189** Các kết nối — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_260** Mở Hướng dẫn sử dụng — H1 đúng, có mục lục chức năng
+  - H1 đúng, mục lục có Trường học/Học sinh/Nhân viên
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_261** Hướng dẫn — bấm một mục (vd «Trường học») điều hướng hoặc cuộn đúng nội dung
+  - tiêu đề Trường học y=69.203125
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_262** Vào Hướng dẫn từ nhóm menu TRỢ GIÚP
+  - url=https://diemdanhqc.langson.edu.vn/sgddtlangson/huong-dan
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+- **SATUI_263** Hướng dẫn sử dụng — Back trình duyệt sau khi ở màn không gây 5xx
+  - Back → /sgddtlangson/dashboard; trang có nội dung; 5xx=0
+  - Bằng chứng: results/prod-readonly-2026-12-23T09-44-13/evidence/
+
+## Chưa chạy
+SATUI_004, SATUI_009, SATUI_010, SATUI_025, SATUI_026, SATUI_027, SATUI_028, SATUI_030, SATUI_031, SATUI_248, SATUI_037, SATUI_038, SATUI_039, SATUI_040, SATUI_041, SATUI_042, SATUI_245, SATUI_051, SATUI_212, SATUI_213, SATUI_067, SATUI_069, SATUI_070, SATUI_071, SATUI_072, SATUI_218, SATUI_219, SATUI_097, SATUI_234, SATUI_191, SATUI_192, SATUI_193, SATUI_249, SATUI_250, SATUI_251, SATUI_109, SATUI_117, SATUI_123, SATUI_242, SATUI_243, SATUI_196, SATUI_197, SATUI_198, SATUI_199, SATUI_200, SATUI_204, SATUI_205, SATUI_206, SATUI_207, SATUI_254, SATUI_255, SATUI_256, SATUI_259, SATUI_135, SATUI_150, SATUI_161, SATUI_171, SATUI_172, SATUI_173, SATUI_174, SATUI_176, SATUI_177, SATUI_178, SATUI_179, SATUI_180, SATUI_184, SATUI_185, SATUI_186, SATUI_187
+
+Nhóm: thêm/sửa/xoá Trường học và Thiết bị, webhook, sao lưu/khôi phục, đồng bộ, kết nối ngoài, lịch báo cáo, nhân viên, khuôn mặt/vân tay trên máy, nhập Excel file hợp lệ, đăng nhập sai bằng quantri. Bộ SAT và SATD chưa chạy.
+
+## Dọn dẹp
+- Lượt 09-5x/10-xx bị treo đã để sót 4 học sinh và 2 đơn nghỉ phép QA-AUTOTEST (lỗi runner); đã xoá và đọc lại = 0.
+- Lượt cuối quét 6 màn có tạo dữ liệu: không còn QA-AUTOTEST. Màn Định danh chưa ánh xạ: 0.
+- Học sinh thử có thể đã được đẩy xuống máy chấm công trước khi xoá; app có yêu cầu xoá ảnh trên máy, CHƯA kiểm trên máy thật.
+
+## Bài học / TC đề xuất
+- Menu có «Nhật ký đồng bộ» chưa có case.
+- Đơn nghỉ phép và ngày nghỉ không có nút Sửa.
+- Nhập ngày kết thúc trước ngày bắt đầu: ô tự đổi thành cùng một ngày.

@@ -98,3 +98,13 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Chốt:** 2026-12-22 · QA (Trang)
 - **Kết luận:** Xác định theo mã (khóa) của dòng. Mã chưa có → Thêm mới. Mã đã có, khác ít nhất 1 cột → Cập nhật (dù khác toàn bộ). Mã đã có, mọi cột giống hệt → Không đổi: không ghi, không phải lỗi/cảnh báo, không chặn nút Nhập. Nhập lại file vừa xuất chưa sửa → toàn bộ Không đổi.
 - **Ảnh hưởng:** `blueprint_SATEXP_20261222.md` nhóm W1 (SATEXP_10..18) · bug L-30
+
+### D-13 · Cột Cập nhật không bắt buộc có trong file Xuất Excel Trường học
+- **Chốt:** 2026-12-24 · QA (Phuong)
+- **Kết luận:** Cột Cập nhật trên danh sách là thời gian cập nhật. File Xuất Excel Trường học không cần cột này. `SATUI_029` không log bug. D-11 vẫn áp cho các cột dữ liệu khác.
+- **Ảnh hưởng:** `not-a-bug.md` NAB-SA-07 · #9411 đang ghi Trường học thiếu Cập nhật — QA xem lại phạm vi ticket nếu cần
+
+### D-14 · First-in last-out: lượt ngoài ca không tính lần đầu / lần cuối của ca
+- **Chốt:** 2026-12-21 · QA (Phuong) — áp cột mong muốn bảng chấm công; nhắc lại 2026-12-24 khi chấm ma trận hthvietteltest
+- **Kết luận:** Ghi nhận first-in last-out. Lần chấm ngoài khoảng ca **không** tính first-in / last-out của ca; lịch sử vẫn ghi hàng Ngoài ca. Lần đầu **trong** khoảng ca là first-in; lần cuối trong khoảng ca là last-out. Máy gửi Ra không đổi rule này: nếu buổi chưa có first-in hợp lệ thì lần đầu trong ca được gắn như lần vào (Đúng giờ / Muộn theo mốc muộn).
+- **Ảnh hưởng:** M02, M03, M04, Q07, Q08, Q09 · `results/BANG-CHAM-CONG-2026-12-21.md` · `not-a-bug.md` NAB-SA-08

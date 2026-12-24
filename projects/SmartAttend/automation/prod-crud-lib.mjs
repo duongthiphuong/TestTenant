@@ -111,7 +111,7 @@ export function helpers(page) {
     await r.getByRole('button', { name: /Xóa|Xoá|delete/i }).first().click();
     await page.waitForTimeout(700);
     await page.locator('.ant-popover:visible button, .ant-modal-confirm:visible button, .ant-modal:visible button')
-      .filter({ hasText: /^(Xóa|Xoá|Đồng ý|OK|Xác nhận|Có)( học sinh| đơn)?$/ }).last().click({ timeout: 6000 });
+      .filter({ hasText: /^(Xóa|Xoá|Đồng ý|OK|Xác nhận|Có)( .+)?$/ }).last().click({ timeout: 6000 });
     await settle(1500);
     return 'đã bấm xoá';
   };
