@@ -129,6 +129,7 @@ Automation TC mục tiêu là **Smoke Test** — verify các luồng chính khô
 - [ ] **Happy path** đã cover chưa? (luồng thành công bình thường)
 - [ ] Không có TC nào là edge case, validation error, hay negative test trong bộ smoke
 - [ ] Số lượng TC hợp lý: **3–7 TC** cho 1 feature (nhiều hơn thường là over-testing smoke)
+- [ ] Nếu QA yêu cầu case responsive: assertion chỉ gồm hiển thị, bấm được, tràn ngang; metadata đủ để tái lập; không dùng `deviceScaleFactor` thay Browser Zoom
 
 ---
 

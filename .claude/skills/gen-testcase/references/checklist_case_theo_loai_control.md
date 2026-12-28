@@ -68,9 +68,9 @@
 - Phím Enter:
   - Chưa focus button nào → thực hiện chức năng của button chính.
   - Đang focus một button → thực hiện chức năng của button đó.
-- Phóng to / thu nhỏ trình duyệt (Ctrl `-` rồi Ctrl `+`) → hiển thị tương ứng, không vỡ giao diện. Thêm mức zoom 200%. ⚠ HỎI QA nếu có yêu cầu tiêu chuẩn truy cập (reflow ở 400%).
+- Phóng to / thu nhỏ trình duyệt (Ctrl `-` rồi Ctrl `+`) → hiển thị tương ứng, không vỡ giao diện. Thêm mức zoom 200%. ⚠ HỎI QA nếu có yêu cầu tiêu chuẩn truy cập (reflow ở 400%). Thực hiện trong nhóm responsive theo `responsive-testing.md` §2.C.
 - Màn Thêm / Sửa / Xem có đủ control theo thiết kế; màn Sửa có thêm các nút thao tác theo trạng thái (nếu có workflow).
-- Responsive (nếu doc yêu cầu): kích thước màn hình khác nhau không vỡ layout. ⚠ HỎI QA: có yêu cầu responsive / mobile không.
+- Responsive: kích thước màn hình khác nhau không vỡ layout. Sinh theo `responsive-testing.md` (tầng Mandatory luôn có). ⚠ HỎI QA: phạm vi thiết bị và yêu cầu responsive / mobile của dự án.
 - Trình duyệt hỗ trợ: ⚠ HỎI QA danh sách trình duyệt và phiên bản cần test.
 - Trang lỗi (403, 404, 500, hết phiên) → hiển thị trang thân thiện bằng tiếng Việt, có đường quay về, không lộ đường dẫn, tên bảng, stack trace.
 - Thông báo (toast / alert) → đúng nội dung, đúng loại (thành công, lỗi, cảnh báo), tự ẩn hoặc đóng được; nhiều thông báo liên tiếp không che nút.
@@ -220,6 +220,7 @@
 - `a-z A-Z 0-9` + tiếng Việt có dấu → thành công.
 - Min / max length của từ khóa → áp bộ `[MIN]` / `[MAX]` ở 2.1: `[MAX]+1`, `[MAX]`, `[MAX]−1`; không nhập gì, nhập 1 ký tự. ⚠ HỎI QA: `[MIN]`, `[MAX]`.
 - Nhấn Enter trong ô → xem mục 1 (phím Enter) và ⚠ HỎI QA Enter có kích hoạt tìm kiếm không.
+- Nhập từ khóa, sang màn khác, rồi về lại màn danh sách → ô tìm trống, danh sách về trạng thái chưa lọc (xem 13.2, ✅ ĐÃ CHỐT mục 20 #16).
 
 ### 2.7 Textbox số (số nguyên, số thập phân, số tiền)
 
@@ -326,6 +327,7 @@ Droplist là danh sách thả xuống **chỉ để chọn** từ các giá tr�
 - Giá trị đã bị xóa / ngừng hoạt động trong danh mục nhưng bản ghi cũ vẫn dùng → màn Sửa hiển thị thế nào. ⚠ HỎI QA.
 - Droplist bị disable (do trạng thái hoặc phân quyền) → không mở được, giữ nguyên giá trị.
 - Droplist lọc trên màn danh sách → chọn giá trị rồi Tìm kiếm cho kết quả đúng; sau khi tìm vẫn giữ giá trị đã chọn.
+- Droplist lọc: chọn giá trị, sang màn khác, rồi về lại màn danh sách → droplist về mặc định ban đầu (xem 13.2, ✅ ĐÃ CHỐT mục 20 #16).
 - Droplist quyết định hiển thị control khác (ẩn / hiện, bắt buộc / không) → mỗi giá trị một case kiểm tra control kia.
 - Droplist chỉ hiện giá trị theo quyền hoặc theo trạng thái hiện tại (ví dụ trạng thái chỉ được chuyển tiếp sang một số trạng thái) → kiểm tra từng giá trị hiện đúng / không hiện sai. ⚠ HỎI QA: bảng giá trị theo quyền / trạng thái.
 - Chuyển giá trị sang giá trị khác không hợp lệ theo nghiệp vụ → báo lỗi hoặc không cho chọn. ⚠ HỎI QA.
@@ -775,6 +777,7 @@ Dùng cho các ô nội dung có định dạng (tóm tắt, nội dung, mô t�
 - Từ khóa vượt `[MAX]` ký tự → cắt bớt hoặc báo lỗi độ dài; không crash. ⚠ HỎI QA chọn một.
 - URL sau khi tìm → chứa tham số tìm kiếm; chia sẻ URL xem cùng kết quả. ⚠ HỎI QA.
 - Back / forward trình duyệt sau khi vào chi tiết → quay lại vẫn giữ bộ lọc và kết quả.
+- Lọc / search ở màn danh sách A, chuyển sang màn khác B (menu hoặc chức năng khác), rồi quay lại A → ô tìm trống, mọi bộ lọc về mặc định ban đầu, danh sách về trạng thái chưa lọc, trang về trang đầu (✅ ĐÃ CHỐT, mục 20 #16). Spec của màn ghi giữ lọc thì theo spec và ghi chỗ lệch.
 - SQL injection (`' OR '1'='1`) → không lỗi SQL, không hiện tất cả bản ghi.
 - XSS (`<script>alert('test')</script>`) → không thực thi; hiển thị như text / mã hóa.
 - Thời gian phản hồi dưới `[T]` giây, không timeout. ⚠ HỎI QA: `[T]`.
@@ -1109,6 +1112,7 @@ Các điểm từng gây tranh luận khi tổng hợp bộ case này, kèm kế
 13. ⚠ **THEO DỰ ÁN — Xóa thật hay xóa mềm** (18): ⚠ HỎI QA.
 14. ✅ **ĐÃ CHỐT — Case SQL Injection kiểu Select** (19): giữ, nhưng chỉ áp dụng cho những màn đã có đủ bước thực hiện và kết quả mong đợi. Màn có bước thực hiện trống hoặc kết quả không rõ thì không đưa vào.
 15. ⚠ **THEO DỰ ÁN — Kết quả mong đợi kiểu «A hoặc B»** (làm tròn hay thập phân, báo lỗi hay tự sửa, cắt hay báo lỗi): hỏi lại QA về nghiệp vụ xử lý. Chưa có đáp án thì không viết thành case chạy được, ghi BLOCKED.
+16. ✅ **ĐÃ CHỐT — Rời màn danh sách rồi quay lại** (13.2): lọc / search ở A, sang màn khác B, rồi về A → bộ lọc và ô tìm của A về mặc định ban đầu. Phân trang, Làm mới, và Back / Forward sau khi vào chi tiết vẫn theo các dòng giữ lọc ở 13.2 / 13.3.
 
 ---
 
@@ -1121,7 +1125,7 @@ Các điểm từng gây tranh luận khi tổng hợp bộ case này, kèm kế
 - Bỏ trống / nhập sai định dạng → thông báo lỗi đúng ngôn ngữ UI (không lẫn tiếng Anh trên UI tiếng Việt).
 - Nhập đúng username có khoảng trắng đầu/cuối + mật khẩu đúng → trim khoảng trắng rồi xác thực thành công (hoặc báo rõ theo spec).
 - Nhập sai username hoặc mật khẩu → thông báo lỗi hiển thị đầy đủ (không bị che khuất), nội dung đúng ngữ cảnh tiếng Việt tự nhiên.
-- Giao diện mobile (viewport ~375–430px): tiêu đề trang đăng nhập, form, nút Đăng nhập và thông báo lỗi không bị header/banner che khuất.
+- Giao diện mobile (viewport ~375–430px): tiêu đề trang đăng nhập, form, nút Đăng nhập và thông báo lỗi không bị header/banner che khuất. Gộp vào nhóm responsive của màn đăng nhập (`responsive-testing.md`).
 - Đăng xuất: bấm Đăng xuất → thoát phiên thành công, chuyển về trang đăng nhập/trang chủ; bấm Back hoặc gọi lại URL quản trị không còn truy cập được.
 
 ---
@@ -1134,6 +1138,9 @@ Các điểm từng gây tranh luận khi tổng hợp bộ case này, kèm kế
   - Menu chính không bị rớt 2 dòng ở breakpoint lửng (vd 800–1024px) — phải gọn 1 dòng hoặc chuyển sang hamburger.
   - Vùng chạm (tap target) của link/nút trên mobile/tablet ≥ 24px (WCAG 2.2; khuyến nghị ≥ 44px).
   - Cỡ chữ nội dung trên mobile ≥ 12px (không để 10–11px gây khó đọc).
+
+  > Hai mục responsive ở trên được thực hiện trong nhóm responsive theo `responsive-testing.md`; không sinh lặp.
+
 - **Định dạng ngày/tháng/giờ trên widget & card:** kiểm giá trị thực tế hiển thị đúng tháng/ngày (tránh lỗi format `mm` phút thay vì `MM` tháng kiểu «THG 47»).
 - Dark mode (nếu hệ thống có hỗ trợ): kiểm tra chữ nhập trong input/textarea, label, placeholder, nội dung bảng đọc được rõ ràng, đủ độ tương phản.
 - Trường chỉ đọc / mã tự sinh (auto-generated code): click vào không hiện con trỏ nhập (caret), không cho sửa.

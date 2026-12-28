@@ -16,6 +16,8 @@
 
 **Bắt buộc trước khi vào workflow:** nạp `references/test-design-engine.md` — pipeline 11 bước, nhãn PENDING/ASSUMPTION, P0–P3, ma trận phủ + gap, báo cáo 12 mục.
 
+**Responsive Testing** (spec có UI): áp `references/responsive-testing.md`. Phase 1 tạo atom responsive có nguồn; Phase 2 chấm risk; Phase 3 đưa vào coverage-matrix; Phase 4 writer nhận atom responsive cùng metadata; Phase 6 critic soát theo §7. Không nới gate. Nếu gate không nhận atom ngoài spec, ghi phần responsive thành phụ lục cạnh coverage-matrix và báo QA ở Phase 7.
+
 **Workflow:**
 
 ```

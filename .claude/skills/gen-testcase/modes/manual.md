@@ -19,6 +19,8 @@
 
 **Sản phẩm AI generative** (Tạo ảnh/video/nhạc/slide…): nạp thêm `references/ai-generative-product.md`. Làm **Bước 0 discover** (bảng spec + nhãn nguồn) và **DỪNG** chờ QA xác nhận trước Phase blueprint/sinh TC. Sinh theo 12 nhóm + ba lớp AUTO / AI-ASSISTED / HUMAN; không PASS nội dung gen chỉ vì có artifact file.
 
+**Responsive Testing** (spec có UI): nạp `references/responsive-testing.md`. Phase 3 đưa nhánh responsive theo tầng Mandatory / Recommended / Advanced và ma trận dự kiến vào Blueprint. Phase 4 ghi metadata vào Điều kiện tiên quyết. Phase 5 Jordan soát theo §7. Phase 7 đưa Responsive Coverage Matrix và gap vào `report_*.md`.
+
 **Workflow:**
 
 ```

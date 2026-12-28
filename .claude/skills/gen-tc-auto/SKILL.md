@@ -144,6 +144,11 @@ Mỗi feature thường chỉ cần **3–7 smoke TC**. Nếu sau filter vẫn c
 
 **Không gộp TC.** Mỗi action cốt lõi → 1 auto TC riêng.
 
+### 2.5 — Case responsive
+
+Case có metadata `[Responsive]` không vào bộ smoke. Gom ID của chúng để ghi `responsive-handoff.json` ở Phase 4
+(`.claude/skills/gen-testcase/references/responsive-testing.md` §9.1). Chỉ đưa vào smoke khi QA yêu cầu rõ trong lượt đó.
+
 > **[Alex] Sau filter smoke: giữ lại [M]/[N] TC. Đã loại [K] TC.**
 
 ---
@@ -245,6 +250,8 @@ Lưu vào `features/{feature-name}/auto-testcase.json`:
 ```
 
 Nếu thư mục `features/{feature-name}/` chưa tồn tại → tạo bằng `mkdir -p`.
+
+Có case responsive → ghi thêm `features/{feature-name}/responsive-handoff.json`.
 
 > **[Alex] Phase 4 xong — Đã lưu [M] auto TC vào `features/{feature}/auto-testcase.json`.**
 
@@ -362,6 +369,7 @@ Thông báo cho user:
 > **[Alex] auto-testcase.json đã sẵn sàng.**
 > - Chạy nhanh: `/run-tc {project}` (trỏ `source.autotests` trong `testproject.yml` tới `features/{feature}/auto-testcase.json` nếu dùng).
 > - Sinh script POM: `/gen-test-script {project} {feature}` (mặc định chỉ `--main-path`).
+> - Responsive (nếu có `responsive-handoff.json`): `/run-tc {project}` với lane `responsive`.
 
 Nếu user yêu cầu chạy luôn → `run-tc`. Nếu yêu cầu script/POM → gọi `.claude/skills/gen-test-script/SKILL.md`.
 

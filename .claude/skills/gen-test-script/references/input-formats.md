@@ -51,3 +51,4 @@ Header tối thiểu (alias chấp nhận): Test Case ID · Steps · Expected Re
 | `steps` | method POM theo thứ tự |
 | `expected_result` | `expect(…)` |
 | `after_condition` | cleanup / queue dọn |
+| metadata `[Responsive]` trong `precondition` | `test.use({ viewport, hasTouch, isMobile })`; zoom thật và OS scaling xem `.claude/skills/gen-testcase/references/responsive-testing.md` §9 |

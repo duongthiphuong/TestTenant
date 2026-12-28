@@ -17,6 +17,8 @@
 
 **Bắt buộc trước khi vào workflow:** nạp `references/test-design-engine.md` — pipeline 11 bước, nhãn PENDING/ASSUMPTION, P0–P3, ma trận phủ + gap, báo cáo 12 mục.
 
+**Responsive Testing** (module có UI): áp `references/responsive-testing.md`. Giữ 14 field và tiếng Anh; metadata responsive ghi trong `precondition`; `type` dùng giá trị schema cho phép; `canBeAutomated` nêu rõ khi cần thiết bị thật, Browser Zoom hoặc OS Scaling. Responsive Coverage Matrix nằm trong báo cáo đi kèm.
+
 **Workflow:**
 
 ```

@@ -49,3 +49,17 @@ node .claude/skills/responsive-audit/scripts/scan-responsive.mjs \
 ```
 
 Đầu ra: `responsive-matrix.json`, ảnh JPEG nén trong `shots/D/responsive/` — sẵn sàng nạp vào `audit-report-html`.
+
+### Tùy chọn mở rộng (mặc định tắt)
+
+Dùng khi chạy case responsive do `gen-testcase` sinh (`.claude/skills/gen-testcase/references/responsive-testing.md`). Không khai báo thì runner giữ nguyên 7 viewport chuẩn.
+
+| Khóa config | Tác dụng |
+|---|---|
+| `viewports` | Danh sách viewport riêng `{ id, width, height, hasTouch, isMobile }` |
+| `browser` | `chromium` (mặc định), `webkit` hoặc `firefox` |
+| `collectLogs` | Ghi console error, pageerror, request lỗi vào `logs` của từng ô |
+| `pages[].checks` / `modals[].checks` | `{ name, selector }` → `visible`, `inViewport`, `clickable`, `clipped` |
+| `screenshotsForModals` | Chụp ảnh modal; bỏ qua khi `modals[].pii = true` |
+
+`checks` và `logs` là số đo bổ sung, không đổi `status` của ô. Runner không đặt Browser Zoom hay OS Scaling.

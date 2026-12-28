@@ -4,7 +4,7 @@
 > (learnings R-07..R-14). File này là **khung tư duy**, các file khác giữ chi tiết:
 > kỹ thuật → `techniques.md` · format cột → `tc-format.md` · phân quyền → `authz-depth.md` ·
 > case theo từng loại control → `checklist_case_theo_loai_control.md` (bắt buộc, giữ nguyên toàn bộ) ·
-> bài học → `learnings.md`. Quy chuẩn trường thông tin `quy-chuan-truong-thong-tin.md` tạm không dùng,
+> responsive → `responsive-testing.md` · bài học → `learnings.md`. Quy chuẩn trường thông tin `quy-chuan-truong-thong-tin.md` tạm không dùng,
 > chỉ đọc khi user yêu cầu.
 
 Mục tiêu **không phải** sinh nhiều case. Mục tiêu là bộ case **phủ requirement cao, test data mạnh,
@@ -38,6 +38,8 @@ Functional requirement · Business rule · Input field · Output/kết quả · 
 Postcondition · Dependency · Validation rule · Permission · User role · Status/state ·
 Error handling · Tích hợp ngoài · Notification · Lưu trữ dữ liệu · Audit/history · Ảnh hưởng module khác.
 
+Spec có UI: thêm Responsive (nền tảng, trình duyệt, viewport, breakpoint, hướng màn hình, zoom, Figma/baseline) theo `responsive-testing.md` §1.
+
 ## 2. Business rule
 
 Mỗi rule một ID (`BR-xx`, hoặc dùng ID có sẵn trong spec). Mỗi rule phải có **case positive + case
@@ -59,6 +61,7 @@ thành expected**:
 - **Impacted areas** — chỉ ghi khu vực có liên quan thật, không bịa dependency: UI · backend quan sát
   được từ UI · dữ liệu lưu trữ · authentication · authorization · notification · session · navigation ·
   module liên quan · bản ghi cũ vs bản ghi mới · search/filter/list/detail · mobile/responsive (nếu có).
+- **Responsive** — với spec có UI, xếp hạng luồng trọng yếu và component rủi ro cao (`responsive-testing.md` §3.1).
 - Chấm rủi ro (xác suất × tác động) cho từng cụm → căn cứ để gán Priority (mục 9).
 
 ## 4. Chọn kỹ thuật — KHÔNG dùng một khuôn cho mọi requirement
@@ -73,6 +76,7 @@ Kỹ thuật chọn theo đặc điểm requirement (chi tiết ở `techniques.
 | workflow / status | `ST` — hợp lệ, không hợp lệ, nhảy cóc, lặp lại, quay lui |
 | nhiều tham số độc lập, tổ hợp lớn | `PW` Pairwise |
 | role × action | ma trận quyền — `authz-depth.md` |
+| UI responsive | `EP` viewport · `BVA` breakpoint · `PW` · `ST` xoay màn · `CL` · `ET` — `responsive-testing.md` |
 | luôn luôn | `EG` Error guessing + Negative |
 
 ## 5. Thiết kế scenario — gom theo 12 nhóm TRƯỚC khi viết case chi tiết
@@ -159,6 +163,11 @@ theo dõi, trả về, phân quyền theo trạng thái bản ghi) phải **tạ
 
 Không áp cho case chỉ soi giao diện, bộ lọc, thứ tự cột, định dạng ô, thông báo validation. Những case đó được dùng dữ liệu đang hiển thị.
 
+### 6e. Responsive — khi spec có UI
+
+Chọn case theo 3 tầng Mandatory / Recommended / Advanced và 8 chiều của `responsive-testing.md`.
+Viewport, zoom, OS scaling là điều kiện đo. Dữ liệu nội dung dài, tiếng Việt, ảnh, tập dữ liệu lớn theo §2.E của file đó.
+
 ## 7. Điều kiện chéo & module chéo
 
 **Chéo field/điều kiện** — không chỉ test field riêng lẻ. Tìm tổ hợp **làm đổi hành vi nghiệp vụ**:
@@ -186,6 +195,7 @@ schema JSON cho otd/tcgen — trường nào schema chưa có thì đưa vào tr
 
 - Steps: rõ, nguyên tử, tái lập được, độc lập khi có thể, QA khác chạy không phải đoán.
 - Expected: quan sát được, cụ thể. Cấm "System works correctly", "Data is valid", "hiển thị đúng".
+- Case responsive: metadata đặt trong Precondition (`responsive-testing.md` §5).
 
 ## 9. Priority — P0..P3 theo rủi ro (không gán bừa)
 
@@ -212,6 +222,8 @@ Sau ma trận, liệt kê rõ ràng (mục trống ghi "Không có", không bỏ
 - **Requirement Gaps** — requirement không test được vì expected chưa rõ
 - **Pending Clarifications** — câu hỏi cho BA/PO/Dev (không tự trả lời)
 
+Spec có UI: thêm **Responsive Coverage Matrix** sau ma trận trên và tiểu mục **Responsive** trong gap (`responsive-testing.md` §6).
+
 ## 11. Review vòng 2 (QA Lead khó tính) + tối ưu
 
 Tự review lại bộ case theo 11 chiều, mỗi chiều kết luận + danh sách case cần sửa:
@@ -219,6 +231,8 @@ Requirement coverage · Business rule (positive+negative) · Data coverage · Lo
 State (hợp lệ + không hợp lệ) · Role · Error/recovery · Cross-module · Redundancy · Testability ·
 **Phủ mặc định và hợp lệ theo từng control** (đối chiếu ma trận §6b: ô nào của control còn 0 TC mà
 không có `–`/`⚠0` giải thích thì là lỗi Major).
+
+Spec có UI: soát thêm chiều **Responsive** theo `responsive-testing.md` §7.
 
 Tối ưu: tối đa hoá coverage + phát hiện rủi ro + đa dạng data + phủ BR + edge case; tối thiểu hoá
 case trùng, tổ hợp vô ích, case giá trị thấp. Mọi case phải có **mục đích test rõ ràng**.
@@ -238,6 +252,7 @@ Mục 7 ở dạng file theo mode (xlsx/JSON/md); các mục còn lại nằm tr
 **Final Test Suite Summary** phải có: tổng số case · phân bố P0/P1/P2/P3 · số case theo từng
 Coverage Category (Positive, Negative, Boundary, Validation, Business rule, Combination, Permission,
 State transition, Cross-module…) · số requirement Covered / Partial / Not covered · số case PENDING.
+Spec có UI: thêm số case responsive theo tầng Mandatory / Recommended / Advanced.
 
 ---
 

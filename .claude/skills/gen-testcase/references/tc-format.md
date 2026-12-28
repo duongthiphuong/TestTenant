@@ -120,6 +120,8 @@ Nhiều điều kiện → gạch đầu dòng, mỗi dòng một điều kiện
 
 Một điều kiện → viết thẳng, không cần gạch đầu dòng.
 
+Case responsive: ghi khối metadata `[Responsive]` (Category, Tier, Platform, Access Type, Device Profile, Viewport, Browser, Zoom, OS Scaling, Orientation) trong cột này theo `responsive-testing.md` §5. Không thêm cột.
+
 Case luồng và logic (R-38) không được ghi tiên quyết «đã có hồ sơ / bản ghi sẵn». Tiên quyết chỉ là tài khoản và quyền đủ để **tạo mới** ngay trong các bước.
 
 ---

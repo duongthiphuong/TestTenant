@@ -49,6 +49,7 @@ Technical Evidence (không trộn mô tả nghiệp vụ)
 - Automation: {PASS|FAIL|Manual} – {batch/ngày}
 - Evidence: {path RESULT / ảnh / note}
 - (tuỳ chọn) API / payload / HTTP — chỉ ở đây
+- (lỗi responsive) Thiết bị · Viewport · Zoom · OS Scaling · Browser · Orientation · ảnh chụp
 ```
 
 ## Trường ADO

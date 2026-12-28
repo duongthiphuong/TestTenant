@@ -74,6 +74,8 @@ Cờ tuỳ chọn:
    cần kiểm cho từng loại control. Lấy đúng mục của control có trong spec và **giữ nguyên toàn bộ
    case trong mục đó**; cách áp dụng ở mục «Checklist case theo loại control» của
    `.claude/skills/gen-testcase/SKILL.md`. Muốn bỏ hay gộp case nào thì đưa vào blueprint cho QA duyệt.
+6. `.claude/skills/gen-testcase/references/responsive-testing.md` — **bắt buộc khi spec có UI.** 8 chiều responsive,
+   3 tầng phủ, metadata và Responsive Coverage Matrix.
 
 > Tạm thời **không** nạp `quy-chuan-truong-thong-tin.md`. Chỉ đọc khi user yêu cầu rõ trong lượt đó.
 
@@ -130,6 +132,7 @@ Từ nội dung spec, trích ra:
 - Business rules, validation rules, **ngưỡng có số cụ thể**
 - **Trạng thái và chuyển trạng thái** (nếu có vòng đời)
 - Tổ hợp điều kiện quyết định kết quả (nguyên liệu cho decision table)
+- Yêu cầu responsive: nền tảng, trình duyệt, viewport, breakpoint, hướng màn hình, zoom, Figma/baseline
 
 Xác định **ID prefix** theo `tc-format.md`. Không rõ → hỏi user, không đoán.
 
@@ -219,6 +222,12 @@ Dưới MA TRẬN PHỦ theo kỹ thuật, in thêm **MA TRẬN CONTROL**: mỗi
 end-to-end không thay được case theo control. Thiếu dữ liệu nghiệp vụ để chạy case hợp lệ thì vẫn
 viết case (`[PENDING Qn]` → `BLOCKED`), không bỏ.
 
+### Nhánh responsive — khi spec có UI (`responsive-testing.md`)
+
+Thêm nhánh `RESPONSIVE (nguồn: responsive-audit)` vào cây, chia Mandatory / Recommended / Advanced.
+In kèm **RESPONSIVE COVERAGE MATRIX** dự kiến và bảng ánh xạ các dòng responsive của checklist control
+sang case responsive. Yêu cầu responsive chưa rõ → `Qn` trong Chỗ hở.
+
 ### Cổng
 
 Sau khi in cây, **DỪNG LẠI**. Hỏi user:
@@ -231,6 +240,7 @@ Sau khi in cây, **DỪNG LẠI**. Hỏi user:
 >    mặc định hoặc hợp lệ)
 > 3. Các `⚠0` — bạn cho ngưỡng luôn, hay để tôi ghi câu hỏi và bỏ trống nhánh đó?
 > 4. Priority đã hợp lý chưa?
+> 5. Responsive: giữ tầng Recommended nào, có cần tầng Advanced không? (khi spec có UI)
 >
 > Trả lời xong tôi mới gen. Gõ `ok` nếu duyệt nguyên trạng.
 
@@ -256,6 +266,7 @@ Ràng buộc từ `techniques.md` phải giữ:
 - TC `EP`/`BVA` phải có **giá trị cụ thể** trong tên và trong steps — không "nhập giá trị hợp lệ".
 - TC `BVA` không được chứa số mà spec không có.
 - TC chạy được qua API → thêm hậu tố `[api-friendly]` cuối `caseName` để `run-tc` đẩy xuống lane API.
+- Case responsive: metadata `[Responsive]` trong `prerequisites`, expected đo được (`responsive-testing.md` §5).
 - Case luồng và logic (R-38): bước đầu tạo bản ghi mới, Test Data ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn». Cấm tiên quyết lấy hồ sơ đang có trên môi trường.
 
 > **[Morgan] Đã sinh {N} TC / {g} nhóm. Chuyển sang review.**
@@ -283,6 +294,8 @@ Jordan **bắt buộc** chấm chiều «Phủ mặc định và hợp lệ theo
 của blueprint với bộ TC thật, đếm số TC mặc định / hợp lệ / không hợp lệ của từng control, báo
 Major cho control nào thiếu cột Mặc định hoặc Hợp lệ mà không có `–`/`⚠0` giải thích. Không chỉ
 tìm thiếu sót về lỗi và bảo mật.
+
+Spec có UI: Jordan soát thêm chiều Responsive theo `.claude/skills/gen-testcase/references/responsive-testing.md` §7.
 
 **Morgan KHÔNG sửa gì ở pha này.** Mọi thay đổi chờ QA duyệt ở Phase 6.
 
@@ -525,6 +538,8 @@ kèm khung session sheet trống để tester điền.
 - `<OUT>/questions_<feature-abbr>_<YYYYMMDD>.md` — các `Qn` chưa có câu trả lời, mỗi câu ghi
   rõ **số TC bị ảnh hưởng** và **cần ai trả lời** (PO / BA / Dev / Khách hàng). Đây là output
   hạng nhất, không phải phụ lục — nó là thứ ép chốt đặc tả.
+
+- Spec có UI: Responsive Coverage Matrix cuối và gap responsive nằm trong mục 8–9 của `<OUT>/report_<feature-abbr>_<YYYYMMDD>.md`.
 
 Xoá `<OUT>/.draft_<feature>.json` sau khi xuất xong.
 

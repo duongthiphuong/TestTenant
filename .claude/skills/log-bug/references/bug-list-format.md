@@ -43,3 +43,4 @@ Kiểm lần cuối: **{date}** · Nguồn: `{sourcePath}` · ADO: {workItemUrl 
 2. Ghi `ADO: #12345` sau Phase 4 thành công.
 3. Nếu QA chọn «Sử dụng Bug hiện tại» → cập nhật mục cũ hoặc thêm comment ADO, không tạo mục trùng.
 4. Tiếng Việt có dấu — không viết tắt kiểu "nguoi dung".
+5. Lỗi responsive: trong **Tái hiện** ghi thiết bị, viewport thực tế, zoom, OS scaling, trình duyệt, hướng màn hình; kèm đường dẫn ảnh chụp đã che PII.

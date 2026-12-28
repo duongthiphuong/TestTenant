@@ -254,6 +254,8 @@ Bốn file tham chiếu mà `gen-testcase` bắt buộc đọc trước:
 - `.claude/skills/gen-testcase/references/tc-format.md` — format test case
 - `.claude/skills/gen-testcase/references/checklist_case_theo_loai_control.md` — case cần kiểm cho từng loại control, giữ nguyên toàn bộ
 
+Khi spec có UI, đọc thêm `.claude/skills/gen-testcase/references/responsive-testing.md` — thiết kế case responsive (viewport, mobile, zoom, OS scaling, hướng màn hình, breakpoint).
+
 Tham chiếu theo yêu cầu, **không tự nạp**: `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md` (độ dài và định dạng mặc định của từng loại trường). Chỉ đọc khi user yêu cầu rõ trong lượt đó.
 
 ---

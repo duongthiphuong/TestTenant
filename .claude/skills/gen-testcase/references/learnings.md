@@ -40,7 +40,7 @@ Từ khung "QA Test Design Engine" QA gửi 2026-10-01 (áp lần đầu cho Rep
 | R-11 | BVA đúng biên | 2026-10-01 | Case vi phạm phải nằm ngay sau biên (Date From = To + 1 ngày, không cách 10 ngày) và có case ĐÚNG biên hợp lệ (From = To). Rule "tối đa N" phải có case N+1 (vd r016 5 kết quả/quý) |
 | R-12 | Ma trận phủ + gap là output bắt buộc | 2026-10-01 | Sheet Coverage: mục spec → TC IDs → Covered/Partial/Not covered/Pending + gap; dashboard đếm theo Priority, Coverage Category, trạng thái phủ, số case PENDING |
 | R-13 | Gộp case trùng hành vi | 2026-10-01 | Case "parity" chỉ đổi report mà cùng hành vi → gộp 1 case nhiều bước; case con nằm trọn trong case khác (vd khổ giấy r0104 ⊂ case so template) → xoá, ghi lý do. Kiểm lại ID tham chiếu chéo giữa các case |
-| R-14 | Checklist vùng hay sót | 2026-10-01 | Mỗi module phải tự hỏi: chưa đăng nhập / truy cập URL thẳng (P0), module chỉ đọc có thật chỉ đọc không, tổng tính trên mọi trang hay chỉ trang hiện tại, kết quả rỗng + export rỗng, double-click action chính, đổi dữ liệu ở module nguồn rồi xem lại (cross-module), hết phiên / F5 (nếu spec im lặng → Q&A) |
+| R-14 | Checklist vùng hay sót | 2026-10-01 | Mỗi module phải tự hỏi: chưa đăng nhập / truy cập URL thẳng (P0), module chỉ đọc có thật chỉ đọc không, tổng tính trên mọi trang hay chỉ trang hiện tại, kết quả rỗng + export rỗng, double-click action chính, đổi dữ liệu ở module nguồn rồi xem lại (cross-module), hết phiên / F5 (nếu spec im lặng → Q&A), lọc / search rồi sang màn khác rồi về (R-97: bộ lọc về mặc định) |
 | R-15 | Khung đã bake vào method | 2026-10-01 | R-07..R-14 + toàn bộ khung giờ nằm ở `test-design-engine.md` (bắt buộc mọi mode); `tc-format.md` đổi sang 11 cột + P0–P3; `techniques.md` thêm PW, BVA 7 điểm, lớp data nghiệp vụ |
 
 Từ batch Đăng nhập MTTQ (2026-10-01, QA chọn «tất cả» 57 mục Jordan):
@@ -163,6 +163,8 @@ Từ HKG wave 5 — Phiếu (2026-10-08; Jordan W5 92 phát hiện, QA chọn «
 | R-94 | Danh mục import lấy từ hệ thống đang chạy, không từ sheet phụ trong file. Case sửa sheet thêm giá trị giả phải từ chối. Tên đơn vị/lĩnh vực khớp mẫu đúng môi trường (UAT≠Prod). Không dùng giá trị rác test làm Pass báo cáo phát hành | 2026-12-15 · MTTQ câu 22–23, TC_IMP_676 | «a - a» trên UAT; Sở TN&MT không có trong danh mục mẫu |
 | R-95 | Field bắt buộc phụ thuộc trạng thái/loại dòng → bảng quyết định (thiếu từng cột/cặp/cả nhóm + case ngược) + đối chứng cùng luật trên form tạo tay nếu có | 2026-12-15 · MTTQ D-37, H01–H05, L-95/L-96 | Cột T theo tình trạng; CreateManual không có ô «Ngày nộp kết quả» riêng |
 | R-96 | Ngưỡng import chưa chốt đơn vị (MB MiB vs thập phân, max dòng, độ dài ô): đo quanh biên / ghi số đo; cấm bỏ dòng im lặng; không chọn một cách hiểu để chấm Pass/Fail | 2026-12-15 · MTTQ câu 13/20/26, L-80 | 200 MB hai cách hiểu; QA bỏ TC_IMP_800 (100k dòng) vì biên đã đủ |
+| R-97 | Lọc / search ở màn A, sang màn khác B, rồi về A → bộ lọc và ô tìm của A về mặc định ban đầu | 2026-12-24 · QA Phuong | Checklist 13.2 + mục 20 #16. Mỗi màn danh sách có tìm / lọc phải có case này. Kỳ vọng: ô tìm trống, droplist / ngày / chip lọc về mặc định, danh sách chưa lọc, trang 1. Spec màn ghi giữ lọc thì theo spec. Phân trang, Làm mới, Back từ chi tiết vẫn giữ lọc như 13.2 / 13.3. |
+| R-98 | Responsive Testing mở rộng cho spec có UI | 2026-12-28 · QA Phuong | 8 chiều, 3 tầng Mandatory / Recommended / Advanced, chọn theo rủi ro + BVA + PW, metadata trong Điều kiện tiên quyết, Responsive Coverage Matrix. Chi tiết `responsive-testing.md`. |
 
 Mẫu quy trình (HKG wave 6 — QA ủy quyền bỏ cổng, D-30):
 
@@ -485,3 +487,7 @@ Hoặc:
 - Nhãn PENDING chỉ phủ đúng kỳ vọng còn treo; phạm vi treo thì đặt ở tiên quyết (Blocked), không nối sau kỳ vọng bảo mật / phân quyền.
 - Trước khi giao: thay mã tạm (Q-NEW-*) bằng mã trong pending/ hoặc D-xx, và rà câu Q-EL đã đóng.
 - Ngưỡng px / cỡ chữ không có trong spec: đo, ghi [ASSUMPTION], không Failed (D-31).
+
+### QA Phuong · lọc / search rồi sang màn khác (2026-12-24)
+- QA chốt: lọc / search ở màn A, sang màn khác B, rồi về A → bộ lọc và ô tìm của A về mặc định ban đầu (`R-97`, checklist 13.2, mục 20 #16).
+- Mỗi màn danh sách có tìm / lọc phải có case này khi gen. Spec của màn ghi giữ lọc thì theo spec và ghi chỗ lệch.

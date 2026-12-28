@@ -147,6 +147,7 @@ Ghi nhận theo bảng:
 - [ ] Tìm kiếm gần đúng (partial match)
 - [ ] Không có kết quả
 - [ ] Case insensitive
+- [ ] Lọc / search rồi sang màn khác, quay lại → bộ lọc về mặc định (R-97)
 
 ### Behavior
 - [ ] Giới hạn số lượng chọn
@@ -229,6 +230,7 @@ Ghi nhận theo bảng:
 - [ ] Network mất kết nối
 - [ ] Double submit
 - [ ] Browser back/forward
+- [ ] Lọc / search ở màn danh sách, sang màn khác, quay lại → bộ lọc về mặc định (R-97)
 
 ---
 

@@ -124,6 +124,10 @@ mobile dọc/ngang · app chạy nền rồi quay lại · có cuộc gọi đ�
 Mục nào spec **không định nghĩa** thì ghi vào Missing kèm ghi chú "cần hỏi", không tính là
 lỗi của tác giả.
 
+**Responsive** (spec có UI): soát theo `.claude/skills/gen-testcase/references/responsive-testing.md` §7.
+Viewport, zoom và OS scaling là điều kiện đo, không flag là số bịa. Breakpoint lấy từ CSS quan sát được
+chấp nhận làm điểm đo của `BVA`. Rule bố cục hoặc ngưỡng px tự đặt để chấm Fail vẫn là Critical.
+
 ### Bước 4 — Phân loại
 
 | Severity | Ý nghĩa |

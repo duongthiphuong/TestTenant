@@ -15,10 +15,19 @@
  *     { "name": "rooms-add", "path": "/admin/meetings/rooms", "triggerSelector": "button:has-text('Thêm mới')", "modalSelector": ".ant-modal, .ant-drawer" }
  *   ]
  * }
+ *
+ * Tùy chọn mở rộng (mặc định tắt, không khai báo thì giữ nguyên hành vi 7 viewport):
+ *   "browser": "chromium" | "webkit" | "firefox"
+ *   "viewports": [{ "id": "mobile320", "width": 320, "height": 568, "hasTouch": true, "isMobile": true }]
+ *   "collectLogs": true            → thêm logs (console error, pageerror, request lỗi) vào từng ô
+ *   "screenshotsForModals": true   → chụp ảnh modal (bỏ qua khi modal.pii = true)
+ *   pages[].checks: [{ "name": "Lưu", "selector": "button:has-text('Lưu')" }]
+ *                                  → thêm checks: hiển thị, nằm trong viewport, nhận click
+ * Runner không đổi Browser Zoom hay OS Scaling.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, webkit, firefox } from 'playwright';
 
 const VIEWPORTS = [
   { id: 'laptop1366', label: 'Laptop 1366×768', width: 1366, height: 768, hasTouch: false, isMobile: false },
@@ -69,14 +78,66 @@ async function collectDomMetrics(page, isTouch) {
   }, isTouch);
 }
 
-const browser = await chromium.launch({ headless: true });
+const ENGINES = { chromium, webkit, firefox };
+const engineName = cfg.browser ?? 'chromium';
+if (!ENGINES[engineName]) {
+  console.error(`browser không hợp lệ: ${engineName}`);
+  process.exit(1);
+}
+const viewports = cfg.viewports
+  ? cfg.viewports.map((v) => {
+      if (!v.id || !Number.isInteger(v.width) || !Number.isInteger(v.height) || v.width <= 0 || v.height <= 0) {
+        console.error(`viewport không hợp lệ: ${JSON.stringify(v)}`);
+        process.exit(1);
+      }
+      return { label: `${v.width}×${v.height}`, hasTouch: false, isMobile: false, ...v };
+    })
+  : VIEWPORTS;
+if (engineName === 'firefox' && viewports.some((v) => v.isMobile)) {
+  console.error('Firefox không hỗ trợ isMobile; hãy tắt isMobile trong viewports');
+  process.exit(1);
+}
+
+function attachLogs(page) {
+  if (!cfg.collectLogs) return null;
+  const logs = [];
+  const push = (type, text) => { if (logs.length < 50) logs.push({ type, text: String(text).slice(0, 300) }); };
+  page.on('console', (m) => { if (m.type() === 'error') push('console', m.text()); });
+  page.on('pageerror', (e) => push('pageerror', e.message));
+  page.on('requestfailed', (r) => push('requestfailed', `${r.method()} ${r.url().split('?')[0]} ${r.failure()?.errorText ?? ''}`));
+  page.on('response', (r) => { if (r.status() >= 400) push('http', `${r.status()} ${r.url().split('?')[0]}`); });
+  return logs;
+}
+
+async function runChecks(page, checks) {
+  const out = [];
+  for (const c of checks) {
+    const loc = page.locator(c.selector).first();
+    if (!(await loc.isVisible().catch(() => false))) {
+      out.push({ name: c.name, visible: false, inViewport: false, clickable: false });
+      continue;
+    }
+    await loc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    const r = await loc.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      const inViewport = b.left >= -2 && b.top >= -2 && b.right <= window.innerWidth + 2 && b.bottom <= window.innerHeight + 2;
+      const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      const clickable = !!hit && (hit === el || el.contains(hit) || (el.labels && [...el.labels].some((l) => l.contains(hit))));
+      return { inViewport, clickable, clipped: el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === 'hidden' };
+    });
+    out.push({ name: c.name, visible: true, ...r });
+  }
+  return out;
+}
+
+const browser = await ENGINES[engineName].launch({ headless: true });
 const pagesMatrix = [];
 const modalsMatrix = [];
 
 try {
   for (const p of cfg.pages ?? []) {
     const row = { name: p.name, path: p.path, pii: !!p.pii, cells: {} };
-    for (const vp of VIEWPORTS) {
+    for (const vp of viewports) {
       const ctx = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         hasTouch: vp.hasTouch,
@@ -84,6 +145,7 @@ try {
         storageState,
       });
       const page = await ctx.newPage();
+      const logs = attachLogs(page);
       const t0 = Date.now();
       let status = 'pass';
       let note = '';
@@ -113,6 +175,8 @@ try {
           await page.screenshot({ path: resolve(outDir, shotRel), type: 'jpeg', quality: 75 });
         }
         row.cells[vp.id] = { status, note, shot: p.pii ? null : shotRel, metrics: m };
+        if (p.checks?.length) row.cells[vp.id].checks = await runChecks(page, p.checks);
+        if (logs) row.cells[vp.id].logs = logs;
       } catch (e) {
         row.cells[vp.id] = { status: 'not_tested', note: String(e.message || e).slice(0, 120), shot: null };
       }
@@ -123,7 +187,7 @@ try {
 
   for (const m of cfg.modals ?? []) {
     const row = { name: m.name, cells: {} };
-    for (const vp of VIEWPORTS) {
+    for (const vp of viewports) {
       const ctx = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         hasTouch: vp.hasTouch,
@@ -131,12 +195,20 @@ try {
         storageState,
       });
       const page = await ctx.newPage();
+      const logs = attachLogs(page);
       try {
         await page.goto(baseUrl + m.path, { waitUntil: 'domcontentloaded', timeout: 45000 });
         await page.locator(m.triggerSelector).first().click({ timeout: 8000 });
         const box = await page.locator(m.modalSelector).first().boundingBox({ timeout: 5000 });
         const cutB = box ? box.y + box.height > vp.height + 2 : false;
         row.cells[vp.id] = { status: cutB ? 'warn' : 'pass', note: cutB ? 'modal bị cắt đáy (cutB)' : '' };
+        if (cfg.screenshotsForModals && !m.pii) {
+          const shotRel = `shots/D/responsive/modal_${m.name}__${vp.id}.jpg`;
+          await page.screenshot({ path: resolve(outDir, shotRel), type: 'jpeg', quality: 75 });
+          row.cells[vp.id].shot = shotRel;
+        }
+        if (m.checks?.length) row.cells[vp.id].checks = await runChecks(page, m.checks);
+        if (logs) row.cells[vp.id].logs = logs;
       } catch (e) {
         row.cells[vp.id] = { status: 'not_tested', note: String(e.message || e).slice(0, 120) };
       }
@@ -150,6 +222,9 @@ try {
 
 writeFileSync(
   resolve(outDir, 'responsive-matrix.json'),
-  JSON.stringify({ viewports: VIEWPORTS, pages: pagesMatrix, modals: modalsMatrix }, null, 2),
+  JSON.stringify({
+    ...(cfg.browser ? { browser: engineName } : {}),
+    viewports, pages: pagesMatrix, modals: modalsMatrix,
+  }, null, 2),
 );
 console.log(`Saved responsive-matrix.json to ${outDir}`);

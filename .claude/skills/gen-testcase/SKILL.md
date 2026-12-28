@@ -94,6 +94,20 @@ Skill `ui-checklist` vẫn dùng để soi spec thiếu behavior (Phần A/B), c
 
 ---
 
+## Shared: Responsive Testing (mọi mode có UI, từ 2026-12-28)
+
+📄 `references/responsive-testing.md` — **đọc trước khi vào mode** khi spec có UI. Spec chỉ có API → ghi `N/A — không có UI`.
+
+- **8 chiều:** Viewport (laptop 12–16 inch, mobile, tablet, desktop) · Mobile Platform (Mobile Web, Native, PWA) · Zoom & Scaling · Orientation · Layout & Content · Interaction · Visual Regression · Breakpoint.
+- **3 tầng:** Mandatory luôn có trong blueprint · Recommended do QA chốt ở cổng duyệt · Advanced chỉ khi QA chọn hoặc spec yêu cầu.
+- **Chọn case theo rủi ro:** `EP` + `BVA` breakpoint + `PW`. Không sinh tích Đề-các, không lặp case chỉ khác nhãn viewport.
+- **Gộp với checklist control:** các dòng responsive/zoom của mục 1, 21, 22 được thực hiện trong nhóm responsive và có ánh xạ trong blueprint để QA duyệt cùng cổng. Không bỏ nội dung nào của checklist.
+- **Format giữ nguyên:** metadata ghi trong Điều kiện tiên quyết. Responsive Coverage Matrix nằm trong mục 8 và 9 của báo cáo 12 mục.
+- **Oracle:** spec không có quy định → `PENDING Q&A #n` / `UNKNOWN` kèm số đo cần ghi nhận.
+- **Automation:** Playwright qua `run-tc` lane `responsive`; native cần Appium hoặc công cụ tương đương. Chỉ `Passed` khi đã chạy thật.
+
+---
+
 ## Hai format workbook — đừng lẫn
 
 | Format | Khi nào | File / chỗ |
@@ -146,7 +160,7 @@ Spec và TC chỉ phủ những gì tài liệu nêu. Các lỗi hay lọt nhấ
 2. **Upload** (`security-audit` Phần 4): mọi điểm upload có spec → case sai đuôi, `.exe`/`.html`/`.svg`, đuôi đúng nội dung sai. Spec không nêu whitelist → `PENDING Q&A`, không tự chọn.
 3. **Vòng đời session** (`security-audit` Phần 2): đổi mật khẩu / khóa / đăng xuất → token cũ bị thu hồi.
 4. **Heuristic UX** (`site-audit` Luồng A): thao tác không hoàn tác có confirm; lỗi server 4xx/5xx có hiện ra UI; key chưa dịch; tiếng Anh lẫn tiếng Việt; form đóng khi đã nhập có hỏi.
-5. **Responsive** (`responsive-audit`): mọi màn/modal có control → ít nhất 1 case ở viewport 1366 và 390. Spec không có ngưỡng → chỉ ghi nhận, không chấm.
+5. **Responsive** (`responsive-audit`): mọi màn/modal có control → ít nhất 1 case ở viewport 1366 và 390. Spec không có ngưỡng → chỉ ghi nhận, không chấm. Mở rộng theo `references/responsive-testing.md`; case 1366/390 là mức nền của tầng Mandatory.
 6. **Hiệu năng tải lạnh** (`fe-perf-audit`): mọi trang chính có case thời gian tới nội dung, ngưỡng lấy từ spec; spec không có → `PENDING Q&A`.
 7. **Trang công khai & route** (`/download-app`, `/agenda`, chính sách, điều khoản, 404): có case mở không đăng nhập, expected không 404 và không lộ key chưa dịch.
 
@@ -250,6 +264,7 @@ Tất cả 4 mode dùng chung:
 - **ai-generative-product.md** — Bước 0 discover + 12 nhóm + AUTO/AI-ASSISTED/HUMAN cho module gen AI (chỉ khi đúng ngữ cảnh)
 - **authz-depth.md** — phân quyền test 3 lớp (UI/Route/API, IDOR, scope, session, race, bulk, import/export)
 - **checklist_case_theo_loai_control.md** — case cần kiểm cho từng loại control, bắt buộc giữ nguyên toàn bộ (xem mục «Checklist case theo loại control» ở trên)
+- **responsive-testing.md** — thiết kế case responsive 8 chiều, 3 tầng phủ, metadata, Responsive Coverage Matrix, báo lỗi và automation. Công cụ: `scripts/responsive-tools.mjs`
 - **import-excel.md** — khi chức năng có Nhập file/Import: pipeline 5 phần, nhãn oracle đề xuất/`[CHỐT]`/quan sát, wave chạy, một-dòng-một-file, dòng nền (đọc cùng checklist mục 13.7)
 
 **Tham chiếu theo yêu cầu (không tự nạp):**

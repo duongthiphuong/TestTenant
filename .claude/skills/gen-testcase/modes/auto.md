@@ -14,6 +14,8 @@
 
 **Bắt buộc trước khi vào workflow:** nạp `references/test-design-engine.md` — pipeline 11 bước, nhãn PENDING/ASSUMPTION, P0–P3, ma trận phủ + gap, báo cáo 12 mục.
 
+**Responsive Testing:** bộ smoke giữ nguyên. Nếu bộ manual có case `[Responsive]`, ghi `responsive-handoff.json` cạnh `auto-testcase.json` để bàn giao `run-tc` lane `responsive` (`references/responsive-testing.md` §9.1). Chỉ đưa case responsive vào `auto-testcase.json` khi QA yêu cầu rõ.
+
 **Workflow:**
 
 ```

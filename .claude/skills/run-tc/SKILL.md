@@ -401,6 +401,8 @@ Không chỉ nhìn bằng mắt — chạy script đo **DOM metrics** trên từ
 - **Cỡ chữ nhỏ**: text nội dung `< 12px` trên mobile.
 - **Menu mobile**: nút hamburger mở/đóng được (kể cả phím `Esc`).
 
+Khi bộ TC có case responsive do `gen-testcase` sinh (metadata `[Responsive]`) hoặc có `responsive-handoff.json`: chạy đúng viewport, zoom, OS scaling và thiết bị ghi trong case. Dùng tùy chọn mở rộng của `scan-responsive.mjs` cho viewport riêng. Browser Zoom và OS Scaling phải đặt thật; không thay bằng `deviceScaleFactor`. Case native cần Appium hoặc thiết bị thật. Chỉ ghi `Passed` cho case đã chạy và có bằng chứng. Chi tiết: `.claude/skills/gen-testcase/references/responsive-testing.md` §8–§9.
+
 ### Lane `security-passive` — Bảo mật thụ động (không phá hoại, chạy được cả trên QC/Prod chỉ đọc)
 
 Không fuzz, không brute-force, không DoS, không gửi payload ghi dữ liệu. Gồm bộ kiểm chuẩn:

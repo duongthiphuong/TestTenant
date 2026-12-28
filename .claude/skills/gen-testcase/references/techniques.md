@@ -91,6 +91,7 @@ Field `Mật khẩu` (8–64 ký tự) → chuỗi dài `7, 8, 9` và `63, 64, 6
 | Số lượng bản ghi | 0 (empty state), 1, ngưỡng phân trang, ngưỡng+1 |
 | Thời gian hết hạn | ngay trước hạn, đúng hạn, ngay sau hạn |
 | Số lần thử / retry | lần cuối được phép, lần vượt giới hạn |
+| Breakpoint responsive | `bp−1 · bp · bp+1`, số lấy từ spec / design / CSS quan sát được (`responsive-testing.md` §2.H) |
 
 Biên `0` và `empty` hay bị bỏ sót — danh sách rỗng, giỏ hàng 0 món, upload 0 file.
 
@@ -147,6 +148,8 @@ thường nằm ở tương tác 2 tham số.
 4. Ràng buộc không khả thi (giá trị A loại trừ B) phải ghi rõ, không sinh case cho tổ hợp đó.
 
 Ví dụ 4 tham số × 3 giá trị = 81 tổ hợp đầy đủ → ~9–10 case pairwise.
+
+Tổ hợp responsive (viewport × trình duyệt × zoom × hướng màn): xem `responsive-testing.md` §3.2; công cụ `../scripts/responsive-tools.mjs pairwise`.
 
 ---
 
@@ -334,6 +337,8 @@ Một case, nhiều bước quan sát (an toàn gộp vì thuần `CL`, không n
    test cả 2.
 5. Filter + số liệu tổng (nếu màn có dòng "Total in view" / KPI) → tổng **tính lại theo dòng
    đang lọc** (trừ khi spec nói tổng luôn tính toàn bộ — bắt đúng theo spec, đây là chỗ hay có bug).
+6. **Rời màn rồi quay lại** (R-97): lọc / search ở màn A, sang màn khác B, về A → bộ lọc và ô
+   tìm về mặc định ban đầu, danh sách chưa lọc. Spec màn ghi giữ lọc thì theo spec.
 
 ⚠ Spec không liệt kê cột nào filter được → ghi `⚠ Qn`, không đoán. Vẫn test ô search + 1 cột
 filter nếu quan sát được trên mockup.
@@ -516,6 +521,13 @@ hold first" chưa chốt) → vẫn sinh case nhưng đánh `⚠ Qn` + kỳ vọ
 
 ---
 
+## RESPONSIVE — Viewport, thiết bị, zoom, hướng màn hình
+
+Dùng các tag có sẵn, không thêm tag mới. Chi tiết ở `responsive-testing.md`.
+Đặt viewport bằng DevTools, đổi zoom trình duyệt hay OS scaling là thao tác QA tự làm được, không thuộc nhóm «giả lập» bị cấm.
+
+---
+
 ## Chống lạm dụng
 
 Các lỗi hay gặp khi máy sinh TC theo kỹ thuật — kiểm lại trước khi xuất blueprint:
@@ -538,4 +550,5 @@ Các lỗi hay gặp khi máy sinh TC theo kỹ thuật — kiểm lại trướ
 | Thiếu filter combo | màn có filter không có GRID-E | Thêm GRID-E (1/AND/OR + operator theo loại cột + Remove all + filter↔tổng) |
 | Thiếu rows-per-page | màn có phân trang không có GRID-F | Thêm GRID-F (từng mức 25/50/100/All + mặc định đúng spec + trang cuối) |
 | Thiếu Print/Export | màn có nút Print/Export/Report không có GRID-G | Thêm GRID-G (mở đúng dialog + tải file thật + **theo filter đang áp**) |
+| Nổ tổ hợp responsive | Mỗi viewport × trình duyệt × zoom một case | Gộp viewport cùng hành vi thành case nhiều bước, dùng `PW` (`responsive-testing.md` §3.2) |
 | Thiếu cross-module | màn nhận dữ liệu auto từ module khác nhưng không có case CROSS-A..E | Quét FSD "6. Cross-Module Dependencies" + dòng auto-fill/auto-sync/auto-hold/Sync Source; mỗi mũi tên "module khác → màn này" ≥ 1 case (xem "## CROSS") |

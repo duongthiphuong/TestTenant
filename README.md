@@ -179,6 +179,8 @@ Sau khi dev sửa: chạy lại đúng nhóm case liên quan (`/run-tc <project>
 | `run-tc` | **chạy test trên hệ thống thật** | result JSON + `BATCH-REPORT.md` + `QUESTIONS.md` + bằng chứng |
 | `log-bug` | sau batch test, log Bug lên Azure DevOps (cổng QA) | work item ADO + cập nhật `BUG-LIST.md` |
 
+`gen-testcase` có thêm phần Responsive Testing cho spec có UI: `.claude/skills/gen-testcase/references/responsive-testing.md`.
+
 `run-tc` là đường chính. Sau batch FAIL đã xác minh → `/log-bug` (không auto tạo ticket). Các file `prompts/PROMPT-*.md` là thế hệ trước, viết tay cho từng dự án — giữ để
 tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
 
