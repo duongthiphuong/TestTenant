@@ -8,7 +8,7 @@ const DN_ADMIN = DN('admin_A');
 const SC_PH = sauCase('hủy/xóa phiên «QA-AUTOTEST <MÃ> <RUN_ID>…»; dọn đơn vị/nhóm QA tạo trong case nếu còn');
 
 const PRE_BD =
-  '- Phiên đã Công bố; `chu_tri` (hoặc quyền điều hành) **Bắt đầu phiên** được trong khung giờ. Không Bắt đầu được (L-02 / ngoài khung) → các vế trong phòng Blocked, không Failed';
+  '- Phiên đã Công bố; `chu_tri` (hoặc `thu_ky`, D-125) **Bắt đầu phiên** được trong khung giờ. Không Bắt đầu được (L-02 / ngoài khung) → các vế trong phòng Blocked, không Failed';
 
 /** Fixture checklist §III — map alias QA có sẵn. Jordan #8: tái dùng trong cùng RUN. */
 const FX =

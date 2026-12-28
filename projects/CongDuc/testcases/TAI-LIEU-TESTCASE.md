@@ -2,6 +2,16 @@
 
 > Bộ test case chính thức: `testcase_CongDuc.xlsx`. File này gộp checklist, blueprint, charter, câu hỏi và báo cáo gen test case (prototype 08–10/12, deep W1–W7, deep A–E, QR wave 1 — đã archive).
 
+## R-97 — Lọc / search rồi rời màn, quay lại (bổ sung 2026-12-24)
+
+Luật QA Phuong: lọc search ở A → sang B → về A thì bộ lọc của A phải reset về ban đầu (checklist 13.2, mục 20 #16).
+
+- Sheet Excel: `R97-Loc-Reset`
+- ID: `CDR97_01` … `CDR97_38` — mỗi màn danh sách quản trị có ô tìm hoặc bộ lọc
+- Màn B: Tổng quan công đức
+- Kỳ vọng: ô tìm trống, droplist / ngày về mặc định, danh sách chưa lọc, trang 1
+- Chạy: `node projects/CongDuc/automation/run-r97-filter-reset.mjs`
+
 ## Mục lục
 
 1. `prototype-20261208/tc_bo_sung_20261209.md`

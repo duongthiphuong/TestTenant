@@ -146,7 +146,7 @@ async function login(browser, alias, { incognito = true } = {}) {
 }
 
 /** Dựng + Công bố một phiên bằng API admin. opts: {tag, startInMin, durMin, attendees:[alias], unit:boolean} */
-async function seedMeeting(adm, ids, tpl, { tag, startInMin = 3, durMin = 90, attendees = ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro'], unit = null, tomorrow = null, locationId = null, contents = 1, dayOffset = 1 }) {
+async function seedMeeting(adm, ids, tpl, { tag, startInMin = 3, durMin = 90, attendees = ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro'], unit = null, tomorrow = null, locationId = null, contents = 1, dayOffset = 1, withAdmin = true }) {
   // Server lưu/so khung giờ theo GIỜ ĐỊA PHƯƠNG VN (không đổi múi) → truyền wall-clock VN (quan sát 2026-10-12: UTC → «Không thể bắt đầu phiên họp ngoài khung thời gian»).
   const title = `QA-AUTOTEST ${tag} ${RUN_ID}`;
   const vn = new Date(Date.now() + 7 * 3600e3);
@@ -161,7 +161,7 @@ async function seedMeeting(adm, ids, tpl, { tag, startInMin = 3, durMin = 90, at
     if (who.status !== 200 || !who.json?.id) throw new Error('Không xác minh được alias admin_A để thêm vào phiên');
     ids.admin_A = who.json.id;
   }
-  const att = [...new Set([...attendees, 'admin_A'])].map((a) => ({ ParticipantType: typeOf[a] || 1, ParticipantId: ids[a] }));
+  const att = [...new Set([...attendees, ...(withAdmin ? ['admin_A'] : [])])].map((a) => ({ ParticipantType: typeOf[a] || 1, ParticipantId: ids[a] }));
   if (unit) att.push({ ParticipantType: unit.type, ParticipantId: unit.id });
   const body = {
     MeetingInformation: { Title: title, TypeId: tpl.typeId, From: isoNoZ(f), To: isoNoZ(to), LocationId: locationId || tpl.locationId, Status: 0, RemindTime: 15, PrepareDocumentStatus: 1,

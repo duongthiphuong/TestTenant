@@ -434,11 +434,11 @@ module.exports = [
     ]),
     U('Bắt đầu & kết thúc', [
       B('ST', 'Công bố ──Bắt đầu──► Đang diễn ra ──Kết thúc──► Hoàn thành', [
-        ['admin: panel Quản trị phiên Công bố → «Bắt đầu phiên họp» → Đang diễn ra', 'P0', '[Observed]'],
+        ['admin không là Chủ trì / Thư ký: panel Quản trị phiên Công bố không cho «Bắt đầu phiên họp»', 'P0', 'D-125 · L-240 #9452'],
         ['chu_tri: Xác nhận tham gia → Tham gia phiên họp → Bắt đầu phiên họp → Đang diễn ra', 'P0', 'README §4.1 · L-02 #7982'],
-        ['thu_ky bắt đầu phiên — ghi nhận quyền', 'P1', 'README §4.1'],
-        ['thanh_vien không có nút Bắt đầu', 'P1', ''],
-        ['Bắt đầu trước giờ bắt đầu dự kiến — ghi nhận', 'P2', '[PENDING Q-HKG-95]'],
+        ['thu_ky bắt đầu phiên được', 'P1', 'README §4.1 · D-125'],
+        ['thanh_vien không có nút Bắt đầu', 'P1', 'D-125'],
+        ['chu_tri bắt đầu từ panel Quản trị trước giờ bắt đầu dự kiến → bị chặn', 'P2', 'Q-HKG-95 · D-125'],
         ['Phiên Bản nháp / Chờ duyệt: panel Quản trị không có «Bắt đầu phiên họp»', 'P1', '[Observed]'],
         ['admin: panel phiên Đang diễn ra → «Kết thúc phiên họp» → Hoàn thành', 'P0', '[chữ: PENDING Q-HKG-98]'],
         ['chu_tri: Kết thúc phiên họp trong phòng → Hoàn thành', 'P1', ''],
@@ -480,7 +480,7 @@ module.exports = [
       B('DT', 'Mục 16 — mỗi ô một case (dữ liệu tạo mới)', [
         ['admin × Bản nháp: Lưu · Gửi Duyệt · Đóng; không có Công bố / Từ chối / Hủy', 'P2', '[Observed]'],
         ['admin × Chờ duyệt: Lưu · Công bố · Từ chối · Đóng', 'P2', '[Observed]'],
-        ['admin × Công bố: form Lưu · Hủy phiên họp · Đóng; panel có Bắt đầu', 'P2', '[Observed]'],
+        ['admin × Công bố: form Lưu · Hủy phiên họp · Đóng; panel không có Bắt đầu khi admin không là Chủ trì / Thư ký', 'P2', '[Observed] · D-125'],
         ['admin × Đang diễn ra: form Lưu · Đóng; panel có Kết thúc', 'P2', '[Observed]'],
         ['quan_ly × Chờ duyệt: Công bố · Từ chối · Đóng, không có Lưu', 'P1', '[Observed]'],
         ['quan_ly × Bản nháp: thấy và làm được gì — ghi nhận', 'P2', '[PENDING Q-HKG-94]'],

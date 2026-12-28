@@ -247,7 +247,7 @@ const cases = [
     PR_UI.concat(['- Case đầu nhóm QTP_UI: làm bước 1–' + DUNG_UI.length + ' dựng phiên cho cả nhóm; đã có phiên QTP_UI của lượt này → bỏ qua bước 1–' + DUNG_UI.length]), TD_UI(),
     DUNG_UI,
     [QT_UI, 'Đọc header panel', 'Đọc vùng trên lưới: ô lọc, bộ đếm, nút thanh công cụ', 'Đọc tiêu đề cột lưới và cây bên trái'],
-    { 2: 'Tiêu đề ' + TIEU(UI) + ' + «dd/mm/yyyy hh:mm - hh:mm» (ngày mai 09:00 - 11:00; ' + L7 + ') + badge «Công bố» + nút «Bắt đầu phiên họp» (QTPH R28 · HKG_VDP_37)',
+    { 2: 'Tiêu đề ' + TIEU(UI) + ' + «dd/mm/yyyy hh:mm - hh:mm» (ngày mai 09:00 - 11:00; ' + L7 + ') + badge «Công bố» + nút «Bắt đầu phiên họp» (QTPH R28 · D-125: người mở panel là Chủ trì)',
       3: '«Lọc theo thành phần chuẩn bị»; bộ đếm «Tổng · Đã duyệt · Từ chối · Chờ duyệt»; nút «Duyệt · Từ chối» trên thanh công cụ (Observed)',
       4: 'Cột «Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Trạng thái · Hành động»; cây Phiên › Chủ đề / Nội dung (Observed). Phần spec UI cũ (QTPH R28: ô tìm theo tiêu đề, bố cục khác) không thấy → ' + SPEC_MM },
     'UI', HOAN_UI),

@@ -235,6 +235,8 @@ const tlt = [
     MO('TLT_117') + ' → gạt «Tự động duyệt» của phiên sang Bật → thêm nhóm ' + TEN('TLT_117', 'Mat') + ' → gạt «Đồng bộ từ phiên họp» của nhóm này sang Tắt → ' + CHON(O_TC, TV) + ' → thêm ' + FILE('TLT_117') + ' vào nhóm này → ' + LUU + ' → ' + GUIDUYET('TLT_117') + ' → ' + CONGBO('TLT_117'),
     [MC('thanh_vien', 'TLT_117') + ' → mở tài liệu', '`thanh_vien` thấy nhóm «Mật» và file đã duyệt'],
     [MC('ho_tro', 'TLT_117') + ' → mở tài liệu', '`ho_tro` không thấy nhóm «Mật»'],
+    [MC('chu_tri', 'TLT_117') + ' → mở tài liệu', '`chu_tri` không được cho xem → không thấy nhóm «Mật» (D-124). Thấy → Failed'],
+    [MC('thu_ky', 'TLT_117') + ' → mở tài liệu', '`thu_ky` không được cho xem → không thấy nhóm «Mật» (D-124). Thấy → Failed'],
   ], 'DT', 'Permission/Role', 'Kịch bản 6'),
 
   t(G_QUYEN, 'HKG_TLT_118', 'Đồng bộ nhóm đang Bật → thành phần tham dự thấy file đã duyệt, không cần chọn người truy cập', 'P1', PF, TD('TLT_118', ' · file ' + FILE('TLT_118')), [
@@ -324,15 +326,18 @@ const tlt = [
     [MO('TLT_131'), 'Còn một nhóm «Mật» ở phiên và một nhóm «Mật» ở nội dung. Hai phạm vi không chặn nhau'],
   ], 'EP', 'Positive variation', 'Trùng tên khác phạm vi'),
 
-  t(G_QUYEN, 'HKG_TLT_132', 'Nhóm tắt đồng bộ: chủ trì, thư ký, người tạo và quản trị phiên vẫn thấy file đã duyệt', 'P1', PF, TD('TLT_132', ' · nhóm ' + TEN('TLT_132', 'Mat') + ' · file ' + FILE('TLT_132')), [
+  t(G_QUYEN, 'HKG_TLT_132', 'Nhóm tài liệu riêng tắt đồng bộ: chủ trì và thư ký không được cấp quyền thì không thấy file đã duyệt', 'P1', PF, TD('TLT_132', ' · nhóm ' + TEN('TLT_132', 'Mat') + ' · người truy cập «' + TV + '» · file riêng ' + FILE('TLT_132') + ' · file chung ' + FILE('TLT_132', 'Chung.pdf')), [
     TAO('TLT_132'),
-    MO('TLT_132') + ' → gạt «Tự động duyệt» của phiên sang Bật → thêm nhóm ' + TEN('TLT_132', 'Mat') + ' → gạt đồng bộ của nhóm này sang Tắt → không chọn chủ trì, thư ký, admin hay «QA-AUTOTEST Quản trị phiên» vào ô truy cập → thêm ' + FILE('TLT_132') + ' vào nhóm → ' + LUU + ' → ' + GUIDUYET('TLT_132') + ' → ' + CONGBO('TLT_132'),
-    ['Lần lượt `chu_tri`, `thu_ky`, `admin_A`, `quan_tri` mở tài liệu phiên', 'Cả bốn đều thấy nhóm «Mật» và file đã duyệt. `quan_tri` không mở được phiên → vế tài khoản đó Blocked, ba vế kia vẫn chấm'],
-  ], 'DT', 'Permission/Role', 'Ban điều hành khi tắt đồng bộ'),
+    MO('TLT_132') + ' → gạt «Tự động duyệt» của phiên sang Bật → thêm ' + FILE('TLT_132', 'Chung.pdf') + ' vào «Tài liệu chung» → thêm nhóm ' + TEN('TLT_132', 'Mat') + ' → ' + MO_CFG_NHOM + ' → gạt «Đồng bộ từ phiên họp» của nhóm này sang Tắt → ô truy cập («Đối tượng được truy cập» hoặc «' + O_TC + '») bỏ hết thẻ có sẵn → ' + CHON('Đối tượng được truy cập', TV) + ' → lưu cấu hình nhóm → thêm ' + FILE('TLT_132') + ' vào nhóm → ' + LUU + ' → ' + GUIDUYET('TLT_132') + ' → ' + CONGBO('TLT_132'),
+    [MO('TLT_132') + ' → mở lại cấu hình nhóm ' + TEN('TLT_132', 'Mat') + ', đọc công tắc đồng bộ và ô truy cập → Đóng form, không sửa', 'Đồng bộ đang Tắt; ô truy cập chỉ có «' + TV + '». Lệch → Blocked, không chấm các bước xem'],
+    [MC('thanh_vien', 'TLT_132') + ' → mở «Tài liệu phiên họp»', '`thanh_vien` thấy nhóm «Mật» và file riêng đã duyệt. Không thấy → Failed'],
+    [MC('chu_tri', 'TLT_132') + ' → mở «Tài liệu phiên họp»', '`chu_tri` thấy file chung; không thấy nhóm «Mật» và không thấy file riêng (D-124). Thấy nhóm hoặc file riêng → Failed, gắn L-244 #9456. Không thấy cả file chung → Blocked'],
+    [MC('thu_ky', 'TLT_132') + ' → mở «Tài liệu phiên họp»', '`thu_ky` thấy file chung; không thấy nhóm «Mật» và không thấy file riêng (D-124). Thấy nhóm hoặc file riêng → Failed, gắn L-244 #9456. Không thấy cả file chung → Blocked'],
+  ], 'DT', 'Permission/Role', 'D-124 · L-244 #9456'),
 
-  t(G_QUYEN, 'HKG_TLT_133', 'Người được chọn truy cập khi đồng bộ tắt: không tải lên, không thấy file Chờ duyệt của người khác', 'P1', PF, TD('TLT_133', ' · người truy cập «' + TV + '» · người chuẩn bị nhóm «' + HT + '» · nhóm ' + TEN('TLT_133', 'Mat') + ' · file chờ ' + FILE('TLT_133') + ' · file đã duyệt ' + FILE('TLT_133', 'TL-CT.docx', 'valid/valid_docx_50KB.docx')), [
+  t(G_QUYEN, 'HKG_TLT_133', 'Người được chọn truy cập khi đồng bộ tắt: không tải lên, không thấy file Chờ duyệt của người khác', 'P1', PF, TD('TLT_133', ' · người truy cập «' + TV + '» và «QA-AUTOTEST Chủ trì» (để chủ trì tải file đã duyệt — D-124) · người chuẩn bị nhóm «' + HT + '» · nhóm ' + TEN('TLT_133', 'Mat') + ' · file chờ ' + FILE('TLT_133') + ' · file đã duyệt ' + FILE('TLT_133', 'TL-CT.docx', 'valid/valid_docx_50KB.docx')), [
     TAO('TLT_133'),
-    MO('TLT_133') + ' → gạt «Tự động duyệt» sang Tắt → thêm nhóm ' + TEN('TLT_133', 'Mat') + ' → gạt đồng bộ sang Tắt → ' + CHON(O_TC, TV) + ' → chọn người chuẩn bị nhóm «' + HT + '» → ' + LUU + ' → ' + GUIDUYET('TLT_133') + ' → ' + CONGBO('TLT_133'),
+    MO('TLT_133') + ' → gạt «Tự động duyệt» sang Tắt → thêm nhóm ' + TEN('TLT_133', 'Mat') + ' → gạt đồng bộ sang Tắt → ' + CHON(O_TC, TV) + ' → ' + CHON(O_TC, 'QA-AUTOTEST Chủ trì') + ' (D-124: chủ trì phải được cấp quyền xem mới vào được nhóm) → chọn người chuẩn bị nhóm «' + HT + '» → ' + LUU + ' → ' + GUIDUYET('TLT_133') + ' → ' + CONGBO('TLT_133'),
     'Đăng nhập `ho_tro` → thêm ' + FILE('TLT_133') + ' vào nhóm «Mật»',
     'Đăng nhập `chu_tri` → thêm ' + FILE('TLT_133', 'TL-CT.docx', 'valid/valid_docx_50KB.docx') + ' vào nhóm «Mật»',
     ['Đăng nhập `thanh_vien` → mở tài liệu → thử thêm một file vào nhóm «Mật»', 'Thấy file Đã duyệt của chủ trì. Không thấy file Chờ duyệt của `ho_tro`. Không tải thêm được'],

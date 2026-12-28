@@ -2383,6 +2383,57 @@ CASES.HKG_TLC_137 = async () => {
 
 // ─── TLT ─────────────────────────────────────────────────────
 
+/** Mở cấu hình đúng nhóm có tên gName (openGroupCfg chọn nhóm gốc trước). */
+async function openNamedGroupCfg(page, gName) {
+  const modal = page
+    .locator('.meeting-doc-group-modal:visible, .ant-modal:visible:not(.meeting-page-shell-container), [role=dialog]:visible')
+    .filter({ hasText: /Cấu hình nhóm|Tên nhóm/i })
+    .filter({ hasNot: page.locator('.ant-tabs-tab') })
+    .last();
+  await page.getByText(gName).first().click({ force: true }).catch(() => null);
+  await page.waitForTimeout(800);
+  await page.locator('button').filter({ hasText: /^\s*Cấu hình\s*$/ }).first().click({ force: true, timeout: 8000 }).catch(() => null);
+  await page.waitForTimeout(1200);
+  if (!(await modal.count())) return null;
+  const vals = await modal.locator('input').evaluateAll((els) => els.map((e) => e.value)).catch(() => []);
+  if (!vals.includes(gName)) return null;
+  const adv = modal.locator('.ant-collapse-header').filter({ hasText: /Cấu hình nâng cao/i }).first();
+  if ((await adv.count()) && (await adv.getAttribute('aria-expanded').catch(() => null)) !== 'true') {
+    await adv.click({ force: true }).catch(() => null);
+    await page.waitForTimeout(500);
+  }
+  return modal;
+}
+async function syncOf(page, modal, on) {
+  const sw = modal.locator('.ant-switch').first();
+  if (!(await sw.count())) return { ok: false, checked: null };
+  const cur = await sw.evaluate((e) => e.classList.contains('ant-switch-checked'));
+  if (on !== null && cur !== on) { await sw.click({ force: true }); await page.waitForTimeout(700); }
+  return { ok: true, checked: await sw.evaluate((e) => e.classList.contains('ant-switch-checked')) };
+}
+async function saveNamedGroupCfg(page, modal) {
+  await modal.getByText(/Cấu hình nhóm tài liệu/).first().click({ force: true }).catch(() => null);
+  await page.waitForTimeout(300);
+  await modal.getByRole('button', { name: /^\s*(Lưu cấu hình|Lưu)\s*$/ }).last().click({ force: true }).catch(() => null);
+  await page.waitForTimeout(1200);
+}
+async function readAccess(page, modal) {
+  const raw = (await modal.innerText().catch(() => '')) || '';
+  const text = raw.replace(/\s+/g, ' ');
+  const seg = (text.match(/(?:Đối tượng được truy cập|Nhóm truy cập tài liệu|Người truy cập)\s*(.*?)(?:Người soạn thảo nhóm|Cá nhân\/ Đơn vị chuẩn bị|$)/) || [])[1] || '';
+  const tags = seg.match(/QA[\s-]*AUTOTEST (Thành viên|Chủ trì|Thư ký|Hỗ trợ|Người duyệt TL|Người được ủy quyền)|QA_\w+|\badmin\b/g) || [];
+  return { tags, text: text.slice(0, 600) };
+}
+async function clearAccess(page, modal) {
+  const sel = modal.locator('.ant-select').first();
+  for (let i = 0; i < 10; i++) {
+    const x = sel.locator('.ant-select-selection-item-remove').first();
+    if (!(await x.count())) break;
+    await x.click({ force: true }).catch(() => null);
+    await page.waitForTimeout(250);
+  }
+}
+
 CASES.HKG_TLT_117 = async () => {
   const id = 'HKG_TLT_117';
   const title = `QA-AUTOTEST TLT_117 ${RUN}`;
@@ -2393,13 +2444,15 @@ CASES.HKG_TLT_117 = async () => {
     await gotoTab(page, 'Tài liệu');
     await setAutoApprove(page, true);
     await addGroupNamed(page, gName);
-    if (!(await openGroupCfg(page, 'Mat'))) return blk(id, 'Không mở được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-cfg')], title);
-    const sync = await toggleByLabel(page, 'Đồng bộ từ phiên họp', false, 'last');
+    const modal = await openNamedGroupCfg(page, gName);
+    if (!modal) return blk(id, 'Không mở được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-cfg')], title);
+    const sync = await syncOf(page, modal, false);
     if (!sync.ok) return rec(id, 'FAIL', { summary: 'Không thấy công tắc «Đồng bộ từ phiên họp» trong cấu hình nhóm (D-102 → UI thiếu)', evidence: [...ev, await shot(page, id, 'no-sync')], title });
+    await clearAccess(page, modal);
     const pk = await pickAny(page, LB.TC, TV_NAME);
     ev.push(await shot(page, id, 'cfg-nhom'));
     if (!pk.ok) return pickFail(id, 'Người truy cập nhóm', pk, ev, title);
-    await saveCfg(page);
+    await saveNamedGroupCfg(page, modal);
     const up = await uploadProbe(page, new RegExp(reEsc(gName)), f);
     if (!up.uploaded) return blk(id, 'Admin không tải được file vào nhóm Mat: ' + up.reason, ev, title);
     await clickSave(page);
@@ -2409,8 +2462,14 @@ CASES.HKG_TLT_117 = async () => {
       { name: 'thanh_vien thấy nhóm Mật', ok: v.t.includes(gName) },
       { name: 'thanh_vien thấy file đã duyệt', ok: v.t.includes(f.stem) },
     ];
-    return fin(id, checks, ev, title, 'Người truy cập được chọn thấy nhóm + file');
-  });
+    const legs = [];
+    for (const alias of ['ho_tro', 'chu_tri', 'thu_ky']) {
+      const o = await viewDocsAs(alias, mid, id, ev, `${alias}-xem`);
+      if (o.blocked) { legs.push(`${alias}: ${o.blocked}`); continue; }
+      checks.push({ name: `${alias} không thấy nhóm Mật (D-124)`, ok: !o.t.includes(gName) && !o.t.includes(f.stem) });
+    }
+    return fin(id, checks, ev, title, 'Chỉ người được cấp quyền xem thấy nhóm + file', { legs });
+  }, ['ho_tro']);
 };
 
 CASES.HKG_TLT_118 = async () => {
@@ -2738,44 +2797,50 @@ CASES.HKG_TLT_132 = async () => {
   if (needFix()) return blk(id, 'Thiếu fixture PDF', [], title);
   const gName = `QA-AUTOTEST TLT_132 ${RUN} Mat`;
   const f = fx(id, 'TL1');
+  const chung = fx(id, 'Chung');
   return withMeetingRoles(id, title, async ({ page, ev, mid }) => {
     await gotoTab(page, 'Tài liệu');
     await setAutoApprove(page, true);
+    const upC = await uploadProbe(page, null, chung);
+    if (!upC.uploaded) return blk(id, 'Admin không tải được file chung: ' + upC.reason, [...ev, await shot(page, id, 'no-chung')], title);
     await addGroupNamed(page, gName);
-    if (!(await openGroupCfg(page, 'Mat'))) return blk(id, 'Không mở được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-cfg')], title);
-    const sync = await toggleByLabel(page, 'Đồng bộ từ phiên họp', false, 'last');
+    let modal = await openNamedGroupCfg(page, gName);
+    if (!modal) return blk(id, 'Không mở được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-cfg')], title);
+    const sync = await syncOf(page, modal, false);
     if (!sync.ok) return rec(id, 'FAIL', { summary: 'Không thấy công tắc «Đồng bộ từ phiên họp» trong cấu hình nhóm (D-102 → UI thiếu)', evidence: [...ev, await shot(page, id, 'no-sync')], title });
-    await saveCfg(page);
+    await clearAccess(page, modal);
+    const pk = await pickAny(page, LB.TC, TV_NAME);
+    ev.push(await shot(page, id, 'cfg-nhom'));
+    if (!pk.ok) return pickFail(id, 'Người truy cập nhóm', pk, ev, title);
+    await saveNamedGroupCfg(page, modal);
     const up = await uploadProbe(page, new RegExp(reEsc(gName)), f);
     if (!up.uploaded) return blk(id, 'Admin không tải được file vào nhóm Mat: ' + up.reason, ev, title);
     await clickSave(page);
     ev.push(await shot(page, id, 'admin-cau-hinh'));
-    // L-207 Mong đợi: chu_tri / thu_ky / admin_A (và quan_tri nếu mở được) — quan_tri là soft/out-of-scope khi no-menu.
+    await gotoMeetingEdit(page, mid);
+    await gotoTab(page, 'Tài liệu');
+    modal = await openNamedGroupCfg(page, gName);
+    if (!modal) return blk(id, 'Không mở lại được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-readback')], title);
+    const back = await syncOf(page, modal, null);
+    const acc = await readAccess(page, modal);
+    ev.push(await shot(page, id, 'cfg-readback'));
+    await cancelCfg(page);
+    const onlyTv = acc.tags.length === 1 && /QA_TV|Thành viên/i.test(acc.tags[0]);
+    if (back.checked !== false || !onlyTv) return blk(id, `Cấu hình nhóm đọc lại lệch: đồng bộ=${back.checked}; truy cập=${acc.tags.join(', ') || '(trống)'}`, ev, title);
+    // D-124: chỉ người được cấp quyền xem mới thấy; chu_tri / thu_ky không ngoại lệ.
     const checks = [];
     const legs = [];
-    const softNotes = [];
-    for (const alias of ['chu_tri', 'thu_ky', 'admin_A', 'quan_tri']) {
+    const tv = await viewDocsAs('thanh_vien', mid, id, ev, 'thanh_vien-xem');
+    if (tv.blocked) legs.push(`thanh_vien: ${tv.blocked}`);
+    else checks.push({ name: 'thanh_vien thấy nhóm Mật + file riêng', ok: tv.t.includes(gName) && tv.t.includes(f.stem) });
+    for (const alias of ['chu_tri', 'thu_ky']) {
       const v = await viewDocsAs(alias, mid, id, ev, `${alias}-xem`);
-      if (v.blocked) {
-        if (alias === 'quan_tri') {
-          softNotes.push(`quan_tri out-of-scope/tool: ${v.blocked}`);
-          continue;
-        }
-        legs.push(`${alias}: ${v.blocked}`);
-        continue;
-      }
-      const ok = v.t.includes(gName) && v.t.includes(f.stem);
-      if (alias === 'quan_tri') {
-        softNotes.push(`quan_tri đo được: ${ok ? 'thấy Mat+file' : 'không thấy Mat+file'}`);
-        continue;
-      }
-      checks.push({ name: `${alias} thấy nhóm Mật + file đã duyệt`, ok });
+      if (v.blocked) { legs.push(`${alias}: ${v.blocked}`); continue; }
+      const leaked = v.t.includes(gName) || v.t.includes(f.stem);
+      if (!leaked && !v.t.includes(chung.stem)) { legs.push(`${alias}: không thấy cả file chung`); continue; }
+      checks.push({ name: `${alias} không thấy nhóm Mật và file riêng (D-124 · L-244 #9456)`, ok: !leaked });
     }
-    return fin(id, checks, ev, title, 'chu_tri/thu_ky/admin thấy khi tắt đồng bộ (L-207)', {
-      legs,
-      softNotes,
-      toolNote: softNotes.join('; ') || 'quan_tri không chạy',
-    });
+    return fin(id, checks, ev, title, 'chu_tri/thu_ky không thấy nhóm tài liệu riêng (D-124)', { legs });
   });
 };
 
@@ -2795,15 +2860,18 @@ CASES.HKG_TLT_133 = async () => {
       await gotoTab(page, 'Tài liệu');
       await setAutoApprove(page, false);
       await addGroupNamed(page, gName);
-      if (!(await openGroupCfg(page, 'Mat'))) return blk(id, 'Không mở được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-cfg')], title);
-      const sync = await toggleByLabel(page, 'Đồng bộ từ phiên họp', false, 'last');
+      const modal = await openNamedGroupCfg(page, gName);
+      if (!modal) return blk(id, 'Không mở được cấu hình nhóm Mat', [...ev, await shot(page, id, 'no-cfg')], title);
+      const sync = await syncOf(page, modal, false);
       if (!sync.ok) return rec(id, 'FAIL', { summary: 'Không thấy công tắc «Đồng bộ từ phiên họp» trong cấu hình nhóm (D-102 → UI thiếu)', evidence: [...ev, await shot(page, id, 'no-sync')], title });
       const p1 = await pickAny(page, LB.TC, TV_NAME);
       if (!p1.ok) return pickFail(id, 'Người truy cập nhóm', p1, ev, title);
+      const pCt = await pickAny(page, LB.TC, 'QA-AUTOTEST Chủ trì');
+      if (!pCt.ok) return pickFail(id, 'Người truy cập nhóm (chu_tri)', pCt, ev, title);
       const p2 = await pickAny(page, LB.CB, HT_NAME);
       if (!p2.ok) return pickFail(id, 'Người chuẩn bị nhóm', p2, ev, title);
       ev.push(await shot(page, id, 'cfg-nhom'));
-      await saveCfg(page);
+      await saveNamedGroupCfg(page, modal);
       await clickSave(page);
       const ht = await roleUploads('ho_tro', title, id, ev, [{ key: 'ht', target: gRe, file: fHt }]);
       if (ht.blocked) return blk(id, ht.blocked, ev, title);

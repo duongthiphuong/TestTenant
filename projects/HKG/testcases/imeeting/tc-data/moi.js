@@ -10,7 +10,7 @@ const PRE_DV = (id) =>
   '- Đã có đơn vị `QA-AUTOTEST ' + id + ' <RUN_ID> DV` với trưởng `QA-AUTOTEST Chủ trì` (tab Cấu hình đơn vị) và ≥3 thành viên gồm A=`QA-AUTOTEST Thành viên`, B=`QA-AUTOTEST Hỗ trợ`, C=`QA-AUTOTEST Người duyệt TL` (không trùng trưởng). Thiếu → làm khối «Dựng nhanh ĐV» 3 bước đầu case';
 const PRE_NTG = (id) =>
   '- Đã có nhóm `QA-AUTOTEST ' + id + ' <RUN_ID> NH` gồm ≥3 User (thanh_vien, ho_tro, nguoi_duyet_tl / nguoi_uy_quyen). Thiếu → «Dựng nhanh Nhóm» 3 bước đầu case';
-const PRE_BD = '- Phiên đã Công bố; `chu_tri` (hoặc quyền điều hành) **Bắt đầu phiên** được trong khung giờ. Không Bắt đầu được (L-02 / ngoài khung) → các vế trong phòng Blocked, không Failed (Jordan #5)';
+const PRE_BD = '- Phiên đã Công bố; `chu_tri` (hoặc `thu_ky`, D-125) **Bắt đầu phiên** được trong khung giờ. Không Bắt đầu được (L-02 / ngoài khung) → các vế trong phòng Blocked, không Failed (Jordan #5)';
 const DUNG_DV = (id) =>
   'Dựng nhanh ĐV (bỏ qua nếu đã có): Quản trị HT › Đơn vị → Thêm `QA-AUTOTEST ' + id + ' <RUN_ID> DV` → tab Thành viên → Thêm thành viên (popup **bắt buộc chọn trưởng** = `QA-AUTOTEST Chủ trì`, thiếu control → Failed L-148 #8817) + thêm A=`QA-AUTOTEST Thành viên`, B=`QA-AUTOTEST Hỗ trợ`, C=`QA-AUTOTEST Người duyệt TL`. Không né bằng Cấu hình › Thay đổi'
 const DUNG_NH = (id) =>

@@ -27,7 +27,7 @@
 ---
 
 Môi trường: `https://i-attendance.ddns.net/sgddtlangson` (Staging · giả lập)
-Kiểm lần cuối: **2026-12-22** · Nguồn: `manual` · ADO: Portal / Portal Team
+Kiểm lần cuối: **2026-12-24** · Nguồn: `run-tc` R-97 · ADO: Portal / Portal Team
 
 ### L-01 · [Điểm danh thông minh] [Học sinh] File mẫu import: cột «Mã trường» bắt buộc nhưng chưa bôi vàng — **Trung bình**
 
@@ -606,5 +606,25 @@ Kiểm lần cuối: **2026-12-22** · Nguồn: `manual` · ADO: Portal / Portal
 **Case:** `SATUI_128` · **Chạy lại:** `manual`
 
 **ADO:** #9439 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9439
+
+---
+
+### L-38 · [Điểm danh thông minh][Danh sách] Lọc/tìm kiếm không reset khi rời màn rồi quay lại — **chỉnh trên ADO**
+
+**Luật:** R-97 / checklist 13.2 #16 — lọc search ở A → sang B → về A thì phải reset bộ lọc của A về ban đầu
+
+**Môi trường:** `https://i-attendance.ddns.net/sgddtlangson` · UI v1.1.2.2 · commit `ae0aa543` (cây làm việc bẩn) · 2026-12-24 · `admin_A`
+
+**Tái hiện:** Mở màn danh sách A bằng menu → lọc/search trên A → menu sang Thống kê → menu về A → xem ô tìm / dropdown.
+
+**Mong đợi:** Về A: ô tìm trống, bộ lọc về mặc định, danh sách chưa lọc, trang 1.
+
+**Thực tế:** 11 màn giữ bộ lọc cũ. Giữ từ khóa `R97KHONGCO`: Trường học, Học sinh, Giáo viên / nhân viên, Thiết bị, Giám sát thiết bị, Điểm danh theo buổi. Giữ dropdown trường học: Lịch học, ngày nghỉ; Hoạt động thiết bị; Báo cáo đã lưu; Lập lịch báo cáo; Nhật ký đồng bộ.
+
+**Bằng chứng:** `results/r97-filter-reset-v3-2026-12-24T08-46-53/evidence/` (ảnh `4-ve-A` của 11 màn FAIL)
+
+**Case:** `R97_M03, R97_M07, R97_M25, R97_M04, R97_M11, R97_M15, R97_M24, R97_M16, R97_M17, R97_M06, R97_M29` · **Chạy lại:** `node projects/SmartAttend/automation/run-r97-filter-reset-v3.mjs`
+
+**ADO:** #9441 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9441
 
 ---

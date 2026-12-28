@@ -287,6 +287,8 @@ Không tạo ticket mới.
 
 **Chấm lại 21/12 chiều (QA):** case gốc FAIL so với Expected ticket (nội dung vẫn [2] sau giờ kết thúc) → **REOPEN**. ADO comment + To Do.
 
+**D-123 / D-124 24/12/2026:** QA đánh **Done** phần nội dung không tự kết thúc. Nội dung có thể kéo dài ngoài dự tính; chỉ cần cảnh báo. Kỳ vọng cũ «nội dung phải tự kết thúc» không còn là lỗi. Chưa đóng ADO #8495 trong lượt này. Đo 24/12: có đếm ngược «Phiên họp kết thúc sau m:ss»; `results/d123-remeasure-2026-12-24T09-32-31/`.
+
 ---
 
 ### L-109 · [Quản trị phiên] Phiên Đã hủy vẫn còn Duyệt / Từ chối tài liệu
@@ -827,6 +829,8 @@ Không tạo ticket mới.
 **Recheck 21/12/2026 (verify-bug RFT Phuong):** runner gốc `HKG_LT_8869` không còn. Probe panel Ghi chú trống (chưa gửi note). → **BLOCKED**. `results/verify-rft-phuong-20261221/VERIFY-8869.md`.
 
 **Chạy lại 21/12 chiều theo bước ticket:** phiên Đang diễn ra, tạo 2 ghi chú. Có thời gian, ghi chú cũ ở trên. Người tạo hiện «—». → **REOPEN**. ADO comment + To Do. Evidence: `results/verify-rft-phuong-20261221/probe-ticket-retry-2026-12-21T08-22-00`.
+
+**QA 28/12/2026:** tên người ghi vẫn hiện «—». Giữ #8869, không tạo ticket mới.
 
 ---
 
@@ -1759,5 +1763,275 @@ Không tạo ticket mới.
 **Evidence:** `results/import-export-20261222/evidence/HKG_IE_17-bad-email.png` · `results/import-export-20261222/RESULT.json`
 
 **ADO:** [#9415](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9415) · Area `eCabinet\Features\MeetingsManagement`
+
+---
+
+### L-236 · [Ghi chú] Người dùng xem được ghi chú của người khác trong phiên họp — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 1) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · README «Ghi chú cá nhân — chỉ mình thấy» · HKG_GCN_70 · phần tên người ghi hiện «—» trùng L-173 #8869 nên không log lại
+
+**Tái hiện:** user_A và user_B cùng tham gia một phiên họp đang diễn ra. → user_A mở mục Ghi chú và tạo một ghi chú. → user_B mở mục Ghi chú trong cùng phiên họp.
+
+**Mong đợi:** Ghi chú là ghi chú cá nhân. Mỗi người chỉ thấy ghi chú do chính mình tạo.
+
+**Thực tế:** user_B nhìn thấy ghi chú do user_A tạo.
+
+**Case:** `MANUAL-GCN-XEM-GHI-CHU-NGUOI-KHAC` · liên quan `HKG_GCN_70` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9448](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9448)
+
+---
+
+### L-237 · [Phiếu biểu quyết] Sửa phiếu đang biểu quyết bị chặn bởi lỗi «Vui điền đầy đủ…» — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 2) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · R-34 (sửa phiếu Đang biểu quyết: phần giao diện cho phép sửa)
+
+**Tái hiện:** Mở một phiếu biểu quyết đang ở trạng thái Đang biểu quyết. → Chọn sửa phiếu, chỉnh phần thông tin được phép sửa. → Bấm Lưu.
+
+**Mong đợi:** Người có quyền lưu được thay đổi trên các trường được phép sửa của phiếu Đang biểu quyết. Nếu có trường bắt buộc còn thiếu thì hệ thống chỉ rõ trường đó.
+
+**Thực tế:** Hệ thống báo lỗi «Vui điền đầy đủ…» và chặn việc sửa phiếu.
+
+**Case:** `MANUAL-PLP-SUA-PHIEU-DANG-BIEU-QUYET` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh và chuỗi thông báo lỗi đầy đủ.
+
+**ADO:** [#9449](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9449)
+
+---
+
+### L-238 · [Điểm danh] Kết thúc điểm danh báo thất bại nhưng vẫn kết thúc, phiên sau không kết thúc được điểm danh — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 3) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · Khác #9007 (điểm danh hộ sau khi kết thúc, Done) và #8539 (HTTP 403, Done)
+
+**Tái hiện:** Chủ trì vào một phiên họp đang diễn ra. → Bấm Kết thúc điểm danh và quan sát thông báo cùng trạng thái điểm danh. → Sang phiên họp tiếp theo đang diễn ra và bấm Kết thúc điểm danh.
+
+**Mong đợi:** Kết thúc điểm danh thành công thì hệ thống báo thành công và cập nhật đúng trạng thái. Nếu báo thất bại thì trạng thái điểm danh giữ nguyên. Ở các phiên họp tiếp theo vẫn kết thúc điểm danh bình thường.
+
+**Thực tế:** Ở phiên đầu, hệ thống báo kết thúc điểm danh thất bại nhưng điểm danh vẫn được kết thúc. Sang phiên họp tiếp theo thì không kết thúc được điểm danh.
+
+**Case:** `MANUAL-DD-KET-THUC-DIEM-DANH` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh và nội dung thông báo thất bại.
+
+**ADO:** [#9450](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9450)
+
+---
+
+### L-239 · [Phiếu biểu quyết] Chi tiết biểu quyết ghi 2/3 nhưng cả 3 người đều hiện «Đã biểu quyết» — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 4) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · Khác #8378 (số liệu phương án, Done)
+
+**Tái hiện:** Có một phiếu biểu quyết với 3 người tham gia biểu quyết. → Mở chi tiết biểu quyết của phiếu. → Đối chiếu số người đã biểu quyết với trạng thái của từng người.
+
+**Mong đợi:** Số tổng và trạng thái từng người khớp nhau. Chỉ người đã gửi phiếu mới hiện «Đã biểu quyết», người chưa gửi hiện trạng thái chưa biểu quyết.
+
+**Thực tế:** Số tổng ghi 2/3 nhưng danh sách chi tiết hiển thị cả 3 người đều ở trạng thái «Đã biểu quyết».
+
+**Case:** `MANUAL-PLP-LECH-SO-BIEU-QUYET` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9451](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9451)
+
+---
+
+### L-240 · [Quản trị phiên] Bắt đầu được phiên họp từ màn quản trị khi không phải Chủ trì hoặc Thư ký — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 5) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · D-125 · lệch kỳ vọng cũ của HKG_VDP_37
+
+**Tái hiện:** Có một phiên họp đã Công bố, đã phân Chủ trì và Thư ký. → Đăng nhập bằng tài khoản không được phân làm Chủ trì hoặc Thư ký của phiên đó. → Mở màn quản trị của phiên và bấm Bắt đầu phiên họp.
+
+**Mong đợi:** Chỉ người được phân làm Chủ trì hoặc Thư ký của phiên mới được bắt đầu phiên họp. Người tham dự và các tài khoản khác không bắt đầu được, kể cả từ màn quản trị.
+
+**Thực tế:** Từ màn quản trị, người dùng bắt đầu được phiên họp dù không được phân làm Chủ trì hoặc Thư ký của phiên.
+
+**Case:** `MANUAL-VDP-BAT-DAU-TU-QUAN-TRI` · liên quan `HKG_VDP_37` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9452](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9452)
+
+---
+
+### L-241 · [Email mời họp] Người được mời không nhận được email mời họp — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 6) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · Liên quan HKG_GME_109 (phần thực nhận trước đây BLOCKED theo D-44)
+
+**Tái hiện:** Tạo phiên họp, thêm người tham dự có địa chỉ email hợp lệ. → Bật gửi email mời họp và điền đủ tiêu đề, nội dung email. → Lưu và công bố phiên họp. → Kiểm tra hộp thư của người được mời.
+
+**Mong đợi:** Người được mời nhận được email mời họp với đúng tiêu đề và nội dung đã cấu hình.
+
+**Thực tế:** Người được mời không nhận được email mời họp.
+
+**Case:** `MANUAL-GME-KHONG-NHAN-MAIL-MOI` · liên quan `HKG_GME_109` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh, thời điểm gửi và hộp thư đã kiểm tra.
+
+**ADO:** [#9453](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9453)
+
+---
+
+### L-242 · [Diễn biến] Gắn thẻ người tham dự thì tên người gửi hiện thành người được gắn thẻ — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 7) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · D-123 mục 1
+
+**Tái hiện:** Chủ trì vào phiên họp đang diễn ra và mở panel Diễn biến. → Trong ô nhập diễn biến, gõ @ để gắn thẻ một người tham dự (user_B) và nhập nội dung. → Bấm Gửi diễn biến và quan sát tên người gửi trên dòng vừa tạo.
+
+**Mong đợi:** Tên người gửi là người đã thực sự gửi diễn biến (Chủ trì). Tên người được gắn thẻ hiển thị ở phía dưới trong khung chat và được ghi rõ để không nhầm với tên người gửi.
+
+**Thực tế:** Tên người gửi trên dòng diễn biến hiển thị là user_B, tức người được gắn thẻ.
+
+**Case:** `MANUAL-DBP-TAG-SAI-NGUOI-GUI` · liên quan `HKG_DBP_08, HKG_DBP_09` · **Chạy lại:** `manual`
+
+**Evidence:** `projects/HKG/results/d123-remeasure-2026-12-24T09-32-31/evidence/tag-sau-gui.png`
+
+**ADO:** [#9454](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9454)
+
+---
+
+### L-243 · [Điều hành phiên] Thiếu cảnh báo khi nội dung phiên họp hết giờ — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 8) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · D-123 mục 2 · D-124 · khác L-101 #8495 (kỳ vọng cũ nội dung tự kết thúc đã bỏ)
+
+**Tái hiện:** Tạo phiên họp có nội dung với giờ kết thúc sớm hơn giờ kết thúc của phiên. → Bắt đầu phiên họp và bắt đầu nội dung đó. → Chờ tới giờ kết thúc của nội dung và quan sát màn hình.
+
+**Mong đợi:** Khi nội dung hết giờ, hệ thống hiện cảnh báo cho nội dung đó. Nội dung không bắt buộc tự kết thúc vì có thể kéo dài hơn dự kiến.
+
+**Thực tế:** Khi nội dung hết giờ, hệ thống không hiện cảnh báo nào cho nội dung. Chỉ thấy cảnh báo khi cả phiên họp gần hết giờ.
+
+**Case:** `MANUAL-DHP-THIEU-CANH-BAO-NOI-DUNG` · liên quan `HKG_DHP_28` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9455](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9455)
+
+---
+
+### L-244 · [Tài liệu phiên] Chủ trì và Thư ký xem được tài liệu riêng dù không được cấp quyền xem — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 9) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · D-124 · thay hướng cũ của #8958 / HKG_TLT_132
+
+**Tái hiện:** Trong phiên họp, tạo một nhóm tài liệu riêng. → Tắt «Đồng bộ từ phiên họp» và chỉ chọn user_B ở «Đối tượng được truy cập». → Thêm tài liệu vào nhóm đó, lưu và công bố phiên họp. → Lần lượt đăng nhập bằng Thư ký và Chủ trì của phiên, mở Tài liệu phiên họp.
+
+**Mong đợi:** Chỉ người được cấp quyền xem mới thấy tài liệu riêng. Chủ trì và Thư ký không có ngoại lệ nếu không được cấp quyền xem.
+
+**Thực tế:** Thư ký và Chủ trì vẫn nhìn thấy tài liệu riêng dù không nằm trong danh sách được cấp quyền xem.
+
+**Case:** `MANUAL-TLT-TAI-LIEU-RIENG` · liên quan `HKG_TLT_42, HKG_TLT_117, HKG_QTP_66` · **Chạy lại:** `manual`
+
+**Evidence:** `projects/HKG/results/d123-docs-nhom3-2026-12-24T10-10-02/`
+
+**ADO:** [#9456](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9456)
+
+---
+
+### L-245 · [Hướng dẫn sử dụng] Còn mục hướng dẫn Đăng nhập dù phải đăng nhập mới xem được — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 10) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · D-123 mục 3
+
+**Tái hiện:** Đăng nhập vào hệ thống. → Mở mục Hướng dẫn sử dụng trên menu. → Quan sát danh sách hướng dẫn.
+
+**Mong đợi:** Bỏ mục hướng dẫn «Đăng nhập» khỏi Hướng dẫn sử dụng, vì người dùng phải đăng nhập mới xem được trang này.
+
+**Thực tế:** Danh sách Hướng dẫn sử dụng vẫn có mục «Đăng nhập».
+
+**Case:** `MANUAL-HDSD-BO-MUC-DANG-NHAP` · **Chạy lại:** `manual`
+
+**Evidence:** `projects/HKG/results/d123-chot-2026-12-24T09-17-10/evidence/hdsd-sau-dang-nhap.png`
+
+**ADO:** [#9457](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9457)
+
+---
+
+### L-246 · [Quản lý phiên họp] Mục Người hỗ trợ thiếu ảnh đại diện — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 11) · PRODUCT_BUG · QA yêu cầu log, không tái hiện
+
+**Tái hiện:** Mở form phiên họp có chọn Người hỗ trợ. → Quan sát mục Người hỗ trợ.
+
+**Mong đợi:** Mục Người hỗ trợ hiển thị ảnh đại diện của người được chọn, đồng nhất với các mục thành phần khác.
+
+**Thực tế:** Mục Người hỗ trợ không hiển thị ảnh đại diện của người được chọn.
+
+**Case:** `MANUAL-TSP-AVATAR-NGUOI-HO-TRO` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9458](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9458)
+
+---
+
+### L-247 · [Quản lý phiên họp] Chưa tìm được thành phần tham dự theo email — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 12) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · D-125
+
+**Tái hiện:** Có một tài khoản chưa nhập tên, khi hiển thị chỉ có email. → Mở form phiên họp, vào phần thêm thành phần tham dự. → Nhập email của tài khoản đó vào ô tìm kiếm.
+
+**Mong đợi:** Cho phép tìm thành phần tham dự theo email, để tìm được cả những tài khoản chưa có tên.
+
+**Thực tế:** Tài khoản chưa có tên chỉ hiển thị bằng email, nhưng ô tìm thành phần tham dự chưa hỗ trợ tìm theo email.
+
+**Case:** `MANUAL-TSP-TIM-THANH-PHAN-THEO-EMAIL` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9459](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9459)
+
+---
+
+### L-248 · [Phiên họp] Người bị loại khỏi nhóm được mời mở URL phiên thì thông báo hiện liên tục — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 13) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · Khác #8834 (gỡ thành viên khỏi nhóm sau khi mời) và #8944
+
+**Tái hiện:** Có nhóm QA gồm hai thành viên user_A và user_B. → Tạo phiên họp và mời nhóm QA, nhưng loại user_A khỏi danh sách được mời. → Lưu và công bố phiên họp. → Đăng nhập bằng user_A và mở URL của phiên họp đó.
+
+**Mong đợi:** user_A không được mời nên không vào được phiên. Hệ thống chỉ thông báo một lần, rõ ràng, rằng người dùng không có quyền truy cập phiên.
+
+**Thực tế:** Khi user_A mở URL phiên họp, hệ thống hiện thông báo liên tục.
+
+**Case:** `MANUAL-MOI-LOAI-KHOI-NHOM-MO-URL` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh và nội dung thông báo.
+
+**ADO:** [#9460](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9460)
+
+---
+
+### L-249 · [Quản lý phiên họp] Đơn vị được mời vào phiên hiển thị không có thành viên — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 14) · PRODUCT_BUG · QA yêu cầu log, không tái hiện · Khác #8832 (danh sách cử hiện người ngoài đơn vị)
+
+**Tái hiện:** Có một đơn vị gồm hai thành viên user_A và user_B. → Tạo phiên họp và mời đơn vị đó vào thành phần tham dự. → Mở đơn vị vừa mời để xem danh sách thành viên.
+
+**Mong đợi:** Khi mở đơn vị được mời, hệ thống hiển thị đúng các thành viên của đơn vị (user_A và user_B).
+
+**Thực tế:** Đơn vị vừa mời hiển thị không có thành viên nào.
+
+**Case:** `MANUAL-MOI-DON-VI-KHONG-CO-THANH-VIEN` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh.
+
+**ADO:** [#9461](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9461)
+
+---
+
+### L-250 · [Thông báo] Giao diện thông báo bị ảnh đại diện người dùng đè lên — **chỉnh trên ADO**
+
+**Luật:** Manual QA 2026-12-28 (mục 15) · PRODUCT_BUG · QA yêu cầu log, không tái hiện
+
+**Tái hiện:** Đăng nhập vào hệ thống. → Mở thông báo và quan sát giao diện.
+
+**Mong đợi:** Giao diện thông báo hiển thị đầy đủ, không bị ảnh đại diện người dùng che hoặc đè lên.
+
+**Thực tế:** Ảnh đại diện người dùng đè lên giao diện thông báo.
+
+**Case:** `MANUAL-TB-AVATAR-DE` · **Chạy lại:** `manual`
+
+**Giới hạn:** QA mô tả trực tiếp; thiếu ảnh và vị trí màn hình cụ thể.
+
+**ADO:** [#9462](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9462)
 
 ---

@@ -1,5 +1,5 @@
 /**
- * Wave 3 · Điều hành · case phụ thuộc thời gian: DHP_20 (cảnh báo sắp hết giờ 10/5/1 phút) và DHP_28 (tự kết thúc đúng giờ — Spec UI cũ).
+ * Wave 3 · Điều hành · case phụ thuộc thời gian: DHP_20 (cảnh báo sắp hết giờ) và DHP_28 (hết giờ: nội dung được kéo dài, chỉ cần cảnh báo — D-124).
  * Dựng phiên 13 phút, theo dõi chu_tri + thanh_vien mỗi 15 giây. ~20 phút chạy.
  */
 const K = require('./w3-kit');
@@ -32,7 +32,7 @@ async function main() {
       const ev = Object.entries(first).filter(([kk]) => kk.startsWith('shot')).map(([, v]) => v);
       const marks = ['10', '5', '1'].map((m) => `${m} phút: cảnh báo ${first['w' + m] ? 'thấy lúc ' + first['w' + m] : 'KHÔNG thấy'}; «còn» ${first['l' + m] ? 'thấy lúc ' + first['l' + m] : 'KHÔNG thấy'}`);
       if (k.want('HKG_DHP_20')) k.grade('HKG_DHP_20', { canhBao10: !!first.w10, conLai10: !!first.l10 || !!first.w10, canhBao5: !!first.l5 || !!first.w5, canhBao1: !!first.l1 || !!first.w1 }, 'Sắp hết giờ → cảnh báo «sẽ kết thúc sau 10 phút» và thời gian còn lại 10/5/1 phút', { actual: marks.join(' | ') + ' || ' + seen.slice(0, 40).join(' '), evidence: ev, notes: 'Theo dõi mỗi 15 giây trong phiên 13 phút (đo lúc đầu tiên thấy mỗi mốc).' });
-      if (k.want('HKG_DHP_28')) k.rec('HKG_DHP_28', 'RECORDED', { summary: `Không bấm Kết thúc nội dung cuối: sau giờ kết thúc cấu hình, status phiên=${st} (2=Đang diễn ra, khác = đã đổi), trạng thái nội dung=${JSON.stringify(ndSt)}`, actual: seen.slice(-12).join(' '), notes: '[Spec UI cũ] DHPH_38/27/26 — chép hành vi thật, không chấm Failed.' });
+      if (k.want('HKG_DHP_28')) { const ndConDienRa = (ndSt || []).some((s) => s === 2); const coCanhBao = !!(first.w10 || first.w5 || first.w1 || first.l10 || first.l5 || first.l1); k.grade('HKG_DHP_28', { coCanhBao }, 'Hết giờ: chỉ cần cảnh báo; nội dung được kéo dài (D-124 Done)', { actual: `phiên=${st} nội dung=${JSON.stringify(ndSt)} · còn diễn ra=${ndConDienRa} · cảnh báo=${coCanhBao} · ${seen.slice(-12).join(' ')}`, notes: 'D-124: không chấm Failed vì nội dung không tự kết thúc. Phiên status=3 theo VDP_46 không dùng để bắt nội dung kết thúc.' }); }
     } finally { await R.close(); await k.drop(R.m); }
   });
   await k.finish();

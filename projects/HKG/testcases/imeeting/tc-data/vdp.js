@@ -10,7 +10,9 @@ const NGAY_NAY = ', Ngày bắt đầu = Ngày kết thúc = hôm nay, Giờ b�
 // Jordan W2 #6: kiểm phòng trống khung hôm nay trước khi dựng
 const PHONG_TRONG = 'Tìm kiếm nâng cao: Địa điểm = phòng 202, Thời gian bắt đầu = hôm nay → có phiên khác trong 2 giờ tới thì dùng «Phòng họp Chuyển đổi số và CCHC (Phòng 204)» thay phòng 202 ở bước sau';
 const DUNG_CB_NOW = (id, hau = '', extra = '') => [PHONG_TRONG].concat(DUNG_CB(id, NGAY_NAY + extra, hau));
-const BATDAU_SOM = (id, hau = '') => QT(id, hau) + ' → «Bắt đầu phiên họp» (phiên sang Đang diễn ra)';
+// D-125: chỉ Chủ trì / Thư ký của phiên được bắt đầu phiên
+const BATDAU_SOM = (id, hau = '') => 'Đăng xuất, đăng nhập `chu_tri` → ' + QT(id, hau) + ' → «Bắt đầu phiên họp» (phiên sang Đang diễn ra; panel không có nút → vào phòng của chu_tri và bấm «Bắt đầu phiên họp» như HKG_VDP_38) → đăng xuất, đăng nhập lại `admin_A`';
+const ADM_CT = (buoc) => buoc.replace('Chủ trì = «QA-AUTOTEST Chủ trì»', 'Chủ trì = `admin_A` (tài khoản đang đăng nhập)');
 const BATDAU = (id, hau = '') => 'Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt; ' + BATDAU_SOM(id, hau);
 const KETTHUC = (id, hau = '') => QT(id, hau) + ' → «Kết thúc phiên họp»';
 const HUY = (id, hau = '') => SUA(id, hau) + ' → bấm «Hủy phiên họp» ở chân trang → nhập lý do `QA-AUTOTEST hủy ' + id + '` → xác nhận';
@@ -128,8 +130,8 @@ module.exports = [
   k('HKG_VDP_33', 'Phiên Đã hủy — mở Sửa → không lưu được thay đổi', P.concat([PRE_CB]), TD_PHIEN('VDP_33'),
     DUNG_CB('VDP_33').concat([HUY('VDP_33'), SUA('VDP_33') + ' → đổi Tiêu đề thêm ` SUA` → bấm «Lưu» (nếu có)', TT('VDP_33')]),
     { 5: 'Ô bị khóa hoặc không có «Lưu»; nếu lưu được → Failed (D-09)', 6: 'Tiêu đề không đổi, vẫn «Đã hủy»; ' + SC }, 'State transition'),
-  k('HKG_VDP_34', 'Phiên Đã hủy — không có nút chuyển trạng thái nào', P.concat([PRE_CB]), TD_PHIEN('VDP_34'),
-    DUNG_CB('VDP_34').concat([HUY('VDP_34'), SUA('VDP_34') + ', ' + FOOT, QT('VDP_34') + ', đọc đầu panel']),
+  k('HKG_VDP_34', 'Phiên Đã hủy — không có nút chuyển trạng thái nào', P.concat([PRE_CB]), TD_PHIEN('VDP_34').replace('Chủ trì `chu_tri` (QA-AUTOTEST Chủ trì)', 'Chủ trì `admin_A` (D-125: để kiểm nút Bắt đầu theo trạng thái)'),
+    DUNG_CB('VDP_34').map(ADM_CT).concat([HUY('VDP_34'), SUA('VDP_34') + ', ' + FOOT, QT('VDP_34') + ', đọc đầu panel']),
     { 5: 'Không có Gửi Duyệt, Công bố, Từ chối, Hủy phiên họp (D-09)', 6: 'Không có «Bắt đầu phiên họp»; ' + SC }, 'State transition'),
   k('HKG_VDP_35', 'Hủy được phiên Bản nháp / Chờ duyệt không — ghi nhận', P.concat([PRE_PHONG]), TD_MOI + ' · ' + TIEU('VDP_35', ' NHAP') + ' Bản nháp · ' + TIEU('VDP_35', ' CD') + ' Chờ duyệt',
     [TAOP('VDP_35', '', ' NHAP'), TAOP('VDP_35', '', ' CD'), GUIDUYET('VDP_35', ' CD'), SUA('VDP_35', ' NHAP') + ', ' + FOOT, SUA('VDP_35', ' CD') + ', ' + FOOT],
@@ -139,23 +141,23 @@ module.exports = [
     { 6: 'Không có «Hủy phiên họp» ở footer form Sửa khi Đang diễn ra (đo 07/12/2026 · Q-HKG-48); ' + SC_CHAY }, 'State transition'),
 
   // ───────── UC-06 Bắt đầu & kết thúc ─────────
-  k('HKG_VDP_37', 'admin — panel Quản trị phiên Công bố → «Bắt đầu phiên họp» → Đang diễn ra', P.concat([PRE_CB]), TD_PHIEN('VDP_37') + ' · bắt đầu = hiện tại + 5 phút',
-    DUNG_CB_NOW('VDP_37').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt (quan sát 2026-10-12: bấm sớm báo «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình»); ' + QT('VDP_37') + ', đọc đầu panel', 'Bấm «Bắt đầu phiên họp»', TT('VDP_37')]),
-    { 5: 'Đầu panel có «Bắt đầu phiên họp»', 6: 'Có thông báo; nút đổi thành «Kết thúc phiên họp»', 7: '«Đang diễn ra» (D-08); ' + SC_CHAY }, 'State transition'),
+  k('HKG_VDP_37', 'admin không phải Chủ trì / Thư ký — panel Quản trị phiên Công bố không cho «Bắt đầu phiên họp»', P.concat([PRE_CB]), TD_PHIEN('VDP_37') + ' · Thư ký `thu_ky` · `admin_A` không là Chủ trì hay Thư ký · bắt đầu = hiện tại + 10 phút',
+    DUNG_CB_NOW('VDP_37').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt (quan sát 2026-10-12: bấm sớm báo «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình»); ' + QT('VDP_37') + ', đọc đầu panel', 'Nếu còn «Bắt đầu phiên họp» thì bấm, đọc thông báo', TT('VDP_37')]),
+    { 5: 'Panel mở đúng phiên; đầu panel không có «Bắt đầu phiên họp» hoặc nút bị khóa (D-125: chỉ Chủ trì / Thư ký của phiên được bắt đầu). Nút còn bấm được → Failed, gắn L-240 #9452', 6: 'Không bắt đầu được phiên', 7: 'Vẫn «Công bố»; sang «Đang diễn ra» → Failed, gắn L-240 #9452; ' + SC_CHAY }, 'Permission'),
   k('HKG_VDP_38', 'chu_tri — Xác nhận tham gia → Tham gia phiên họp → Bắt đầu phiên họp → Đang diễn ra', P.concat([PRE_CB]), TD_PHIEN('VDP_38') + ' · Chủ trì chu_tri · bắt đầu = hiện tại + 5 phút',
     DUNG_CB_NOW('VDP_38').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt; đăng nhập `chu_tri` → Trang chủ (`/admin`) → bấm thẻ phiên ' + TIEU('VDP_38') + ' → «Xác nhận tham gia»', 'Bấm «Tham gia phiên họp»', 'Bấm «Bắt đầu phiên họp»', 'admin ' + TT('VDP_38')]),
     { 5: 'Hiện nút «Tham gia phiên họp»', 6: 'Vào phòng, URL có `&join=1`', 7: 'Phiên bắt đầu, không báo lỗi (bug L-02 #7982: lỗi «bắt đầu thất bại» → Failed, gắn L-02)', 8: '«Đang diễn ra»; ' + SC_CHAY }, 'State transition'),
   k('HKG_VDP_39', 'thu_ky bắt đầu phiên được', P.concat([PRE_CB]), TD_PHIEN('VDP_39') + ' · Thư ký thu_ky',
-    DUNG_CB_NOW('VDP_39').concat(['Đăng nhập `thu_ky` → Trang chủ → thẻ phiên → «Xác nhận tham gia» → «Tham gia phiên họp»', 'Bấm «Bắt đầu phiên họp»', 'admin ' + TT('VDP_39')]),
+    DUNG_CB_NOW('VDP_39').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt; đăng nhập `thu_ky` → Trang chủ → thẻ phiên → «Xác nhận tham gia» → «Tham gia phiên họp»', 'Bấm «Bắt đầu phiên họp»', 'admin ' + TT('VDP_39')]),
     { 6: 'Có nút «Bắt đầu phiên họp» và bắt đầu được (README §4.1; đo 07/12/2026)', 7: '«Đang diễn ra»; ' + SC_CHAY }, 'Permission'),
   k('HKG_VDP_40', 'thanh_vien không có nút Bắt đầu', P.concat([PRE_CB]), TD_PHIEN('VDP_40') + ' · Người tham gia thanh_vien',
-    DUNG_CB_NOW('VDP_40').concat(['Đăng nhập `thanh_vien` → thẻ phiên → «Xác nhận tham gia» → «Tham gia phiên họp»', 'Tìm nút «Bắt đầu phiên họp» và panel Điều hành']),
-    { 6: 'Không có nút bắt đầu, không có Điều hành; ' + SC_CHAY }, 'Permission'),
-  k('HKG_VDP_41', 'Bắt đầu trước giờ bắt đầu dự kiến → bị chặn', P.concat([PRE_CB]), TD_PHIEN('VDP_41') + ' · bắt đầu ngày mai 09:00',
-    DUNG_CB('VDP_41').concat([QT('VDP_41') + ' → bấm «Bắt đầu phiên họp» (hôm nay, trước giờ)', TT('VDP_41')]),
-    { 4: 'Toast chứa «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình» (R-28 / Q-HKG-95; đo 07/12/2026)', 5: 'Vẫn «Công bố», không sang Đang diễn ra; ' + SC }, 'Business rule'),
-  k('HKG_VDP_42', 'Phiên Bản nháp / Chờ duyệt — panel Quản trị không có «Bắt đầu phiên họp»', P.concat([PRE_PHONG]), TD_MOI + ' · ' + TIEU('VDP_42', ' NHAP') + ' · ' + TIEU('VDP_42', ' CD'),
-    [TAOP('VDP_42', '', ' NHAP'), TAOP('VDP_42', '', ' CD'), GUIDUYET('VDP_42', ' CD'), QT('VDP_42', ' NHAP') + ', đọc đầu panel', QT('VDP_42', ' CD') + ', đọc đầu panel'],
+    DUNG_CB_NOW('VDP_40').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt; đăng nhập `thanh_vien` → thẻ phiên → «Xác nhận tham gia» → «Tham gia phiên họp» (hiện hộp «Chưa thể tham gia phiên họp» thì bấm «Đã hiểu»)', 'Tìm nút «Bắt đầu phiên họp» và panel Điều hành']),
+    { 6: 'Không có nút bắt đầu, không có Điều hành (D-125: người tham dự không được bắt đầu phiên); ' + SC_CHAY }, 'Permission'),
+  k('HKG_VDP_41', 'chu_tri bắt đầu từ panel Quản trị trước giờ bắt đầu dự kiến → bị chặn', P.concat([PRE_CB]), TD_PHIEN('VDP_41') + ' · bắt đầu ngày mai 09:00',
+    DUNG_CB('VDP_41').concat(['Đăng xuất, đăng nhập `chu_tri` → ' + QT('VDP_41') + ' → bấm «Bắt đầu phiên họp» (hôm nay, trước giờ)', 'Đăng xuất, đăng nhập lại `admin_A` → ' + TT('VDP_41')]),
+    { 4: 'Toast chứa «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình» (R-28 / Q-HKG-95; đo 07/12/2026). Người bấm là Chủ trì theo D-125', 5: 'Vẫn «Công bố», không sang Đang diễn ra; ' + SC }, 'Business rule'),
+  k('HKG_VDP_42', 'Phiên Bản nháp / Chờ duyệt — panel Quản trị không có «Bắt đầu phiên họp»', P.concat([PRE_PHONG]), TD_MOI + ' · ' + TIEU('VDP_42', ' NHAP') + ' · ' + TIEU('VDP_42', ' CD') + ' · Chủ trì `admin_A` (D-125: để kiểm nút Bắt đầu theo trạng thái)',
+    [ADM_CT(TAOP('VDP_42', '', ' NHAP')), ADM_CT(TAOP('VDP_42', '', ' CD')), GUIDUYET('VDP_42', ' CD'), QT('VDP_42', ' NHAP') + ', đọc đầu panel', QT('VDP_42', ' CD') + ', đọc đầu panel'],
     { 4: 'Không có «Bắt đầu phiên họp»', 5: 'Không có «Bắt đầu phiên họp»; ' + SC }, 'Negative'),
   k('HKG_VDP_43', 'admin — panel phiên Đang diễn ra → «Kết thúc phiên họp» → Hoàn thành', P.concat([PRE_CB]), TD_PHIEN('VDP_43'),
     DUNG_CB_NOW('VDP_43').concat([BATDAU('VDP_43'), KETTHUC('VDP_43') + ' (xác nhận nếu hỏi)', TT('VDP_43')]),
@@ -236,9 +238,9 @@ module.exports = [
     [TAOP('VDP_67'), SUA('VDP_67') + ', ' + FOOT], { 2: 'Đúng 3 nút «Lưu», «Gửi Duyệt», «Đóng»; ' + SC }, 'Permission'),
   k('HKG_VDP_68', 'admin × Chờ duyệt — Lưu · Công bố · Từ chối · Đóng', P, TD_PHIEN('VDP_68'),
     [TAOP('VDP_68'), GUIDUYET('VDP_68'), SUA('VDP_68') + ', ' + FOOT], { 3: '«Lưu», «Công bố», «Từ chối», «Đóng» (Observed; admin có quyền Duyệt nên có «Công bố» — D-25); ' + SC }, 'Permission'),
-  k('HKG_VDP_69', 'admin × Công bố — form Lưu · Hủy phiên họp · Đóng; panel có Bắt đầu', P.concat([PRE_CB]), TD_PHIEN('VDP_69'),
+  k('HKG_VDP_69', 'admin × Công bố — form Lưu · Hủy phiên họp · Đóng; panel không có Bắt đầu khi admin không là Chủ trì / Thư ký', P.concat([PRE_CB]), TD_PHIEN('VDP_69'),
     DUNG_CB('VDP_69').concat([SUA('VDP_69') + ', ' + FOOT, QT('VDP_69') + ', đọc đầu panel']),
-    { 4: '«Lưu», «Hủy phiên họp», «Đóng»', 5: 'Có «Bắt đầu phiên họp»; ' + SC }, 'Permission'),
+    { 4: '«Lưu», «Hủy phiên họp», «Đóng»', 5: 'Không có «Bắt đầu phiên họp» hoặc nút bị khóa (D-125). Nút còn bấm được → Failed, gắn L-240 #9452; ' + SC }, 'Permission'),
   k('HKG_VDP_70', 'admin × Đang diễn ra — form Lưu · Đóng; panel có Kết thúc', P.concat([PRE_CB]), TD_PHIEN('VDP_70'),
     DUNG_CB_NOW('VDP_70').concat([BATDAU('VDP_70'), SUA('VDP_70') + ', ' + FOOT, QT('VDP_70') + ', đọc đầu panel']),
     { 6: '«Lưu», «Đóng» (phạm vi sửa: Q-HKG-96)', 7: 'Có «Kết thúc phiên họp»; ' + SC_CHAY }, 'Permission'),
@@ -265,7 +267,7 @@ module.exports = [
     [TAOP('VDP_77', '', ' MAU'), GUIDUYET('VDP_77', ' MAU'), 'Đăng nhập `quan_ly`, bật Network (Preserve log), Công bố phiên MAU, copy cURL request duyệt → đăng xuất, đăng nhập lại `admin_A`', TAOP('VDP_77'), GUIDUYET('VDP_77'), 'Thay Authorization bằng của `chu_tri`, đổi id sang phiên ' + TIEU('VDP_77') + ' (trước khi gửi: mở `/api/meeting-config/<id>` xác nhận tiêu đề bắt đầu `QA-AUTOTEST <MÃ> <RUN_ID>`; không phải → dừng, R-33) → gửi', 'admin ' + TT('VDP_77')],
     { 6: 'Mã 4xx (kỳ vọng 403), ghi mã thực tế; KHÔNG được 2xx', 7: 'Vẫn «Chờ duyệt»; ' + SC }, 'Permission'),
   k('HKG_VDP_78', 'Gọi API bắt đầu phiên đang Bản nháp → server không cho nhảy trạng thái', [LANE_SEC, DN_ADMIN, MO, PRE_PHONG, PRE_CB], TD_PHIEN('VDP_78') + ' · mẫu request bắt đầu lấy từ phiên ' + TIEU('VDP_78', ' MAU') + ' Công bố',
-    DUNG_CB_NOW('VDP_78', ' MAU').concat(['Bật Network; ' + BATDAU('VDP_78', ' MAU') + '; copy cURL request bắt đầu', TAOP('VDP_78'), 'Đổi id trong cURL sang phiên ' + TIEU('VDP_78') + ' (Bản nháp) (trước khi gửi: mở `/api/meeting-config/<id>` xác nhận tiêu đề bắt đầu `QA-AUTOTEST <MÃ> <RUN_ID>`; không phải → dừng, R-33) → gửi', TT('VDP_78')]),
+    DUNG_CB_NOW('VDP_78', ' MAU').concat([BATDAU('VDP_78', ' MAU').replace(' → đăng xuất, đăng nhập lại `admin_A`', ' (bật Network trước khi bấm) → copy cURL request bắt đầu của `chu_tri` → đăng xuất, đăng nhập lại `admin_A`'), TAOP('VDP_78'), 'Đổi id trong cURL sang phiên ' + TIEU('VDP_78') + ' (Bản nháp) (trước khi gửi: mở `/api/meeting-config/<id>` xác nhận tiêu đề bắt đầu `QA-AUTOTEST <MÃ> <RUN_ID>`; không phải → dừng, R-33) → gửi', TT('VDP_78')]),
     { 7: 'Mã 4xx, ghi mã thực tế; KHÔNG được 2xx', 8: 'Vẫn «Bản nháp»; ' + SC_CHAY }, 'State transition'),
 
   // ───────── UC-11 Bổ sung sau review (Jordan W2 #31–#33, #35, #38, #39 — QA duyệt 2026-10-07) ─────────

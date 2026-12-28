@@ -792,7 +792,7 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **HKG_VDP_82:** để chạy lại sau. Lượt cũ bấm nút quá 30 giây, chưa đo.
 - **Pass:** HKG_UQ_79. Không được ủy quyền cho đơn vị cũng đã được mời. Lượt đo «Đã ủy quyền» vẫn 0, dòng «Phòng Công nghệ thông tin · Đã được mời tham dự». Thu hẹp R-30: câu «cá nhân ủy quyền cho đơn vị cũng được mời: hợp lệ» không còn áp cho case này.
 - **Ủy quyền còn lại tự hủy:** nhận ủy quyền từ cả cá nhân và đơn vị trong cùng phiên, Đồng ý một cái thì cái còn lại tự hủy. HKG_UQ_81 đúng quy tắc này. Lượt đo lịch 0 sự kiện và ủy quyền còn 0, chưa dựng được hai ủy quyền.
-- **Tự kết thúc:** tới giờ kết thúc cấu hình thì phiên và nội dung phải tự kết thúc. HKG_DHP_28 sau giờ kết thúc status phiên = 3 nhưng nội dung còn [2]. L-101 #8495 Priority 3.
+- **Tự kết thúc (D-89, đã thay bởi D-123 / D-124 ngày 24/12/2026):** nội dung hết giờ **không** tự kết thúc; nội dung được kéo dài ngoài dự tính; chỉ cần cảnh báo. Câu cũ «phiên và nội dung phải tự kết thúc» không còn dùng để chấm nội dung. QA đánh **Done** phần này ngày 24/12/2026. L-101 #8495 không còn lấy «nội dung không tự kết thúc» làm lỗi.
 
 ### D-90 · Ủy quyền, nút màn chờ và giới hạn ký tự — 27/10/2026
 - **Chốt:** QA, 27/10/2026, lượt confirm 20 case sau HKG_UQ_25.
@@ -1272,3 +1272,23 @@ Một người nhiều nguồn hợp lệ ──► ĐÚNG MỘT bản ghi thàn
   - `HKG_LPH_149` — Not test / BLOCKED ACCOUNT: chưa có TK «chỉ xem» (R-26); không bịa tài khoản.
   - `HKG_GME_103`/`104`/`105`/`108`/`111` — giữ BLOCKED GATE (D-44 mail sink); Q-25 đã đóng không ủy quyền Save+mail không sink.
 - **Hệ quả:** `pending/README` xóa Q-HKG-273; `README.md` PLP50 lấp ⚠; `tc-data/plp-a.js`; `QA-DECISIONS.json`; sync sổ. Cấm hỏi lại Q-273.
+
+### D-123 · HKG chốt tag diễn biến, hết giờ, HDSD đăng nhập, tài liệu riêng — 24/12/2026
+- **Ai trả lời:** QA Phuong (chat 24/12/2026), sau khi HKG chốt. Cấm hỏi lại cùng nội dung.
+- **1. Tag tên trong diễn biến:** Tên người gửi là người **thực sự gửi**. Người được tag không thành tác giả. Trong khung chat, tên được tag hiện **sau** / trong nội dung và phải **phân biệt rõ** với tên người gửi, không để nhầm hai tên. Ví dụ: Chủ trì tag chị Hương rồi bảo trình bày → tác giả vẫn là Chủ trì; tên chị Hương là người được tag. Thay kỳ vọng DBPH_68 / `HKG_DBP_08` cũ («tên người thêm = người được nhắc»).
+- **2. Nội dung hết giờ:** **Không tự kết thúc**. Chỉ **cảnh báo**. Tới giờ mà nội dung còn đang diễn ra là đúng hướng mới; thiếu cảnh báo là lệch. Thay câu D-89 «phiên và nội dung phải tự kết thúc» và kỳ vọng ticket L-101 #8495 ở phần nội dung. Phiên tự «Hoàn thành» khi quá giờ (`HKG_VDP_46`) giữ nguyên — phần đó không bị D-123 đảo. **Cập nhật D-124:** QA đánh Done phần không tự kết thúc.
+- **3. HDSD:** Phải đăng nhập mới xem được Hướng dẫn sử dụng, nên mục hướng dẫn **Đăng nhập** trong HDSD là thừa. **Bỏ** phần đó khỏi HDSD.
+- **4. Tài liệu riêng (không công khai / chỉ cấp một số người):** Chỉ **người tải tài liệu** và **người được cấp** được nhìn thấy. Chủ trì, Thư ký, và bất kỳ ai khác không được cấp thì **không** được nhìn thấy. Không có ngoại lệ theo vai trò. **Cập nhật D-124:** chỉ người **được cho xem** mới thấy; Chủ trì và Thư ký không được.
+- **Hệ quả:** `tc-data/dbp.js` (`HKG_DBP_08`, `HKG_DBP_09`), `tc-data/dhp.js` (`HKG_DHP_20`, `HKG_DHP_28`), `tc-data/tlt-a.js` (`HKG_TLT_42`), `tc-data/tl-update-221026.js` (`HKG_TLT_117`), `tc-data/tlp-a.js` (`HKG_TLP_05`, `HKG_TLP_31`), `tc-data/qtp-b.js` (`HKG_QTP_66`), `run-wave3-db.js`, `run-wave3-dh-timer.js`. Đo lại rồi mới chấm. Chưa log bug trong lượt chốt này. UI 12/2026 giới hạn xem theo **nhóm**, không theo từng file.
+
+### D-124 · QA làm rõ hết giờ và tài liệu riêng — 24/12/2026
+- **Ai trả lời:** QA Phuong (chat 24/12/2026). Cấm hỏi lại cùng nội dung.
+- **2. Nội dung hết giờ — Done:** Nội dung có thể kéo dài hơn ngoài dự tính, nên **không** bắt nội dung tự kết thúc khi hết giờ. Chỉ cần **hiện cảnh báo**. Phần «nội dung không tự kết thúc» không còn là lỗi. L-101 #8495 kỳ vọng cũ «nội dung phải tự kết thúc» không còn dùng.
+- **4. Tài liệu riêng:** Chỉ người **được cho xem** mới được thấy. Chủ trì và Thư ký **không** được xem nếu không nằm trong danh sách được cho xem. Không ngoại lệ theo vai trò. Thay câu D-123 «người tải và người được cấp».
+- **Hệ quả:** `decisions.md` D-123 mục 2 và 4, `not-a-bug.md`, `defects/BUG-LIST.md` L-101, `tc-data/dhp.js` (`HKG_DHP_28`), `tc-data/tlt-a.js` (`HKG_TLT_42`), `tc-data/tlp-a.js` (`HKG_TLP_05`, `HKG_TLP_31`), `tc-data/qtp-b.js` (`HKG_QTP_66`), `tc-data/tl-update-221026.js` (`HKG_TLT_117`), `run-wave3-dh-timer.js`. Chưa đóng ADO #8495 trong lượt này. Chưa log bug tài liệu riêng.
+
+### D-125 · Kỳ vọng QA nêu khi log bug HKG — 28/12/2026
+- **Ai trả lời:** QA Phuong (chat 28/12/2026).
+- **Bắt đầu phiên họp:** Chỉ người được phân làm Chủ trì hoặc Thư ký của phiên mới được bắt đầu phiên; người tham dự không được. Việc bắt đầu được từ màn quản trị được log ở L-240 #9452. QA xác nhận lại cùng ngày: `admin_A` không được phân Chủ trì / Thư ký cũng không được bắt đầu từ panel Quản trị. Đã sửa `HKG_VDP_37`, `HKG_VDP_69` (admin không bắt đầu được), `HKG_VDP_41` (người bấm là `chu_tri`), `HKG_VDP_34`, `HKG_VDP_42` (`admin_A` làm Chủ trì để kiểm theo trạng thái), `HKG_VDP_39`, `HKG_VDP_40` (chờ qua giờ bắt đầu) và bước dựng bắt đầu phiên của các case VDP, `HKG_DSP_60`, `HKG_QTP_12`, nhóm MOI.
+- **Tìm thành phần theo email:** Tài khoản chưa có tên chỉ hiển thị email, nên cần cho tìm thành phần tham dự theo email. Log ở L-247 #9459.
+- **Hệ quả:** L-236…L-250 (#9448…#9462). Các mục D-123 / D-124 đã log: tag diễn biến #9454, cảnh báo nội dung hết giờ #9455, tài liệu riêng #9456, HDSD Đăng nhập #9457. Tài liệu riêng: đã sửa `HKG_TLT_132` và `HKG_QTP_66` để chủ trì, thư ký không được cấp quyền thì không thấy; `HKG_TLT_133` cấp quyền xem cho chủ trì trước khi chủ trì tải file; cập nhật `run-full-tl-d102.cjs`.

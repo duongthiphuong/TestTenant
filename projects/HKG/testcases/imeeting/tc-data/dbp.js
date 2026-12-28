@@ -68,11 +68,11 @@ module.exports = [
 
   k('HKG_DBP_08', 'Thêm diễn biến gắn thẻ @QA-AUTOTEST Thành viên', PRE, TD('DBP_08'),
     CHAY('DBP_08').concat(['Mở panel Diễn biến → ' + TAG('QA-AUTOTEST Th', 'QA-AUTOTEST Thành viên') + ' → gõ tiếp ` ' + ND('DBP_08', 'tong-hop') + '` → Gửi']),
-    { 6: 'Diễn biến hiện «QA-AUTOTEST Thành viên» dạng thẻ (khác chữ thường); theo DBPH_68 tên người thêm hiển thị là người được nhắc — khác thì chép nguyên văn, [Spec UI cũ] ghi «Spec mismatch». Không có danh sách gợi ý sau `@` → case Blocked; ' + SC3_CHAY }, 'Positive'),
+    { 6: 'Tên người gửi là «QA-AUTOTEST Chủ trì» (người thực sự gửi). Tên «QA-AUTOTEST Thành viên» hiện trong nội dung / thẻ tag, phân biệt rõ với tên người gửi — không được hiện Thành viên làm tác giả (D-123). Không có danh sách gợi ý sau `@` → case Blocked; ' + SC3_CHAY }, 'Positive'),
 
   k('HKG_DBP_09', 'Thêm diễn biến gắn 2 người', PRE, TD('DBP_09'),
     CHAY('DBP_09').concat(['Mở panel Diễn biến → ' + TAG('QA-AUTOTEST Th', 'QA-AUTOTEST Thành viên') + ' → ' + TAG('QA-AUTOTEST H', 'QA-AUTOTEST Hỗ trợ') + ' → gõ tiếp ` ' + ND('DBP_09') + '` → Gửi']),
-    { 6: 'Diễn biến có hai thẻ «QA-AUTOTEST Thành viên» và «QA-AUTOTEST Hỗ trợ» (DBPH_69). Không có danh sách gợi ý sau `@` → case Blocked; ' + SC3_CHAY }, 'Positive'),
+    { 6: 'Tên người gửi là «QA-AUTOTEST Chủ trì». Hai thẻ «QA-AUTOTEST Thành viên» và «QA-AUTOTEST Hỗ trợ» hiện trong nội dung, phân biệt rõ với tên người gửi (D-123). Không có danh sách gợi ý sau `@` → case Blocked; ' + SC3_CHAY }, 'Positive'),
 
   k('HKG_DBP_10', 'Chèn diễn biến sau diễn biến khác (More → Thêm diễn biến → V)', PRE, TD('DBP_10'),
     CHAY('DBP_10').concat([DB(ND('DBP_10', 'A')), 'More trên diễn biến «' + ND('DBP_10', 'A') + '» → «Thêm diễn biến» → nhập `' + ND('DBP_10', 'chen-duoi-A') + '` → V (Gửi)']),

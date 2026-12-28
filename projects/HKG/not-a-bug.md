@@ -285,6 +285,14 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 
 **Vì sao không phải bug:** Sắp xếp là **chế độ trên list**: hiện nút lên/xuống và/hoặc kéo thả, tooltip «Sắp xếp bằng kéo thả hoặc nút lên / xuống», nút «Xong sắp xếp». Không bắt buộc modal. Kỳ vọng runner/TC cũ «mở modal» sai; evidence `HKG_DV_38__sort.png` đã thấy UI inline. Siết `HKG_DV_38` + runner; không log lại.
 
+### N-33 · HKG_DHP_28 / L-101 — nội dung hết giờ không tự kết thúc
+
+**QA:** 24/12/2026 · D-124 · chưa đóng ADO [#8495](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8495) trong lượt này.
+
+**Triệu chứng:** Tới giờ kết thúc, nội dung không tự chuyển «Đã kết thúc» / API còn status đang diễn ra.
+
+**Vì sao không phải bug:** Nội dung có thể kéo dài hơn ngoài dự tính. QA chốt chỉ cần hiện cảnh báo; không bắt nội dung tự kết thúc. Không log lại triệu chứng «nội dung không tự kết thúc».
+
 ### N-29 · HKG_MOI_40 — FAIL batch P1 không đủ căn cứ log sản phẩm
 
 **QA:** 27/11/2026 · không tạo ADO · Automation Issue (E-05)
@@ -292,3 +300,11 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 **Triệu chứng:** Batch ghi FAIL `hasInOu=false` khi mời ĐV X và mở danh sách cử.
 
 **Vì sao không log bug:** Ảnh evidence mở drawer **«Ủy quyền thay mặt cá nhân»** (UQ cá nhân), không phải UI phân công/ủy quyền **đơn vị** theo TC G8. Chưa đo đúng control → không kết luận «cử được người ngoài ĐV». Sửa harness (mở đúng drawer ĐV / QL lịch) rồi chạy lại; giữ FAIL lịch sử để truy vết.
+
+### N-33 · HKG_DHP_28 / L-101 — nội dung hết giờ không tự kết thúc
+
+**QA:** 24/12/2026 · D-124 · chưa đóng ADO [#8495](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8495) trong lượt này.
+
+**Triệu chứng:** Tới giờ kết thúc, nội dung không tự chuyển «Đã kết thúc» / API còn status đang diễn ra.
+
+**Vì sao không phải bug:** Nội dung có thể kéo dài hơn ngoài dự tính. QA chốt chỉ cần hiện cảnh báo; không bắt nội dung tự kết thúc. Không log lại triệu chứng «nội dung không tự kết thúc».

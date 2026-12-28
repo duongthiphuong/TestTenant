@@ -72,7 +72,7 @@ async function main() {
       if (k.want('HKG_DHP_05')) k.grade('HKG_DHP_05', { coDieuHanh: pre.ct.dieuHanh, coNutBatDau: pre.ct.nutBatDauPhien }, 'chu_tri vào phòng chưa bắt đầu: có panel Điều hành + nút «Bắt đầu phiên họp»', { actual: JSON.stringify(pre.ct), evidence: [pre.ct.shot] });
       if (k.want('HKG_DHP_24')) k.grade('HKG_DHP_24', { chuaDienRa: pre.ct.ndChuaDienRa, khongNutBatDauND: pre.ct.nutBatDauND === 0 }, 'Phiên chưa bắt đầu → nội dung «Chưa diễn ra», không có nút Bắt đầu nội dung', { actual: JSON.stringify(pre.ct), evidence: [pre.ct.shot] });
       if (k.want('HKG_DHP_102')) k.grade('HKG_DHP_102', { khongBatDau: pre.early.status !== 2, baoNgoaiKhung: /ngoài khung thời gian/i.test(pre.early.toast) }, 'Bấm Bắt đầu trước giờ → không bắt đầu, báo ngoài khung thời gian', { actual: `toast «${pre.early.toast}» | status=${pre.early.status}`, evidence: [pre.early.shot], notes: '[Spec UI cũ] DHPH_23' });
-      if (k.want('HKG_DHP_06')) k.grade('HKG_DHP_06', { coDieuHanh: pre.tk.dieuHanh }, 'thu_ky vào phòng → có panel Điều hành', { actual: JSON.stringify(pre.tk), evidence: [pre.tk.shot] });
+      if (k.want('HKG_DHP_06')) k.grade('HKG_DHP_06', { coDieuHanh: pre.tk.dieuHanh, coNutBatDau: pre.tk.nutBatDau }, 'thu_ky vào phòng → có panel Điều hành + nút «Bắt đầu phiên họp»', { actual: JSON.stringify(pre.tk), evidence: [pre.tk.shot] });
       if (!R.ok) { for (const id of MAIN) if (k.want(id) && !k.has(id)) k.blocked(id, 'ENV', `Chủ trì không bắt đầu được phiên (status=${R.status})`); return; }
       const ct = R.pages.chu_tri;
       // DHP_15 + 103: bắt đầu bằng bấm đúp
