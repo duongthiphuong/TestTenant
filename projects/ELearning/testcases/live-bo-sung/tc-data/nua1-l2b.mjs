@@ -1,5 +1,5 @@
 // Nửa đầu L2 phần B — LMCTI 16 + LMKS 40 + LMPR 14 + LMKP 42
-import { make, PEND, DO, EG_LUU, EG_NGAY } from './_lib.mjs';
+import { make, PEND, DO, EG_LUU, EG_NGAY, EG_BAT_BUOC } from './_lib.mjs';
 
 const { CASES, SHEETS, S, G, C } = make();
 export { CASES, SHEETS };
@@ -107,19 +107,19 @@ C('LMKS_11', 'P1', 'DT', 'Combination', 'Tìm kết hợp lọc trạng thái', 
   'Tìm «xyz123khongtontai» và chọn một trạng thái => 0 dòng, không 5xx',
 ]);
 C('LMKS_12', 'P0', 'EG', 'Validation', 'Bỏ trống Tên đợt', [
-  `${FORM_KS}; bỏ tên, đủ ô * khác; Lưu bản nháp => ${EG_LUU}`,
+  `${FORM_KS}; bỏ tên, đủ ô * khác; Lưu bản nháp => ${EG_BAT_BUOC}`,
 ], DON_KS);
 C('LMKS_13', 'P0', 'EG', 'Validation', 'Bỏ trống Câu hỏi', [
-  `${FORM_KS}; bỏ câu hỏi, đủ ô * khác; Lưu => ${EG_LUU}`,
+  `${FORM_KS}; bỏ câu hỏi, đủ ô * khác; Lưu => ${EG_BAT_BUOC}`,
 ], DON_KS);
 C('LMKS_14', 'P0', 'EG', 'Validation', 'Bỏ trống Từ ngày', [
-  `${FORM_KS}; bỏ Từ ngày; Lưu => ${EG_LUU}`,
+  `${FORM_KS}; điền hợp lệ mọi trường * còn lại, bỏ Từ ngày; Lưu => ${EG_BAT_BUOC}`,
 ], DON_KS);
 C('LMKS_15', 'P0', 'EG', 'Validation', 'Bỏ trống Đến ngày', [
-  `${FORM_KS}; bỏ Đến ngày; Lưu => ${EG_LUU}`,
+  `${FORM_KS}; điền hợp lệ mọi trường * còn lại, bỏ Đến ngày; Lưu => ${EG_BAT_BUOC}`,
 ], DON_KS);
 C('LMKS_16', 'P0', 'EG', 'Validation', 'Bỏ trống Thôn tham gia', [
-  `${FORM_KS}; bỏ Thôn; Lưu => ${EG_LUU}`,
+  `${FORM_KS}; điền hợp lệ mọi trường * còn lại, bỏ Thôn; Lưu => ${EG_BAT_BUOC}`,
 ], DON_KS);
 C('LMKS_17', 'P1', 'EP', 'Positive', 'Tên đợt có dấu', [
   'Lưu nháp tên «{N} Khảo sát Đông Kinh» => List hiện đủ dấu hoặc Blocked thôn',
@@ -158,7 +158,7 @@ C('LMKS_27', 'P1', 'ST', 'State transition', 'KPI tăng sau khi tạo nháp — 
   'Tải lại => Ghi nhận ô KPI nào tăng',
 ], DON_KS);
 C('LMKS_28', 'P2', 'EG', 'Validation', 'Tên đợt chỉ khoảng trắng', [
-  `${FORM_KS}; tên ba dấu cách; Lưu => ${EG_LUU}`,
+  `${FORM_KS}; tên ba dấu cách; điền hợp lệ mọi trường * còn lại; Lưu => ${EG_BAT_BUOC}`,
 ], DON_KS);
 C('LMKS_29', 'P2', 'EP', 'Positive', 'Câu hỏi ký tự đặc biệt', [
   'Lưu nháp «{N}» câu hỏi «@#$% {N}» => Mở lại đúng dạng chữ hoặc Blocked',
@@ -271,24 +271,25 @@ C('LMKP_07', 'P1', 'CL', 'Positive', 'Lọc Loại Thu và chi rồi đổi', [
 C('LMKP_08', 'P1', 'DT', 'Combination', 'Kết hợp 3 lọc năm kỳ loại', [
   'Đổi cả Năm, Kỳ, Loại => Lưới thỏa cả ba; không 5xx',
 ]);
-C('LMKP_09', 'P0', 'EP', 'Happy path', 'Xuất CSV khi 0 khoản — tải được, không 5xx', [
-  'Khi 0 khoản QA: bấm «Xuất CSV» => Tải được file hoặc thông báo; không 5xx; không dùng số liệu mẫu làm oracle nội dung',
+C('LMKP_09', 'P2', 'EG', 'Error handling', 'Xuất CSV khi danh sách 0 khoản', [
+  'Chọn bộ lọc để cả danh sách 0 khoản => Lưới rỗng; không có bộ lọc nào cho lưới rỗng thì Blocked',
+  'Bấm «Xuất CSV» => Tải được file hoặc thông báo; không 5xx; nếu có tệp thì không có dòng dữ liệu',
 ]);
 C('LMKP_10', 'P1', 'EP', 'Happy path', 'Xuất CSV sau khi có khoản QA thì có dòng đó', [
-  `${FORM_KP}; Loại khoản Khoản thu; nguồn thu live; số tiền 100000; ngày; nội dung «{N}»; lưu => Có`,
-  'Xuất CSV; mở file => Có dòng chứa «{N}»',
+  `${FORM_KP}; Loại khoản Khoản thu; nguồn thu live; số tiền 100000; ngày hôm nay; nội dung «{N}»; lưu => Lưới có «{N}»`,
+  'Xuất CSV; mở file => Có dòng chứa «{N}»; các cột có trong tệp khớp dòng trên lưới; cột thiếu so với lưới thì ghi nhận (D-31); số dòng dữ liệu bằng tổng số khoản trên lưới',
 ], DON_KP);
 C('LMKP_11', 'P0', 'EG', 'Validation', 'Bỏ trống Nguồn thu', [
-  `${FORM_KP}; Loại khoản Khoản thu; bỏ nguồn, đủ ô * khác; lưu => ${EG_LUU}`,
+  `${FORM_KP}; Loại khoản Khoản thu; bỏ nguồn, đủ ô * khác; lưu => ${EG_BAT_BUOC}`,
 ], DON_KP);
 C('LMKP_12', 'P0', 'EG', 'Validation', 'Bỏ trống Số tiền', [
-  `${FORM_KP}; Loại khoản Khoản thu; bỏ số tiền; lưu => ${EG_LUU}`,
+  `${FORM_KP}; Loại khoản Khoản thu; điền hợp lệ mọi trường * còn lại, bỏ số tiền; lưu => ${EG_BAT_BUOC}`,
 ], DON_KP);
 C('LMKP_13', 'P0', 'EG', 'Validation', 'Bỏ trống Ngày', [
-  `${FORM_KP}; Loại khoản Khoản thu; bỏ ngày; lưu => ${EG_LUU}`,
+  `${FORM_KP}; Loại khoản Khoản thu; điền hợp lệ mọi trường * còn lại, bỏ ngày; lưu => ${EG_BAT_BUOC}`,
 ], DON_KP);
 C('LMKP_14', 'P0', 'EG', 'Validation', 'Bỏ trống Nội dung', [
-  `${FORM_KP}; Loại khoản Khoản thu; bỏ nội dung; lưu => ${EG_LUU}`,
+  `${FORM_KP}; Loại khoản Khoản thu; điền hợp lệ mọi trường * còn lại, bỏ nội dung; lưu => ${EG_BAT_BUOC}`,
 ], DON_KP);
 C('LMKP_15', 'P1', 'EP', 'Positive', 'Số tiền 100000', [
   'Lưu khoản «{N}» Loại khoản Khoản thu, số tiền 100000 => Mở lại 100000',
@@ -318,7 +319,7 @@ C('LMKP_23', 'P1', 'EP', 'Positive', 'Nội dung có dấu tiếng Việt', [
   'Lưu nội dung «Khoản {N} Đông Kinh» Loại khoản Khoản thu => Mở lại còn dấu',
 ], DON_KP);
 C('LMKP_24', 'P1', 'EP', 'Positive', 'Không chọn tệp — câu kèm chứng từ: ghi nhận bắt buộc hay không', [
-  `${FORM_KP}; Loại khoản Khoản thu; đủ ô *; không chọn tệp; lưu => ${PEND('chứng từ bắt buộc', 'Ảnh form ghi Tùy chọn; chép lưu được hay báo thiếu tệp')}`,
+  `${FORM_KP}; Loại khoản Khoản thu; đủ ô *; đọc dấu * của chứng từ; không chọn tệp; lưu => Đọc dấu * lúc chạy: có * → lỗi tại trường và không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ cách ghi nhận hiện tại. ${PEND('chứng từ bắt buộc', 'Ảnh form ghi Tùy chọn; chép lưu được hay báo thiếu tệp')}`,
 ], DON_KP);
 C('LMKP_25', 'P1', 'EP', 'Positive', 'Chọn tệp chứng từ PDF hợp lệ dưới 10 MB', [
   'Lưu khoản «{N}» Loại khoản Khoản thu kèm một tệp PDF thăm dò dưới 10 MB => Lưới cột Chứng từ có tệp hoặc tên file',
@@ -361,11 +362,13 @@ C('LMKP_36', 'P2', 'EP', 'Positive', 'Trim nội dung — ghi nhận', [
   'Lưu nội dung «  {N}  » Loại khoản Khoản thu => Ghi nhận lưới còn khoảng trắng hay đã cắt',
 ], DON_KP);
 C('LMKP_37', 'P1', 'EP', 'Positive', 'CSV mở được, cột đọc được', [
-  'Xuất CSV; mở bằng trình đọc bảng => Có hàng tiêu đề; chép tên cột',
-]);
+  `${FORM_KP}; Loại khoản Khoản thu; nguồn thu live; số tiền 100000; ngày hôm nay; nội dung «{N}»; lưu => Lưới có «{N}»`,
+  'Xuất CSV; mở bằng trình đọc bảng => Có hàng tiêu đề và dòng «{N}»; chép tên cột và đối chiếu với cột lưới Nội dung, Ngày, Loại, Lớp, Số tiền, Chứng từ; cột lệch thì chép lại, không chấm (D-31)',
+], DON_KP);
 C('LMKP_38', 'P2', 'CL', 'Positive', 'Tên tệp CSV', [
-  'Xuất CSV => Chép tên tệp tải về',
-]);
+  `${FORM_KP}; Loại khoản Khoản thu; nguồn thu live; số tiền 100000; ngày hôm nay; nội dung «{N}»; lưu => Lưới có «{N}»`,
+  'Xuất CSV => Tệp có đuôi .csv; chép tên tệp tải về',
+], DON_KP);
 C('LMKP_39', 'P0', 'AUTHZ', 'Permission', 'Chưa đăng nhập mở /budget', [AUTH('/admin/elearning/budget')]);
 C('LMKP_40', 'P2', 'CL', 'AUDIT-BU-PHU', 'Viewport 1366 kinh phí', [VP('nút Thêm khoản bấm được', '1366×768')]);
 C('LMKP_41', 'P2', 'CL', 'AUDIT-BU-PHU', 'Viewport 390 kinh phí', [VP('tràn ngang', '390×844')]);

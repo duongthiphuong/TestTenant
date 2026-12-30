@@ -63,15 +63,15 @@ T('LH_19', 'D-32 (Q-EL-04)', 'Trạng thái lớp đi đúng vòng đời từ N
 G('UC-01 Lớp học › [EG] Bỏ trống và địa điểm');
 T('LH_06', 'STT 12', 'Không cho lưu lớp khi bỏ trống Hình thức', 'P1', 'EG', 'Validation',
   [BGD, DUNG('LH_06')], 'Hình thức: để trống; các trường khác hợp lệ',
-  ['Mở tạo lớp, nhập đủ trừ Hình thức', 'Lưu', 'Tìm lớp theo tên'],
-  [[2, 'Không lưu; có thông báo tại trường Hình thức'], [3, '0 dòng']]);
+  ['Mở tạo lớp, kiểm nhãn Hình thức có dấu *', 'Nhập đủ trừ Hình thức', 'Lưu', 'Tìm lớp theo tên'],
+  [[1, 'Nhãn Hình thức có dấu *; thiếu * → Failed'], [3, 'Báo lỗi tại trường Hình thức, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [4, '0 dòng']]);
 let n = 7;
 for (const f of ['Chương trình', 'Khóa học', 'Giáo viên', 'Điểm học']) {
   const id = `LH_${String(n++).padStart(2, '0')}`;
   T(id, 'STT 12; D-31', `Tạo lớp bỏ trống ${f} xử lý đúng theo dấu bắt buộc trên form`, 'P2', 'EG', 'Validation',
     [BGD, DUNG(id)], `${f}: để trống; các trường khác hợp lệ`,
     [`Mở tạo lớp, ghi lại ô ${f} có dấu bắt buộc không`, `Nhập đủ trừ ${f}, lưu`, 'Tìm lớp theo tên'],
-    [[2, 'Ô có dấu bắt buộc: không lưu, có thông báo tại ô. Ô không có dấu: lưu được. Không trắng trang / lỗi máy chủ'], [3, 'Ô có dấu bắt buộc: 0 dòng. Ô không có dấu: 1 dòng']]);
+    [[2, 'Ô có dấu bắt buộc: báo lỗi tại ô, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ là [PENDING Q-EL-197]. Ô không có dấu: lưu được. Không trắng trang / lỗi máy chủ'], [3, 'Ô có dấu bắt buộc: 0 dòng. Ô không có dấu: 1 dòng']]);
 }
 T('LH_11', 'D-15', 'Chọn Điểm học tập trung tâm và điền địa điểm tự do', 'P1', 'EG', 'Positive',
   [BGD, DUNG('LH_11')], 'Địa điểm: «Hội trường tầng 2 – Trung tâm học tập cộng đồng»',
@@ -342,8 +342,8 @@ T('KSL_08', 'STT 23; D-20', 'Sửa điểm danh sau khóa có lý do và đượ
   [[2, 'DAN_A là Đi muộn'], [3, 'Có lưu vết và lý do (người sửa, thời gian, giá trị trước/sau: ghi nhận)']]);
 T('KSL_09', 'STT 23; D-20', 'Không lưu được sửa đổi sau khóa khi bỏ trống lý do', 'P0', 'ST', 'Validation',
   [BGD, ...DADD('KSL_09'), 'BGD_A đã khóa lớp'], 'Lý do: để trống; đổi Có mặt → Vắng',
-  ['Sửa điểm danh DAN_A, để trống lý do, lưu', 'Tải lại phiếu'],
-  [[1, 'Bị chặn, yêu cầu nhập lý do'], [2, 'DAN_A vẫn Có mặt']]);
+  ['Mở phiếu sửa điểm danh, kiểm nhãn lý do có dấu *', 'Sửa điểm danh DAN_A, để trống lý do, lưu', 'Tải lại phiếu'],
+  [[1, 'Nhãn lý do có dấu *; thiếu * → Failed'], [2, 'Báo lỗi tại trường lý do, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [3, 'DAN_A vẫn Có mặt']]);
 T('KSL_10', 'STT 23', 'Khóa lặp lại từ hai tab không đổi số lượt', 'P1', 'EG', 'Error handling',
   [BGD, ...DADD('KSL_10'), 'Ghi số lượt của lớp L1', 'BGD_A mở lớp ở 2 tab'], '',
   ['Tab 1 khóa lớp', 'Tab 2 (chưa tải lại) bấm khóa', XEM],

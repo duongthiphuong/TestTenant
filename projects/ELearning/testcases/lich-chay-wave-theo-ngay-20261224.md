@@ -29,5 +29,7 @@ Hỗ trợ, CS3, CS6, minh chứng, báo cáo, chỉ số, giải trình, thẩm
 
 ## Trạng thái
 
-Đã gen **535** case nửa đầu vào `live-bo-sung/.draft_live_nua1.json`. Jordan chấm **6/10** — 4 Critical · 22 Major · 8 Minor. QA chọn sửa **tất cả** `#1..#34`. Đã áp dụng vào nguồn `tc-data/` và regen nháp. **Chưa xuất Excel** — chờ QA chốt xuất (`review_jordan_live_nua1.md`). MISSING-01…07 chưa thêm ID.
+Đã gen **535** case nửa đầu vào `live-bo-sung/.draft_live_nua1.json`. Jordan chấm **6/10** — 4 Critical · 22 Major · 8 Minor. QA chọn sửa **tất cả** `#1..#34`. Đã áp dụng vào nguồn `tc-data/` và regen nháp. QA 30/12/2026 yêu cầu xuất sheet: **535** case đã vào `testcase_ELearning.xlsx` trên 19 sheet `LM - … live`. MISSING-01…07 chưa thêm ID.
+
+Nửa sau: QA duyệt `ok cả 3` ngày 30/12/2026. Đã gen **542** case vào `live-bo-sung/.draft_live_nua2.json`. Jordan chấm **6/10** — 6 Critical · 26 Major · 6 Minor. QA chọn sửa **tất cả** `#1..#38`; `#39..#42` giữ chờ QA cấp ID. QA 30/12/2026 chốt xuất: **542** case đã vào `testcase_ELearning.xlsx` trên 28 sheet `LM - … live`.
 

@@ -10,7 +10,7 @@
 # | HKG     | eCabinet    | https://dev.azure.com/bpn25106/eCabinet |
 # | DiGo    | GovServices-Platform | https://dev.azure.com/bpn25106/GovServices-Platform |
 # | CongDuc | Portal (Portal Merit) | Product https://congduc-qc.qchub.vn/ — Q-CONGDUC-08 chốt 2026-12-08 |
-# | ELearning | E-Learning | https://dev.azure.com/bpn25106/E-Learning — Q-EL-09 chốt 2026-12-15 |
+# | ELearning | E-Learning (Area E-Learning\ELearningCenter) | Q-EL-09 chốt 2026-12-15 · Area theo query ListBug 2026-12-28 |
 # | SmartAttend | Portal (Area Portal\SmartAttend) | QA chốt 2026-12-17 — Portal Team / Sprint 34 |
 #
 # PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
@@ -101,11 +101,15 @@ routes:
       - asr
 
   # Chốt 2026-12-15 (Q-EL-09): board E-Learning / E-Learning Team.
+  # Chốt 2026-12-28 (D-36): bug ELearning log vào query «ELearningCenter - ListBug flat».
+  # https://dev.azure.com/bpn25106/E-Learning/_queries/query/3baca6be-98eb-495b-868c-d331da08dfb2/
+  # Query lọc Issue có Area Path under E-Learning\ELearningCenter, State khác Done.
   ELearning:
     repoRoot: projects/ELearning
     adoProject: E-Learning
     adoTeam: E-Learning Team
     workItemType: Issue
+    areaPath: E-Learning\ELearningCenter
     bugListFile: projects/ELearning/defects/BUG-LIST.md
     aliases:
       - e-learning

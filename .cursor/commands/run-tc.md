@@ -4,13 +4,14 @@ Chạy test case trên hệ thống thật.
 Schema kết quả và định dạng script replay: `.claude/skills/run-tc/references/schemas.md`.
 
 Tên dự án là phần người dùng gõ sau tên lệnh (`Portal`, `Lumina`, `MTTQ`), kèm cờ tuỳ chọn:
-`tc=ID1,ID2` · `--recheck` · `--discover` · `--lane ui,api,security,perf,et`.
+`tc=ID1,ID2` · `tester=A` · `--recheck` · `--discover` · `--lane ui,api,security,perf,et`.
 
 Bốn chỗ không được bỏ qua:
 
 - **Phase 0 — cổng đầu vào.** Thiếu `testproject.yml`, `targets`, `source`, hoặc `accounts_file`
   → DỪNG và hỏi. Đặc biệt: có case cần đăng nhập mà chưa có `account.md` → dừng ngay, không chạy
   case nào. Không dò đoán tài khoản, không dùng tài khoản thấy trong tài liệu đặc tả.
+- **Chọn tester.** Manifest có `chia_lo` → hỏi «Tester này là ai?» trước khi chạy và chỉ chạy lô đó.
 - **Phase 0.5 — cổng môi trường.** Chạy canary nghiệp vụ trước. Không đạt → không chạy batch chính.
 - **Phân tầng chi phí.** T1 `fetch` → T2 `node` + Playwright → T3 agent. Luôn hạ tầng thấp nhất
   có thể. Check chỉ hỏi "trang này có tồn tại không" thì không được mở browser.

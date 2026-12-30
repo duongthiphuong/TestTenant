@@ -1,6 +1,6 @@
 # BLUEPRINT L2 — Mai 25/12 · chi tiết cùng mức L1 · ELearning
 
-> **Cổng 2 — chờ QA duyệt L2. Chưa sinh case mai.**
+> **QA duyệt ngày 30/12/2026 (`ok cả 3`).** Đã sinh 542 case còn lại vào `live-bo-sung/.draft_live_nua2.json`. Đã sửa Jordan #1..#38; #39..#42 giữ chờ QA cấp ID. Đã xuất Excel 30/12/2026.
 > QA 24/12: «mai cần bung chi tiết cùng mức».
 > Cùng luật L1: mỗi control live đủ mặc định / hợp lệ / biến thể / không hợp lệ / biên; mỗi giá trị sai một case; UI đã ghi số thì BVA quanh số đó; spec không số thì đo, không BVA giả.
 > Không viết lại ID cũ (TTHS_, TTKH_, TTKQ_, CSSL_, CSKQ_, CSTL_, TTMC_, HLK_, HLN_, HLT_, HLS_, SOTD_, SOBC_, UIW portal/Sở, UIWCH).
@@ -835,6 +835,10 @@ Thiếu năm học / 1 xã / Q-EL-109 / Q-EL-142 → vẫn viết case, chạy B
 | Form Thêm phân công / CS3 / cấp quyền chưa dump ô | LMHS_35, LM3_05, LMQTD_02 — chép lúc gen |
 | PDF 1 MB | LMHS_22 _23 — UI đã ghi |
 | Hoàn nguyên hồ sơ TT / phát hành báo cáo Sở | R-35 |
+
+## Đã cân nhắc và bỏ qua
+
+- Jordan live nửa sau `#39..#42` (Missing): chưa thêm ID. Bảng đếm 542 giữ nguyên đến khi QA cấp ID mới.
 
 ## Not covered L2
 

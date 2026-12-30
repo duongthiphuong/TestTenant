@@ -1,0 +1,88 @@
+# Manifest run-tc — ELearning. Đường dẫn tương đối từ projects/ELearning/.
+project: ELearning
+env: uat                             # D-13
+
+# Bốn host khác vai trò (Trung tâm, Sở × nghiệp vụ, portal). Không fan-out chéo giữa các host.
+targets:
+  - https://elearning-dongkinh.ddns.net/
+  - https://elearning-portal-dongkinh.ddns.net/
+  - https://elearning-so-gddt.ddns.net/
+  - https://elearning-portal-so-gddt.ddns.net/
+
+source:
+  testcases: testcases/testcase_ELearning.xlsx
+
+# D-37: hỏi tester trước khi chạy, chỉ chạy lô của tester đó.
+chia_lo:
+  file: testcases/chia-lo-2-tester/chia-lo.json
+  lay_lo: testcases/chia-lo-2-tester/lay-lo.mjs
+  huong_dan: testcases/chia-lo-2-tester/HUONG-DAN-CHAY.md
+  testers: [A, B]
+
+accounts_file: account.md
+
+env_gate:
+  enabled: true
+  canary_timeout_ms: 120000
+  canary: open_admin_page
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.ELearning.json
+  api_map: cache/api.ELearning.json
+  replay_dir: replay/ELearning
+
+mutations_allowed: true              # D-13: UAT dữ liệu mẫu, được tạo dữ liệu kiểm thử
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST"              # case dùng «QA-AUTOTEST <ID> <RUN_ID>»
+  sweeper: true                      # chỉ dọn dữ liệu của tester và lượt chạy hiện tại
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false
+
+testdata:
+  generate: true
+  file: data/dataset.json
+  prefix: "QA-AUTOTEST"
+
+security:
+  allowed: false
+  scope: [authz, input, session, config, exposure]
+
+perf:
+  samples: 3
+  paths: []
+  thresholds: {}
+  load_allowed: false
+
+evidence:
+  dir: evidence
+  screenshot_on_pass: true
+  full_page_on_fail: true
+  video_on_fail: true
+  trace_on_fail: true
+  console_network_on_fail: true
+  mask_pii: true
+
+legal_refs:
+  - docs/legal_refs/TT-42-2026-TT-BGDDT.pdf
+
+concurrency: 4
+timeout_ms: 15000
+slow_ops:
+  upload_processing_ms: 90000
+
+high_risk_cases: []
+
+report:
+  group_similar_failures: true
+  customer_summary: false

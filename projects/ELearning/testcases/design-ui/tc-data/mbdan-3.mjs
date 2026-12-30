@@ -5,12 +5,21 @@ const P = ['App đã cài trên điện thoại thật; chạy một lần, dùn
 // Case gửi dữ liệu thật lên máy chủ: phải mang tiền tố và có bước dọn
 const GUI = ['Khoảng trắng đầu cuối được cắt', 'Emoji và ký tự đặc biệt', 'Thẻ HTML/script hiển thị dạng chữ', 'Bấm nút gửi hai lần liên tiếp'];
 /** g: nhóm; rows: [tên, meta, file, thao tác, kỳ vọng] */
+const RESP_UIM = {
+  'Máy rộng 360: không tràn ngang': 'Viewport',
+  'Máy rộng 390–430: bố cục đúng': 'Viewport',
+  'Máy tính bảng': 'Viewport',
+  'Xoay ngang màn thường': 'Orientation',
+  'Android: phiên bản thấp nhất được hỗ trợ': 'Mobile Platform',
+  'iOS: chạy luồng chính': 'Mobile Platform',
+};
 function G(g, rows, pre = []) {
   S('UIM', `Chung app › ${g}`, '', [...P, ...pre]);
   for (const [ten, meta, file, act, exp] of rows) {
     const o = { file: `MB-${file}` };
     if (GUI.includes(ten)) o.data = 'Dữ liệu gửi đi đặt tên «QA-AUTOTEST {id} <RUN_ID>»';
     if (ten.startsWith('Thẻ HTML')) o.pre = ['Chỉ chạy khi gọi tên lane security; chưa gọi → Not test'];
+    if (RESP_UIM[ten]) o.pre = [...(o.pre || []), `[Responsive] Category: ${RESP_UIM[ten]} · Tier: Mandatory · Access Type: Native App · không có máy thật → Blocked`];
     T(ten, meta, [`${act} => ${exp}`], o);
   }
 }
@@ -30,16 +39,16 @@ G('[CL] Giao diện', [
   ['Độ tương phản chữ đọc được ngoài sáng', 'P3 CL OUT', 'LichHoc', 'Giảm độ sáng máy 50%, đọc chữ phụ, ngày mờ', 'Đọc được; ghi nhận chỗ khó đọc'],
 ]);
 G('[CL] Kích thước màn, hệ điều hành', [
-  ['Máy rộng 360: không tràn ngang', 'P1 CL BOU', 'TrangChu', 'Đi các màn trên máy rộng 360', 'Không cuộn ngang, không cắt chữ / nút'],
-  ['Máy rộng 390–430: bố cục đúng', 'P1 CL OUT', 'TrangChu', 'Đi các màn trên máy 390–430', 'Không hở lề bất thường, không vỡ'],
-  ['Máy tính bảng', 'P3 CL OUT', 'KhoaHoc', 'Mở trên máy tính bảng', 'Ghi nhận bố cục; nội dung không mất, nút bấm được'],
+  ['Máy rộng 360: không tràn ngang', 'P1 CL BOU', 'TrangChu', 'Đi các màn trên máy rộng 360; ghi innerWidth × innerHeight', '[PENDING D-31] Ghi nhận kèm số đo: scrollWidth và clientWidth; nút chính trong viewport; chồng lấn; cắt chữ. Sàn: không 5xx, không stack trace'],
+  ['Máy rộng 390–430: bố cục đúng', 'P1 CL OUT', 'TrangChu', 'Đi các màn trên máy 390–430; ghi innerWidth × innerHeight', '[PENDING D-31] Ghi nhận kèm số đo: scrollWidth/clientWidth, lề, nút chính trong viewport, cắt chữ'],
+  ['Máy tính bảng', 'P3 CL OUT', 'KhoaHoc', 'Mở trên máy tính bảng; ghi innerWidth × innerHeight', '[PENDING D-31] Ghi nhận kèm số đo bố cục; nội dung không mất, nút bấm được; scrollWidth/clientWidth'],
   ['Máy màn thấp: form và popup cuộn tới hết', 'P1 CL BOU', 'DangKy', 'Mở form dài và popup xác nhận trên máy cao khoảng 640', 'Cuộn tới được mọi ô và nút'],
   ['Cỡ chữ hệ thống lớn nhất', 'P2 CL BOU', 'CaNhan', 'Đặt cỡ chữ hệ điều hành tối đa rồi mở app', 'Chữ không đè nhau; nút vẫn bấm được; ghi nhận chỗ vỡ'],
   ['Phóng to hiển thị hệ thống', 'P3 CL BOU', 'TrangChu', 'Đặt «Kích thước hiển thị» lớn', 'Không tràn ngang'],
   ['Chế độ tối của hệ điều hành', 'P2 CL OUT', 'DangNhap', 'Bật dark mode hệ thống', 'Chữ vẫn đọc được; design không có dark mode, không chấm màu'],
-  ['Xoay ngang màn thường', 'P2 CL STA', 'DangKy', 'Xoay máy khi đang ở form đã nhập', 'Khóa dọc, hoặc xoay mà không mất dữ liệu, không vỡ'],
-  ['Android: phiên bản thấp nhất được hỗ trợ', 'P1 CL COM', 'ChaoMung', 'Cài và đi luồng đăng nhập trên Android cũ nhất đội dự án công bố', 'Chạy được; chưa công bố phiên bản thì ghi số đang thử'],
-  ['iOS: chạy luồng chính', 'P1 CL COM', 'ChaoMung', 'Cài và đi luồng đăng nhập, lịch, đăng ký trên iPhone', 'Chạy được như Android; chưa có bản iOS → Not test'],
+  ['Xoay ngang màn thường', 'P2 CL STA', 'DangKy', 'Xoay máy khi đang ở form đã nhập; ghi innerWidth × innerHeight trước và sau xoay', '[PENDING D-31] Ghi nhận kèm số đo: khóa dọc hay xoay; dữ liệu còn sau xoay; scrollWidth/clientWidth; không vỡ'],
+  ['Android: phiên bản thấp nhất được hỗ trợ', 'P1 CL COM', 'ChaoMung', 'Cài và đi luồng đăng nhập trên Android cũ nhất đội dự án công bố; ghi model, OS', '[PENDING D-31] Ghi nhận: chạy được hay không; chưa công bố phiên bản thì ghi số đang thử. Không có máy → Blocked'],
+  ['iOS: chạy luồng chính', 'P1 CL COM', 'ChaoMung', 'Cài và đi luồng đăng nhập, lịch, đăng ký trên iPhone; ghi model, iOS', '[PENDING D-31] Ghi nhận: chạy được như Android; chưa có bản iOS hoặc máy → Blocked'],
   ['Vùng chạm của nút và link', 'P3 CL OUT', 'NhapMa', 'Chạm mép «Đổi số», loa, Quay lại, sao đánh giá', 'Bấm trúng dễ; dưới 24px thì ghi nhận [ASSUMPTION]'],
   ['Cỡ chữ nhỏ nhất', 'P3 CL OUT', 'ChungNhan', 'Đọc chữ nhỏ trên thẻ, nhãn, giấy chứng nhận', 'Đọc được không cần phóng; dưới 12px thì ghi nhận [ASSUMPTION]'],
 ]);
@@ -66,7 +75,7 @@ G('[EG] Ô nhập chữ', [
 ]);
 G('[EG] Số điện thoại, email, mật khẩu, ngày', [
   ['Số điện thoại bật bàn phím số, có tiền tố +84', 'P2 CL OUT', 'DangNhap-OTP', 'Chạm ô số điện thoại', 'Bàn phím số; tiền tố +84 cố định, không xóa được'],
-  ['Số điện thoại trống', 'P1 EG VAL', 'DangNhap-OTP', 'Để trống, bấm «Nhận mã xác nhận»', 'Không gửi mã; có báo hoặc nút khóa'],
+  ['Số điện thoại trống', 'P1 EG VAL', 'DangNhap-OTP', 'Để trống, bấm «Nhận mã xác nhận»', 'Không gửi mã; báo lỗi tại trường Số điện thoại, giữ nguyên form. Design không quy định khóa nút. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
   ['Số thiếu chữ số', 'P1 BVA BOU', 'DangNhap-OTP', 'Nhập 8 chữ số, gửi', 'Báo số không hợp lệ'],
   ['Số thừa chữ số', 'P1 BVA BOU', 'DangNhap-OTP', 'Nhập 12 chữ số, gửi', 'Chặn nhập hoặc báo không hợp lệ'],
   ['Số chứa chữ, dấu chấm, gạch', 'P2 EG VAL', 'XacThucSDT', 'Dán «09a2.345-678»', 'Bị loại hoặc báo không hợp lệ; không gửi mã'],

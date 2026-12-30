@@ -263,11 +263,16 @@ Hiện **không có**. Mọi dữ liệu tạo trong lúc test phải dọn ngay
 
 **`defects/BUG-LIST.md` là sổ gốc.** ADO: project **E-Learning** · team **E-Learning Team**  
 (board: [Sprint 1](https://dev.azure.com/bpn25106/E-Learning/_sprints/taskboard/E-Learning%20Team/E-Learning/Sprint%201) · chốt Q-EL-09 · 2026-12-15).  
+Log bug vào query [ELearningCenter - ListBug flat](https://dev.azure.com/bpn25106/E-Learning/_queries/query/3baca6be-98eb-495b-868c-d331da08dfb2/):
+loại `Issue`, Area `E-Learning\ELearningCenter` (D-36 · 2026-12-28).  
 Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá → **xoá khỏi file**.
 
 ---
 
 ## 10. Chạy
+
+**Chia lô 2 tester (D-37):** trước khi chạy test phải hỏi tester là A hay B, rồi chỉ chạy lô của người đó.
+Bản chia và hướng dẫn: `testcases/chia-lo-2-tester/HUONG-DAN-CHAY.md`.
 
 Đã có URL. Smoke chỉ đọc 2026-12-21. Chưa có automation / chưa chạy batch ghi.
 

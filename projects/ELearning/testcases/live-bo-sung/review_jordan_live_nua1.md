@@ -5,7 +5,7 @@
 - Blueprint: `blueprint_live_20261224.md` (L1 309) + `blueprint_live_mai_20261224.md` (chỉ LMTQ…LMKP)
 - Total TCs: 535 | Date: 2026-12-24
 - Dấu vân tay: `https://elearning-dongkinh.ddns.net/` · alias `admin_dongkinh` · bundle `index-B5drEDsc.js`
-- QA 24/12 chọn sửa **tất cả** `#1..#34`. Morgan đã áp dụng vào `tc-data/` và regen `.draft_live_nua1.json`. MISSING-01…07 chưa thêm ID. Chưa xuất Excel.
+- QA 24/12 chọn sửa **tất cả** `#1..#34`. Morgan đã áp dụng vào `tc-data/` và regen `.draft_live_nua1.json`. MISSING-01…07 chưa thêm ID. QA 30/12/2026 yêu cầu xuất sheet: 535 case đã vào `testcase_ELearning.xlsx` trên 19 sheet `LM - … live`.
 
 | Metric | Số lượng |
 |--------|---------|

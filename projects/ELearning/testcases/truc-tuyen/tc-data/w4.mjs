@@ -236,9 +236,9 @@ T('ONKN_03', 'STT 82', 'Không kết nối được bằng mã lớp sai', 'P1',
   ['THON_A nhập mã sai, kết nối', 'THON_A nhập mã đúng, kết nối (đối chứng)'],
   [[1, '[ASSUMPTION — quy tắc chung] Không vào lớp nào, có thông báo'], [2, 'Vào đúng lớp']]);
 T('ONKN_04', 'STT 82', 'Không kết nối được khi bỏ trống mã lớp', 'P2', 'EG', 'Validation',
-  KH('ONKN_04'), 'Mã lớp: để trống',
-  ['THON_A để trống mã lớp, bấm kết nối', 'THON_A nhập mã đúng, kết nối (đối chứng)'],
-  [[1, '[ASSUMPTION — quy tắc chung] Không kết nối, có thông báo hoặc nút không bấm được'], [2, 'Vào đúng lớp']]);
+  KH('ONKN_04'), 'Mã lớp: để trống; các trường khác hợp lệ',
+  ['THON_A đọc dấu * của mã lớp; điền hợp lệ các trường khác, để trống mã lớp, bấm kết nối', 'THON_A nhập mã đúng, kết nối (đối chứng)'],
+  [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường mã lớp, giữ form, không kết nối. Không hiện lỗi hoặc vẫn kết nối → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION — quy tắc chung] Không kết nối, có thông báo hoặc nút không bấm được'], [2, 'Vào đúng lớp']]);
 G('UC-ON7 Kết nối điểm vào lớp kết hợp (STT 82) › [DT] Phạm vi điểm danh và hình thức');
 T('ONKN_05', 'STT 82; D-23; D-33 (Q-EL-100)', 'Cán bộ thôn điểm danh được học viên thôn khác đang học tại điểm mình, không sửa được hồ sơ', 'P1', 'DT', 'Permission',
   [...KH('ONKN_05'), DAN('ONKN_05', 'DAN_A') + ', thuộc thôn của THON_A', DAN('ONKN_05', 'DAN_B') + ', thuộc thôn khác', 'BGD_A ghi danh cả hai', 'DAN_B học tại điểm của THON_A'], 'DAN_A, DAN_B trong độ tuổi 15–60',

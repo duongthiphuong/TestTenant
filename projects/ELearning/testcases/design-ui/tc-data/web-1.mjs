@@ -68,15 +68,19 @@ C('P2', 'CL', 'Positive', 'Mobile 390px: hành động chính rộng hết ở �
 
 G('UIWK › [BVA] Ranh giới breakpoint');
 C('P3', 'BVA', 'Boundary', 'Ranh giới 1023px và 1024px: đổi giữa sidebar thu gọn và sidebar mở', [
+  'Ghi innerWidth × innerHeight thực tế => Chép số đo viewport thực tế',
   `Đặt viewport rộng 1023px => Ghi trạng thái sidebar; design: thu gọn icon; lệch thì ${P('D-31', 'ghi «Spec mismatch»')}`,
   `Đổi viewport rộng 1024px => Ghi trạng thái sidebar; design: mở đầy đủ; lệch thì ${P('D-31', 'ghi «Spec mismatch»')}`,
-  'Kéo qua lại 1023 ↔ 1024 => Không vỡ bố cục, không mất mục menu',
-]);
+  `Đổi viewport rộng 1025px (bp+1) => Ghi trạng thái sidebar tại 1025; design: mở đầy đủ như 1024; lệch thì ${P('D-31', 'ghi «Spec mismatch»')}`,
+  'Kéo qua lại 1023 ↔ 1024 ↔ 1025 => Không vỡ bố cục, không mất mục menu',
+], { pre: ['[Responsive] Category: Breakpoint · Tier: Mandatory · Platform: Windows · Access Type: Desktop Web · Viewport: 1023/1024/1025 · Browser: Chrome · Zoom: 100%'] });
 C('P3', 'BVA', 'Boundary', 'Ranh giới 767px và 768px: đổi giữa drawer và sidebar thu gọn', [
+  'Ghi innerWidth × innerHeight thực tế => Chép số đo viewport thực tế',
   `Đặt viewport rộng 767px => Ghi trạng thái menu; design: drawer; lệch thì ${P('D-31', 'ghi «Spec mismatch»')}`,
   `Đổi viewport rộng 768px => Ghi trạng thái menu; design: sidebar thu gọn; lệch thì ${P('D-31', 'ghi «Spec mismatch»')}`,
-  'Mở drawer ở 767px rồi kéo lên 768px => Không còn lớp phủ mờ kẹt trên màn, bấm được menu',
-]);
+  `Đổi viewport rộng 769px (bp+1) => Ghi trạng thái menu tại 769; design: sidebar thu gọn như 768; lệch thì ${P('D-31', 'ghi «Spec mismatch»')}`,
+  'Mở drawer ở 767px rồi kéo lên 768px rồi 769px => Không còn lớp phủ mờ kẹt trên màn, bấm được menu',
+], { pre: ['[Responsive] Category: Breakpoint · Tier: Mandatory · Platform: Windows · Access Type: Desktop Web · Viewport: 767/768/769 · Browser: Chrome · Zoom: 100%'] });
 
 G('UIWK › [CL] Phím tắt');
 C('P2', 'CL', 'Positive', 'Ctrl K mở tìm chức năng, hồ sơ', [
@@ -226,7 +230,7 @@ C('P0', 'DT', 'Negative', 'Chọn lẫn lớp Đang học và Chờ khóa: lớp
 ], { don: DONLOP });
 C('P1', 'DT', 'Business rule', 'Lớp «Cần kiểm tra» trong lô khóa thì đòi lý do', [
   'Tạo lớp «{N} A» bình thường và «{N} B» có dấu «Cần kiểm tra» (điểm danh ngoài giờ), cả hai đã kết thúc => Lớp B có dấu cảnh báo',
-  'Tick cả hai, bấm «Khóa số liệu», không nhập lý do => Không khóa được lớp B, yêu cầu lý do (D-20)',
+  'Tick cả hai, bấm «Khóa số liệu», kiểm nhãn lý do có dấu *; không nhập lý do => Nhãn lý do có dấu *; thiếu * → Failed. Báo lỗi tại trường lý do, giữ nguyên form, không khóa lớp B. Không hiện lỗi hoặc vẫn khóa → Failed (D-20). Chỉ câu chữ thông báo là [PENDING Q-EL-197]',
   `Nhập lý do, xác nhận => Khóa được; ${P('Q-EL-191', 'D-20: cảnh báo, khóa được, ghi lý do; chưa nói lý do chung cả lô hay từng lớp — ghi nhận')}`,
 ], { don: DONLOP });
 C('P0', 'AUTHZ', 'Permission', 'Cán bộ không có nút khóa số liệu hàng loạt', [
@@ -479,9 +483,10 @@ C('P2', 'CL', 'Positive', '«Hoạt động gần đây» ghi đúng người, v
   'Đọc «Hoạt động gần đây» => Dòng đầu có tên BGD_A, việc vừa làm, giờ khớp đồng hồ',
 ], { don: 'lớp', pre: ['Lớp «{N}» vừa tạo'] });
 C('P2', 'CL', 'Cross-module', '«Xuất danh sách học viên» tải tệp khớp tab Học viên', [
-  'Tạo lớp, ghi danh 2 học viên «{N} HV1», «{N} HV2» => Tab Học viên 2 dòng',
-  'Bấm «Xuất danh sách học viên» => Tải về tệp',
-  'Mở tệp => Đúng 2 học viên, tiếng Việt không lỗi font, CCCD / SĐT không lộ hơn quyền xem (D-33 Q-EL-11)',
+  'Tạo lớp «{N} L1», ghi danh 2 học viên «{N} HV1», «{N} HV2» => Tab Học viên 2 dòng',
+  'Tạo lớp thứ hai «{N} L2», ghi danh «{N} HV3» => Tab Học viên của L2 có «{N} HV3» (đối chứng)',
+  'Mở lại lớp «{N} L1», bấm «Xuất danh sách học viên» => Tải về tệp',
+  'Mở tệp => Đúng 2 học viên HV1, HV2, không có HV3; tiếng Việt không lỗi font, CCCD / SĐT không lộ hơn quyền xem (D-33 Q-EL-11)',
 ], { don: DONLOP });
 C('P2', 'ST', 'Cross-module', '«Xem trên trang công khai» với lớp đã kết thúc', [
   'Tạo lớp, công bố => Bấm «Xem trên trang công khai» mở đúng trang lớp',

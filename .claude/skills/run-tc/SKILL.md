@@ -34,6 +34,7 @@ vừa thấy mà bộ case chưa phủ (vd gửi nhiều đơn vị, Xem phụ l
 ```
 /run-tc <project>                          # chạy toàn bộ theo testproject.yml
 /run-tc <project> tc=ID1,ID2               # chỉ vài case
+/run-tc <project> tester=A                 # chỉ lô của một tester (dự án có chia_lo)
 /run-tc <project> --recheck                # chỉ chạy lại case FAIL lần trước
 /run-tc <project> --discover               # site lạ: chỉ dò UI, chưa chấm
 /run-tc <project> --lane api,security      # chọn lane (mặc định: theo `lanes` trong manifest)
@@ -58,6 +59,12 @@ Kiểm tra field bắt buộc. **Thiếu bất kỳ field nào dưới đây →
 | `accounts_file` | không được bịa tài khoản — xem mục dưới |
 
 Không có `testproject.yml` → hỏi user muốn tạo mới không, rồi dựng từ template bằng cách hỏi từng field thiếu.
+
+### Chọn tester khi dự án đã chia lô
+
+Manifest có `chia_lo` → **trước mọi bước chạy**, hỏi user «Tester này là ai?» kèm danh sách tester và số case theo priority.
+Chỉ bỏ qua câu hỏi khi chính lượt yêu cầu này đã nêu `tester=`. Không tự chọn, không lấy lại lựa chọn của lượt trước.
+Đọc `chia_lo.huong_dan` và chỉ chạy case thuộc lô đã chọn.
 
 ### `account.md` là điều kiện bắt buộc, không phải tuỳ chọn
 
@@ -198,6 +205,9 @@ Từ `source`:
 - `checklist.md` → mỗi mục checklist là một check
 
 Tính `checklistVersion` = SHA256 của file nguồn (ghi vào mọi result — để sau này biết kết quả này sinh ra từ phiên bản checklist nào).
+
+Có `chia_lo` → lấy danh sách ID bằng `node <chia_lo.lay_lo> <tester> --ids` và chỉ giữ các ID đó, kể cả khi `--recheck`.
+`tc=` chứa ID ngoài lô → dừng và báo user.
 
 Lọc theo `tc=` nếu có; báo rõ ID nào không tìm thấy.
 
@@ -518,7 +528,7 @@ Skill **từ chối tạo/sửa/xóa bất kỳ dữ liệu nghiệp vụ nào**
 3. **Dọn bằng API, không click.** Endpoint lấy từ `api-map.<project>.json`. Chưa có api-map → lần đầu tạo/xóa bằng UI, bật `browser_network_requests` ghi lại request thật (method, URL, payload, header auth), suy ra endpoint DELETE, lưu vào api-map để tái dùng.
 4. Cleanup chạy trong **`finally`** — case fail vẫn dọn.
 5. Cleanup **idempotent**: 404 = coi như đã xóa, không phải lỗi. Xóa con trước cha.
-6. **Cuối batch chạy sweeper** quét theo prefix, dọn mọi thứ sót. Sweeper xóa được thứ gì = có case nào đó dọn hụt → ghi vào báo cáo, không im lặng.
+6. **Cuối batch chạy sweeper** quét theo prefix, dọn mọi thứ sót. Sweeper xóa được thứ gì = có case nào đó dọn hụt → ghi vào báo cáo, không im lặng. Có `chia_lo` → sweeper chỉ dọn dữ liệu của tester và lượt chạy hiện tại.
 7. Dọn thất bại (nút/API xóa không hoạt động) → bản thân nó là defect, ghi vào result, không bỏ qua.
 
 ### Phase 6.9 — Cổng dọn bắt buộc trước khi báo “xong” (cứng)

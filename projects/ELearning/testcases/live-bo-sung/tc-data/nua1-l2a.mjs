@@ -1,5 +1,5 @@
 // Nửa đầu L2 phần A — LMTQ 12 + LMHS 52 + LMKH 50
-import { make, PEND, DO, CHEP_HS, EG_LUU, EG_NGAY } from './_lib.mjs';
+import { make, PEND, DO, CHEP_HS, EG_LUU, EG_NGAY, EG_BAT_BUOC } from './_lib.mjs';
 
 const { CASES, SHEETS, S, G, C } = make();
 export { CASES, SHEETS };
@@ -81,7 +81,7 @@ C('LMHS_08', 'P1', 'EP', 'Positive', 'Ba ô liên hệ để trống cả ba r�
 ], { pre: [PRE_HS], hoanNguyen: true });
 C('LMHS_09', 'P1', 'EG', 'Validation', 'Chỉ điền Họ tên, bỏ Chức vụ và SĐT — ghi nhận', [
   `${PRE_HS} => ${CHEP_HS}`,
-  'Chỉ điền Họ tên «{N}», để trống Chức vụ và SĐT; Lưu => Ghi nhận lưu hay báo thiếu; đối câu «điền cả ba hoặc trống cả ba»',
+  'Đọc dấu * của Họ tên, Chức vụ, SĐT; chỉ điền Họ tên «{N}», để trống Chức vụ và SĐT; Lưu => Đọc dấu * lúc chạy: có * → lỗi tại trường và không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]\n   - không có * → giữ cách ghi nhận hiện tại (lưu hay báo thiếu); đối câu «điền cả ba hoặc trống cả ba»',
 ], { pre: [PRE_HS], hoanNguyen: true });
 
 G('LMHS Hồ sơ Trung tâm › [CL] Ô liên hệ và quyết định');
@@ -242,7 +242,7 @@ C('LMHS_50', 'P2', 'CL', 'AUDIT-BU-PHU', 'Viewport 1366 hồ sơ TT', [VP('nút 
 C('LMHS_51', 'P2', 'CL', 'AUDIT-BU-PHU', 'Viewport 390 hồ sơ TT', [VP('tràn ngang', '390×844')]);
 C('LMHS_52', 'P1', 'EG', 'Validation', 'Điền 1 trong 3 ô liên hệ rồi lưu — đối câu cả ba hoặc trống cả ba', [
   `${PRE_HS} => ${CHEP_HS}`,
-  `Chỉ điền SĐT 0912345678, để trống Họ tên và Chức vụ; Lưu => ${PEND('3 ô liên hệ', 'Chép lưu hay báo; đối câu live')}`,
+  `Đọc dấu * của ba ô liên hệ; chỉ điền SĐT 0912345678, để trống Họ tên và Chức vụ; Lưu => Đọc dấu * lúc chạy: có * → lỗi tại trường và không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ cách ghi nhận hiện tại. ${PEND('3 ô liên hệ', 'Chép lưu hay báo; đối câu live')}`,
 ], { pre: [PRE_HS], hoanNguyen: true });
 
 S('LMKH', 'LM - Kế hoạch live');
@@ -279,7 +279,7 @@ C('LMKH_07', 'P1', 'CL', 'Positive', 'Đổi Quý từng giá trị live', [
 ], { don: 'kế hoạch' });
 
 G('LMKH Kế hoạch › [EG] Bỏ trống bắt buộc');
-const TRONG = (o) => `${FORM_KH}; điền đủ ô * khác, bỏ «${o}»; Lưu kế hoạch => ${EG_LUU}`;
+const TRONG = (o) => `${FORM_KH}; điền đủ ô * khác, bỏ «${o}»; Lưu kế hoạch => ${EG_BAT_BUOC}`;
 const DON_KH = { don: 'kế hoạch' };
 C('LMKH_08', 'P0', 'EG', 'Validation', 'Bỏ trống Tên kế hoạch', [TRONG('Tên kế hoạch')], DON_KH);
 C('LMKH_09', 'P0', 'EG', 'Validation', 'Bỏ trống Chuyên đề', [TRONG('Chuyên đề')], DON_KH);
@@ -294,7 +294,7 @@ C('LMKH_15', 'P1', 'EP', 'Positive', 'Tên kế hoạch có dấu', [
   'Lưu kế hoạch tên «{N} Kế hoạch Đông Kinh» đủ ô * => Danh sách hiện đủ dấu hoặc Blocked điểm học',
 ], { don: 'kế hoạch' });
 C('LMKH_16', 'P1', 'EG', 'Validation', 'Tên kế hoạch chỉ khoảng trắng', [
-  `${FORM_KH}; tên ba dấu cách; đủ ô * khác; Lưu => ${EG_LUU}`,
+  `${FORM_KH}; tên ba dấu cách; đủ ô * khác; Lưu => ${EG_BAT_BUOC}`,
 ], DON_KH);
 C('LMKH_17', 'P2', 'EP', 'Positive', 'Tên kế hoạch ký tự đặc biệt', [
   'Lưu tên «{N} @#» => Nếu lưu: hiện đúng dạng chữ; emoji tách — case này không gồm emoji',
@@ -380,7 +380,7 @@ C('LMKH_42', 'P1', 'CL', 'Positive', 'Điểm học bỏ chọn sau khi đã ch�
   `${FORM_KH}; chọn một điểm nếu list có; bỏ chọn => Ô về trống; Lưu thì báo thiếu điểm`,
 ], DON_KH);
 C('LMKH_43', 'P1', 'CL', 'Positive', 'Quý để trống nếu control cho phép — ghi nhận', [
-  `${FORM_KH}; xóa Quý nếu xóa được; đủ ô *; Lưu => Ghi nhận lưu hay bắt buộc quý`,
+  `${FORM_KH}; đọc dấu * của Quý; xóa Quý nếu xóa được; đủ ô *; Lưu => Đọc dấu * lúc chạy: có * → lỗi tại trường và không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ cách ghi nhận hiện tại (lưu hay bắt buộc quý)`,
 ], DON_KH);
 C('LMKH_44', 'P0', 'EP', 'Happy path', 'Happy chỉ bắt buộc, tùy chọn trống', [
   'Lưu «{N}» chỉ ô *, GV và đơn vị trống => Có trên danh sách hoặc Blocked điểm',

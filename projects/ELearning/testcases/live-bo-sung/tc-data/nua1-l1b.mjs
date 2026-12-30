@@ -1,5 +1,5 @@
 // Nửa đầu L1 phần 2 — 139 case. LMDK … LMDT
-import { make, PEND, DO, EG_LUU, EG_NGAY } from './_lib.mjs';
+import { make, PEND, DO, EG_LUU, EG_NGAY, EG_BAT_BUOC } from './_lib.mjs';
 
 const { CASES, SHEETS, S, G, C } = make();
 export { CASES, SHEETS };
@@ -347,10 +347,10 @@ C('LMDT_14', 'P1', 'CL', 'Positive', 'Tên đơn vị mặc định trống có 
   `${FORM_DT} => Ô Tên đơn vị trống, nhãn có *`,
 ]);
 C('LMDT_15', 'P0', 'EG', 'Validation', 'Bỏ trống tên đơn vị thì không lưu', [
-  `${FORM_DT}; để trống tên, chọn loại; lưu => ${EG_LUU}`,
+  `${FORM_DT}; để trống tên, chọn loại; lưu => ${EG_BAT_BUOC}`,
 ], { don: 'đơn vị phối hợp' });
 C('LMDT_16', 'P1', 'EG', 'Validation', 'Tên đơn vị chỉ khoảng trắng', [
-  `${FORM_DT}; tên ba dấu cách; chọn loại; lưu => ${EG_LUU}`,
+  `${FORM_DT}; tên ba dấu cách; chọn loại; lưu => ${EG_BAT_BUOC}`,
 ], { don: 'đơn vị phối hợp' });
 C('LMDT_17', 'P2', 'EP', 'Positive', 'Tên đơn vị khoảng trắng đầu cuối — ghi nhận trim', [
   `${FORM_DT}; tên «  {N}  »; chọn loại; lưu => Ghi nhận tên trên lưới còn khoảng trắng hay đã cắt`,
@@ -376,7 +376,7 @@ C('LMDT_23', 'P0', 'EP', 'Happy path', 'Chọn một loại hợp lệ, lưu đ�
   `${FORM_DT}; tên «{N}»; chọn loại đầu tiên trong list live; lưu => Lưới có «{N}» đúng loại đã chọn`,
 ], { don: 'đơn vị phối hợp' });
 C('LMDT_24', 'P0', 'EG', 'Validation', 'Bỏ trống loại đơn vị thì không lưu', [
-  `${FORM_DT}; tên «{N}»; bỏ loại; lưu => ${EG_LUU}`,
+  `${FORM_DT}; tên «{N}»; bỏ loại; lưu => ${EG_BAT_BUOC}`,
 ], { don: 'đơn vị phối hợp' });
 C('LMDT_25', 'P2', 'ST', 'Positive', 'Đổi loại rồi Hủy thì không tạo đơn vị', [
   `${FORM_DT}; tên «{N} Huy»; chọn loại; Hủy => Form đóng; tìm «{N} Huy» => 0 dòng`,

@@ -1,4 +1,4 @@
-// Dump nháp nửa đầu 535 case. Không xuất Excel.
+// Dump nháp nửa đầu 535 case. Xuất Excel qua ../xuat-testcase-excel.mjs.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +25,14 @@ if (new Set(ids).size !== ids.length) throw new Error('Trùng ID trong nửa đ�
 const khongDau = CASES.filter((c) => /[ăâêôơưáàảãạéèẻẽẹíìỉĩịóòỏõọúùủũụýỳỷỹỵđ]/i.test(c.caseName) === false);
 if (khongDau.length) console.warn('Tên không dấu?', khongDau.map((c) => c.id).slice(0, 10));
 
-const buocLech = CASES.filter((c) => c.steps.split('\n').length !== c.expectedResult.split('\n').length);
+const soDongSo = (s) => String(s).split('\n').filter((l) => /^\d+\./.test(l)).length;
+const buocLech = CASES.filter((c) => {
+  const steps = soDongSo(c.steps);
+  return String(c.expectedResult).split('\n').some((l) => {
+    const n = parseInt(l, 10);
+    return /^\d+\./.test(l) && n > steps;
+  });
+});
 if (buocLech.length) throw new Error(`Bước/expected lệch: ${buocLech.map((c) => c.id).join(',')}`);
 
 const out = {

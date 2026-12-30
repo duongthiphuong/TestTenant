@@ -104,9 +104,9 @@ T('P2', 'EP', 'Positive', '', 'Sửa lĩnh vực và đơn vị công tác của
 T('P1', 'CROSS-A', 'Cross-module', 'STT 3, 13; D-31', 'Lịch dạy và số buổi đã dạy của giáo viên khớp lớp được phân công', [BGD, 'Tạo giáo viên «{T} GV», chương trình và khóa học «{T}»', 'CB_A tạo hồ sơ học viên «{T} HV»'], 'B1 hôm nay (bắt đầu = hiện tại + 10 phút, dài 30 phút), B2 D+7',
   ['BGD_A tạo lớp «{T}» (điểm học «Điểm học tập trung tâm») gán giáo viên «{T} GV», phân công CB_A, thêm B1 và B2', 'BGD_A ghi danh «{T} HV»', 'Mở bản ghi «{T} GV», xem lịch dạy', 'Chờ B1 kết thúc; BGD_A mở lại bản ghi, ghi số buổi đã dạy (chưa điểm danh)', 'CB_A điểm danh «{T} HV» ở B1', 'BGD_A mở lại bản ghi, xem số buổi đã dạy'],
   { 3: 'Lịch dạy có đúng 2 buổi B1, B2', 4: 'Ghi số hiển thị, không chấm', 6: 'Số buổi đã dạy không tính B2 chưa diễn ra (≤ 1); ghi thời điểm số tăng (sau khi B1 kết thúc hay sau điểm danh), không chấm' }, 'xóa điểm danh/ghi danh → lớp → hồ sơ → giáo viên → khóa học → chương trình do case tạo');
-T('P2', 'EG', 'Validation', '', 'Không lưu người mới khi bỏ trống họ tên', [BGD], 'Họ tên: trống; đối chứng: «{T} GV»',
-  ['Chép tổng số người trong danh sách; mở thêm giáo viên, bỏ trống họ tên, nhập các trường khác, lưu', 'Nhập họ tên đối chứng, lưu'],
-  { 1: '[ASSUMPTION] Không lưu, báo lỗi tại trường họ tên; tổng số người không đổi', 2: 'Lưu được, tổng tăng đúng 1' }, 'xóa giáo viên do case tạo');
+T('P2', 'EG', 'Validation', '', 'Không lưu người mới khi bỏ trống họ tên', [BGD], 'Họ tên: trống; đối chứng: «{T} GV»; các trường khác hợp lệ',
+  ['Chép tổng số người trong danh sách; mở thêm giáo viên, đọc dấu * của họ tên; bỏ trống họ tên, điền hợp lệ các trường khác, lưu', 'Nhập họ tên đối chứng, lưu'],
+  { 1: 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường họ tên, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; tổng số người không đổi; không có * → giữ [ASSUMPTION] Không lưu, báo lỗi tại trường họ tên; tổng số người không đổi', 2: 'Lưu được, tổng tăng đúng 1' }, 'xóa giáo viên do case tạo');
 
 U(4, 'Đơn vị phối hợp');
 const DON_DVPH = 'xóa đề xuất → đơn vị phối hợp do case tạo';
@@ -119,9 +119,9 @@ T('P1', 'ST', 'State transition', 'D-32 (Q-EL-119)', 'Tiếp nhận và theo dõ
 T('P2', 'EP', 'Positive', '', 'Sửa thông tin đơn vị phối hợp', [BGD, 'Tạo đơn vị «{T} ĐV»'], 'Đổi tên thành «{T} ĐV sửa»',
   ['Mở đơn vị, sửa tên, lưu', 'Tìm theo tên mới và tên cũ đầy đủ'],
   { 2: 'Chỉ còn 1 dòng mang tên mới' }, DON_DVPH);
-T('P2', 'EG', 'Validation', '', 'Không lưu đơn vị phối hợp khi bỏ trống tên', [BGD], 'Tên: trống; đối chứng «{T} ĐV»',
-  ['Thêm đơn vị, bỏ trống tên, lưu', 'Nhập tên đối chứng, lưu'],
-  { 1: '[ASSUMPTION] Không lưu, báo lỗi tại trường tên', 2: 'Lưu được' }, DON_DVPH);
+T('P2', 'EG', 'Validation', '', 'Không lưu đơn vị phối hợp khi bỏ trống tên', [BGD], 'Tên: trống; đối chứng «{T} ĐV»; các trường khác hợp lệ',
+  ['Thêm đơn vị, đọc dấu * của tên; bỏ trống tên, điền hợp lệ các trường khác, lưu', 'Nhập tên đối chứng, lưu'],
+  { 1: 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường tên, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Không lưu, báo lỗi tại trường tên', 2: 'Lưu được' }, DON_DVPH);
 
 U(5, 'Điểm học tập');
 const DON_DH = 'xóa buổi → lớp → điểm học → khóa học → chương trình do case tạo (điểm đã có lịch sử không xóa được thì lưu trữ/ngừng hoạt động)';
@@ -168,9 +168,9 @@ T('P0', 'CROSS-A', 'Cross-module', 'D-02; D-17', 'Thống kê lượt theo chư�
 T('P2', 'ST', 'State transition', '', 'Chương trình đã lưu trữ không còn chọn được cho lớp mới', [BGD, 'Tạo chương trình «{T} A» (đã gắn lớp «{T} cũ») và «{T} B»'], '',
   ['Lưu trữ chương trình A', 'Mở tạo lớp, mở danh sách chương trình', 'Mở lớp «{T} cũ»'],
   { 2: '[ASSUMPTION] Có B, không có A', 3: 'Lớp cũ vẫn hiện chương trình A' }, 'xóa lớp → chương trình do case tạo');
-T('P2', 'EG', 'Validation', '', 'Không lưu chương trình khi bỏ trống tên', [BGD], 'Tên: trống; đối chứng «{T}»',
-  ['Thêm chương trình bỏ trống tên, lưu', 'Nhập tên đối chứng, lưu'],
-  { 1: '[ASSUMPTION] Không lưu, báo lỗi tại tên', 2: 'Lưu được' }, 'xóa chương trình do case tạo');
+T('P2', 'EG', 'Validation', '', 'Không lưu chương trình khi bỏ trống tên', [BGD], 'Tên: trống; đối chứng «{T}»; các trường khác hợp lệ',
+  ['Thêm chương trình, đọc dấu * của tên; bỏ trống tên, điền hợp lệ các trường khác, lưu', 'Nhập tên đối chứng, lưu'],
+  { 1: 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường tên, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Không lưu, báo lỗi tại tên', 2: 'Lưu được' }, 'xóa chương trình do case tạo');
 
 U(8, 'Chương trình, kế hoạch mẫu của tỉnh');
 const MAU = 'SO_A (domain Sở) ban hành chuyên đề «{T} CĐ», kế hoạch mở lớp mẫu «{T} KHM», mẫu lớp «{T} ML» (không ban hành được → Blocked)';
@@ -374,7 +374,7 @@ const HSMC = 'Lập hồ sơ chỉ số 4, 5, 6 của năm hiện tại, tiêu �
 const DON_MC = 'xóa/thu hồi hồ sơ minh chứng do case lập; hồ sơ đã gửi/xác nhận không xóa được → CLEANUP_FAILED';
 T('P0', 'CL', 'Happy path', 'TT 42; STT 42', 'Lập và xuất Excel hồ sơ minh chứng chỉ số 4, 5, 6', [BGD, 'Hồ sơ Trung tâm đã có đường dẫn phần mềm (trống → vế đường dẫn Blocked)'], HSMC,
   ['Mở «Hồ sơ minh chứng», lập hồ sơ theo Test Data', 'Xuất Excel', 'Mở tệp', 'Bấm đường dẫn phần mềm, trang thông tin, tài liệu số trong tệp'],
-  { 3: 'Có phần chỉ số 4, 5, 6 đúng năm; không có phần chỉ số 1–3; chỉ số thiếu số liệu ghi «-»', 4: 'Mỗi đường dẫn mở đúng đích (không có tài liệu số thì ghi Blocked riêng vế này)' }, DON_MC);
+  { 1: 'Nút xuất Excel bật, bấm được', 2: 'Tải về tệp .xlsx; chép tên tệp, không chấm tên tệp (D-31)', 3: 'Có phần chỉ số 4, 5, 6 đúng năm; không có phần chỉ số 1–3; chỉ số thiếu số liệu ghi «-»', 4: 'Mỗi đường dẫn mở đúng đích (không có tài liệu số thì ghi Blocked riêng vế này)' }, DON_MC);
 T('P1', 'CL', 'Output conformance', 'STT 42', 'Xuất PDF hồ sơ minh chứng khớp tệp Excel', [BGD], HSMC,
   ['Lập hồ sơ, xuất PDF và Excel', 'Đối chiếu hai tệp'],
   { 2: 'PDF đủ dấu, không cắt nội dung; số liệu từng chỉ số trùng Excel' }, DON_MC);
@@ -400,8 +400,8 @@ T('P0', 'ST', 'State transition', 'STT 43', 'Giám đốc trả lại hồ sơ k
   ['Mở «{T}», trả lại kèm ý kiến', 'XA_A mở hồ sơ'],
   { 2: 'Trạng thái bị trả lại, đúng ý kiến; chưa có thông tin xác nhận' }, DON_MC);
 T('P2', 'EG', 'Validation', 'STT 43; D-31', 'Trả lại hồ sơ khi bỏ trống ý kiến', [HS23, BGD], 'Ý kiến: trống; nếu bị chặn thì đối chứng «{T} lý do»',
-  ['Chọn trả lại, để trống ý kiến, gửi', 'Nếu bị chặn: nhập ý kiến đối chứng, gửi'],
-  { 1: 'Ghi nhận ý kiến có bắt buộc hay không (không chấm); không lỗi máy chủ', 2: 'Trả lại được' }, DON_MC);
+  ['Đọc dấu * của ý kiến; chọn trả lại, để trống ý kiến, điền hợp lệ các trường khác, gửi', 'Nếu bị chặn: nhập ý kiến đối chứng, gửi'],
+  { 1: 'Có dấu * → chấm lỗi tại trường ý kiến, giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ ghi nhận theo D-31 (ý kiến có bắt buộc hay không, không chấm); không lỗi máy chủ', 2: 'Trả lại được' }, DON_MC);
 T('P0', 'AUTHZ', 'Permission', 'STT 43; D-32 (Q-EL-131)', 'Phó Giám đốc xác nhận hồ sơ chỉ số 2, 3', [HS23, 'Đăng nhập PGD_A; PGD_A không được ủy quyền xác nhận (hệ chưa có chức năng ủy quyền)'], '',
   ['PGD_A mở hồ sơ «{T}», tìm thao tác xác nhận (chưa bấm)', 'BGD_A mở cùng hồ sơ'],
   { 1: 'Không có thao tác xác nhận hoặc bị chặn', 2: 'BGD_A thấy thao tác xác nhận (đối chứng, STT 43)' }, DON_MC);
@@ -417,15 +417,15 @@ T('P1', 'DT', 'Combination', 'STT 44', 'Lọc kết hợp giới tính, thôn, h
 T('P1', 'EP', 'Positive', 'STT 44', 'Lọc theo tháng, quý, năm, năm học chứa buổi học', BC, 'Kỳ hiện tại chứa ngày D; kỳ đối chứng: tháng trước',
   ['Lọc chương trình «{T}» lần lượt theo tháng, quý, năm, năm học hiện tại', 'Lọc tháng trước'],
   { 1: 'Mỗi kỳ đều 1 lượt', 2: '0 lượt' }, DON_LOP);
-T('P0', 'CL', 'Output conformance', 'STT 44', 'Xuất Excel và PDF đúng theo bộ lọc đang chọn', BC, 'Lọc chương trình «{T}»',
-  ['Lọc theo Test Data', 'Xuất Excel', 'Xuất PDF', 'Mở hai tệp'],
-  { 4: 'Cả hai chỉ có dữ liệu của «{T}»: 1 lớp, 1 lượt, đúng như màn hình; tiếng Việt đủ dấu' }, DON_LOP);
+T('P0', 'CL', 'Output conformance', '', 'Xuất Excel và PDF đúng theo bộ lọc đang chọn', [...BC, 'Đối chứng: BGD_A tạo chương trình → khóa học → lớp «{T} DC», công bố, buổi nối tiếp ngay sau buổi của lớp «{T}»; tạo hồ sơ «{T} H2», ghi danh vào «{T} DC»; sau giờ bắt đầu điểm danh H2 «Có mặt»'], 'Lọc chương trình «{T}»',
+  ['Mở «Báo cáo hoạt động», để tất cả chương trình, xem báo cáo', 'Lọc theo Test Data', 'Xuất Excel', 'Xuất PDF', 'Mở hai tệp'],
+  { 1: 'Thấy cả lớp «{T}» và «{T} DC» (đối chứng); không thấy «{T} DC» → Blocked', 5: 'Cả hai chỉ có dữ liệu của «{T}»: 1 lớp, 1 lượt, đúng như màn hình; không có lớp đối chứng «{T} DC»; tiếng Việt đủ dấu' }, DON_LOP);
 T('P2', 'DT', 'Business rule', 'D-18; D-30; STT 44', 'Báo cáo hoạt động tính cả người ngoài độ tuổi 15–60', [BGD, LOP, DAN('DAN_A', 65), GD('DAN_A'), 'Sau giờ bắt đầu GV_A điểm danh «Có mặt»'], '',
   ['Lọc báo cáo chương trình «{T}», xem tổng và nhóm tuổi'],
   { 1: 'Số lượt = 1 (người 65 tuổi vẫn được tính, D-18 chỉ loại khỏi chỉ số); nhóm tuổi hiển thị: ghi nhận, không chấm' }, DON_LOP);
 T('P2', 'EG', 'Error handling', 'STT 44', 'Lọc ra rỗng rồi xuất', [BGD, 'Tạo chương trình «{T}» chưa có lớp'], 'Lọc chương trình «{T}»',
   ['Lọc theo Test Data', 'Xuất Excel'],
-  { 1: 'Số lớp 0, số lượt 0', 2: '[ASSUMPTION] Tệp chỉ có tiêu đề/số 0, hoặc báo không có dữ liệu; không lỗi máy chủ' }, 'xóa chương trình do case tạo');
+  { 1: 'Số lớp 0, số lượt 0', 2: 'Báo không có dữ liệu, hoặc tải tệp chỉ có tiêu đề và các chỉ tiêu tổng hợp bằng 0. Không có dòng lớp. Không lỗi máy chủ. Ghi nhận hành vi thực tế (D-31)' }, 'xóa chương trình do case tạo');
 
 U(45, 'Giải trình hậu kiểm');
 const HK = [LOP, DAN('DAN_A'), GD('DAN_A'), 'Sau giờ bắt đầu GV_A điểm danh DAN_A «Có mặt», kết thúc lớp; BGD_A khóa', 'SO_A chỉ định lớp «{T}» và gửi yêu cầu giải trình «{T} yêu cầu»'];
@@ -436,9 +436,9 @@ T('P0', 'ST', 'Happy path', 'STT 45, 66; D-32 (Q-EL-146)', 'Trung tâm nhận y�
 T('P1', 'CROSS-A', 'Cross-module', 'STT 66', 'Xem được kết quả kiểm tra Sở ghi nhận', [...HK, 'BGD_A đã gửi giải trình'], 'Kết quả «{T} đạt»',
   ['SO_A ghi nhận kết quả kiểm tra', 'BGD_A mở yêu cầu'],
   { 2: 'Thấy đúng kết quả Sở ghi, gắn đúng lớp «{T}»' }, DON_HK);
-T('P2', 'EG', 'Validation', 'STT 45', 'Gửi giải trình khi nội dung trống', [...HK, BGD], 'Nội dung trống; đối chứng «{T} giải trình»',
-  ['Để trống nội dung, gửi', 'Nhập nội dung đối chứng, gửi'],
-  { 1: '[ASSUMPTION] Không gửi được', 2: 'Gửi được' }, DON_HK);
+T('P2', 'EG', 'Validation', 'STT 45', 'Gửi giải trình khi nội dung trống', [...HK, BGD], 'Nội dung trống; đối chứng «{T} giải trình»; các trường khác hợp lệ',
+  ['Đọc dấu * của nội dung; điền hợp lệ các trường khác, để trống nội dung, gửi', 'Nhập nội dung đối chứng, gửi'],
+  { 1: 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường nội dung, giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Không gửi được', 2: 'Gửi được' }, DON_HK);
 T('P1', 'ST', 'State transition', 'STT 45; D-33 (Q-EL-133)', 'Đã gửi giải trình thì không sửa, xóa được, chỉ gửi bổ sung trước khi Sở kết luận', [...HK, 'BGD_A đã gửi giải trình'], 'Bổ sung «{T} bổ sung»',
   ['BGD_A mở yêu cầu đã gửi, tìm thao tác sửa, xóa bản đã gửi', 'BGD_A gửi bổ sung theo Test Data (Sở chưa kết luận)', 'SO_A mở hồ sơ hậu kiểm'],
   { 1: 'Không sửa, không xóa được bản đã gửi', 2: 'Gửi bổ sung được', 3: 'Sở thấy cả bản đã gửi (nguyên nội dung) và bản bổ sung' }, DON_HK);
@@ -447,7 +447,7 @@ U(44, 'Thống kê, báo cáo hoạt động');
 T('P1', 'EP', 'Positive', 'STT 44; D-17', 'Lọc báo cáo theo chủ đề', [BGD, 'Tạo chủ đề «{T} CĐ» có lớp và chủ đề «{T} CĐ2» không có lớp', LOP + ' thuộc chủ đề «{T} CĐ»', DAN('DAN_A'), GD('DAN_A'), 'Sau giờ bắt đầu GV_A điểm danh «Có mặt»'], '',
   ['Lọc chủ đề «{T} CĐ»', 'Lọc chủ đề «{T} CĐ2»'],
   { 1: '1 lớp, 1 lượt', 2: '0 lớp, 0 lượt' }, DON_LOP + '; xóa 2 chủ đề');
-T('P1', 'CL', 'Output conformance', 'STT 44; D-31', 'Lập báo cáo định kỳ gửi cơ quan quản lý giáo dục', [BGD, LOP, DAN('DAN_A'), GD('DAN_A'), 'Sau giờ bắt đầu GV_A điểm danh «Có mặt»'], 'Kỳ: quý hiện tại',
+T('P1', 'CL', 'Output conformance', 'D-31', 'Lập báo cáo định kỳ gửi cơ quan quản lý giáo dục', [BGD, LOP, DAN('DAN_A'), GD('DAN_A'), 'Sau giờ bắt đầu GV_A điểm danh «Có mặt»'], 'Kỳ: quý hiện tại',
   ['Mở «Báo cáo hoạt động», chép số lớp, số lượt quý hiện tại', 'Lập báo cáo định kỳ quý này (không có chức năng → Blocked, Spec mismatch)', 'Xuất báo cáo (chỉ gửi khi nơi nhận là tài khoản thử)', 'Mở tệp đã xuất'],
   { 2: `Số lớp, số lượt trên báo cáo bằng số đã chép ở bước 1`, 3: 'Xuất được tệp, không lỗi máy chủ', 4: 'Số lớp, số lượt trong tệp bằng số ở bước 1; mẫu, kỳ, nơi nhận và trạng thái sau gửi: ghi nhận, không chấm' }, DON_LOP + '; xóa báo cáo nháp (đã gửi không xóa được → CLEANUP_FAILED)');
 
@@ -468,9 +468,9 @@ T('P1', 'CROSS-A', 'Cross-module', 'STT 30, 97; D-33 (Q-EL-129)', 'Đổi thứ 
 T('P0', 'ST', 'State transition', 'STT 30, 97; D-33 (Q-EL-113, Q-EL-129)', 'Tiến độ của từng học viên tăng theo bài đã học', [BGD, 'Đã có ' + BAI + ' và BGD_A đã công bố khóa', DAN('DAN_A'), DAN('DAN_B'), 'DAN_A, DAN_B đã tự đăng ký khóa; DAN_B chưa học bài nào'], '',
   ['DAN_A học xong bài 1 và 2 (xem hết)', 'BGD_A mở tiến độ khóa', 'DAN_A học xong bài 3 và 4 (nghe hết, làm xong câu hỏi)', 'BGD_A tải lại tiến độ'],
   { 2: 'DAN_A 2/4 (hoặc 50%); DAN_B 0', 4: 'DAN_A 4/4 (100%); DAN_B 0' }, DON_TH);
-T('P2', 'EG', 'Validation', 'STT 30', 'Không lưu khóa tự học khi bỏ trống tên', [BGD], 'Tên trống; đối chứng «{T}»',
-  ['Tạo khóa bỏ trống tên, lưu', 'Nhập tên đối chứng, lưu'],
-  { 1: '[ASSUMPTION] Không lưu, báo lỗi tại tên', 2: 'Lưu được' }, DON_TH);
+T('P2', 'EG', 'Validation', 'STT 30', 'Không lưu khóa tự học khi bỏ trống tên', [BGD], 'Tên trống; đối chứng «{T}»; các trường khác hợp lệ',
+  ['Tạo khóa, đọc dấu * của tên; bỏ trống tên, điền hợp lệ các trường khác, lưu', 'Nhập tên đối chứng, lưu'],
+  { 1: 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường tên, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Không lưu, báo lỗi tại tên', 2: 'Lưu được' }, DON_TH);
 
 U(46, 'Tìm kiếm');
 const TK = 'BGD_A tạo lớp «{T} lớp» (chương trình, khóa học «{T}»; giáo viên «{T} GV»), hồ sơ học viên «{T} HV», tài liệu «{T} TL», tin «{T} tin» đã đăng';

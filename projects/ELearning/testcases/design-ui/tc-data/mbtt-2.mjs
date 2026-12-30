@@ -228,8 +228,8 @@ for (const f of ['Họ và tên', 'Ngày sinh', 'Thôn/bản/tổ', 'Số điệ
     'Tìm {T} ở danh sách => 0 dòng'], { d: true });
 }
 c('Người không có điện thoại mà số điện thoại vẫn đánh dấu bắt buộc', 'P1', 'DT', 'BR', 'Tick «Không có điện thoại thông minh»; SĐT trống', [
-  'Tick ô, để trống SĐT => Ô SĐT vẫn có dấu *',
-  'Bấm «Lưu học viên» => Ghi Spec mismatch nếu bị chặn: người không có điện thoại phải lưu được (đối chiếu HVHS_13); chép thông báo'], { d: true });
+  'Tick ô, để trống SĐT => Đọc dấu * lúc chạy (D-31 Q-EL-66). Ghi chú: MVP từng đề xuất SĐT tùy chọn',
+  'Bấm «Lưu học viên» => Có * → chấm lỗi tại trường SĐT, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → lưu được hoặc ghi nhận. Chép thông báo'], { d: true });
 G('BVA', 'Định dạng');
 c('Gõ số bắt đầu 0 khi đã có +84 thì lưu đúng một đầu số', 'P1', 'EP', 'VA', 'Gõ 0912 xxx xxx (số thử)', [
   'Nhập SĐT bắt đầu bằng 0, lưu => Lưu được',
@@ -258,52 +258,69 @@ c('Form thêm học viên không có CCCD và phiếu đồng ý', 'P1', 'DT', '
   'Xem các trường trên form => [PENDING Q-EL-159] ghi nhận, không chấm: design không có; D-33 CCCD bắt buộc từ 14 tuổi (Q-EL-11) và ghi nhận phiếu giấy đồng ý, thiếu thì cảnh báo (Q-EL-73)',
   'Lưu người từ 14 tuổi không CCCD => [PENDING D-33] ghi Spec mismatch, không chấm: design lưu được; D-33 không lưu hồ sơ mới thiếu CCCD'], { d: true });
 
-M('Nhập Excel', 'MB-TT-HocVien-NhapExcel.dc.html', CB, 'Đã tạo hồ sơ gốc {T}; tệp nhập tạo từ mẫu tải trên hệ thống, dữ liệu giả tiền tố {T}: 3 dòng hợp lệ, 2 dòng trùng hồ sơ gốc, 3 dòng lỗi (2 sai SĐT, 1 sai thôn)');
+const APP_IMP = 'Chưa có bản dựng app → Blocked (D-30 Q-EL-15)';
+const TAO_GOC = 'CB_A tạo hồ sơ gốc {T} gốc, ngày sinh 15/06/1990, Nữ, T_A, CCCD C0 = 12 số thử chưa dùng bắt đầu 000, SĐT S0 = 10 số thử chưa dùng bắt đầu 0 kiểu chữ. S2 = SĐT thử khác S0 => Có hồ sơ gốc';
+const TEP8 = 'Tệp 8 dòng từ mẫu: 3 dòng hợp lệ {T} H1/{T} H2/{T} H3 (CCCD/SĐT mới); dòng trùng 1 {T} T1 cùng CCCD C0 và cùng SĐT S0 với hồ sơ gốc; dòng trùng 2 {T} T2 cùng CCCD C0 khác SĐT S2; 2 dòng sai SĐT {T} L1/{T} L2; 1 dòng sai thôn {T} L3. Tiêu chí trùng [PENDING D-27] như UITHV_08';
+M('Nhập Excel', 'MB-TT-HocVien-NhapExcel.dc.html', CB, APP_IMP);
 G('CL', 'Kết quả kiểm tra');
-c('Số dòng hợp lệ, trùng, lỗi cộng bằng tổng dòng', 'P1', 'CL', 'OC', 'Tệp 8 dòng', [
+c('Số dòng hợp lệ, trùng, lỗi cộng bằng tổng dòng', 'P1', 'CL', 'OC', TEP8, [
+  TAO_GOC,
   'Bấm «Nhập Excel», chọn tệp => Hiện tên tệp, «8 dòng», giờ kiểm tra',
-  'Đọc Hợp lệ/Trùng/Có lỗi và số trên tab => 3 / 2 / 3, tổng 8'], { d: true });
-c('Lỗi nêu đúng dòng, cột, lý do', 'P1', 'CL', 'VA', '2 dòng sai SĐT, 1 dòng sai thôn', [
+  'Đọc Hợp lệ/Trùng/Có lỗi và số trên tab => 3 / 2 / 3, tổng 8. Hai dòng trùng: T1 cùng CCCD+SĐT với gốc; T2 cùng CCCD khác SĐT. [PENDING D-27] không chấm tiêu chí design nếu lệch D-27'], { d: true });
+c('Lỗi nêu đúng dòng, cột, lý do', 'P1', 'CL', 'VA', TEP8, [
+  TAO_GOC,
   'Chọn tệp, mở tab «Có lỗi» => Số dòng trùng dòng trong tệp',
-  'Đọc nhãn từng dòng => «Sai số điện thoại», «Sai thôn/bản/tổ» đúng dòng sai'], { d: true });
-c('Còn dòng chưa xử lý thì chặn lưu', 'P1', 'BVA', 'BR', 'N = 5 rồi 0', [
+  'Đọc nhãn từng dòng => «Sai số điện thoại» đúng L1/L2; «Sai thôn/bản/tổ» đúng L3'], { d: true });
+c('Còn dòng chưa xử lý thì chặn lưu', 'P1', 'BVA', 'BR', TEP8 + '; N = 5 rồi 0 (2 trùng + 3 lỗi)', [
+  TAO_GOC,
   'Chọn tệp => «Còn 5 dòng chưa xử lý…», nút «Còn 5 dòng cần xử lý» không lưu được',
   'Xử lý 4 dòng => Ghi còn 1, vẫn không lưu được',
   'Xử lý dòng cuối => Nút đổi «Lưu N học viên» bấm được'], { d: true });
 G('ST', 'Xử lý dòng');
-c('Gộp hồ sơ cập nhật hồ sơ cũ, không tạo mới', 'P0', 'ST', 'BR', 'Dòng trùng hồ sơ gốc, SĐT khác', [
+c('Gộp hồ sơ cập nhật hồ sơ cũ, không tạo mới', 'P0', 'ST', 'BR', 'Tệp đúng 1 dòng (R-93): {T} T2 cùng CCCD C0 với hồ sơ gốc, SĐT S2 khác S0. [PENDING D-27]', [
+  TAO_GOC,
+  'Chọn tệp 1 dòng trùng => Dòng vào nhóm trùng',
   'Ở dòng trùng bấm «Kiểm tra», chọn SĐT của tệp, bấm «Gộp hồ sơ» => Dòng ghi đã chọn gộp',
-  'Xử lý các dòng còn lại, lưu => Lưu được',
-  'Tìm hồ sơ gốc => Một hồ sơ, mã cũ, SĐT mới; lịch sử học giữ nguyên'], { d: true });
-c('Thêm mới, Bỏ qua, Đổi lựa chọn đếm lại đúng', 'P1', 'DT', 'OC', '2 dòng trùng', [
-  'Dòng trùng 1 chọn «Thêm hồ sơ mới» => Số chờ xử lý giảm 1, số sẽ lưu tăng 1',
+  'Lưu => Lưu được',
+  'Tìm hồ sơ gốc => Một hồ sơ, mã cũ, SĐT mới; lịch sử học giữ nguyên. [PENDING D-27] tiêu chí trùng'], { d: true });
+c('Thêm mới, Bỏ qua, Đổi lựa chọn đếm lại đúng', 'P1', 'DT', 'OC', 'Tệp 2 dòng trùng (cố ý nhiều dòng): {T} T1 cùng CCCD C0 và cùng SĐT S0 với gốc; {T} T2 cùng CCCD C0 khác SĐT S2. [PENDING D-27]', [
+  TAO_GOC,
+  'Dòng trùng 1 chọn «Thêm hồ sơ mới» => Số chờ xử lý giảm 1, số sẽ lưu tăng 1. [PENDING D-27] Spec mismatch nếu «Thêm hồ sơ mới» với dòng trùng cả CCCD và SĐT lệch HVHS_05; không chấm cứng',
   'Dòng trùng 2 chọn «Bỏ qua» => Số chờ giảm 1, số sẽ lưu không đổi',
   'Bấm «Đổi lựa chọn» dòng 1 => Số chờ tăng 1, số sẽ lưu giảm 1'], { d: true });
-c('Sửa dòng nhưng vẫn sai thì không chuyển sang hợp lệ', 'P0', 'EG', 'VA', 'SĐT vẫn thiếu số', [
-  'Ở dòng lỗi bấm «Sửa», nhập SĐT còn sai, bấm «Lưu thay đổi» => Báo lỗi tại ô, hộp không đóng (design lưu không kiểm: chuyển hợp lệ là Failed)',
+c('Sửa dòng nhưng vẫn sai thì không chuyển sang hợp lệ', 'P0', 'EG', 'VA', 'Tệp 1 dòng: SĐT 9 chữ số (ghi số lúc chạy); các cột khác hợp lệ. Bước sửa: nhập lại số 9 chữ số khác, vẫn sai', [
+  'Chọn tệp 1 dòng => Dòng ở «Có lỗi»',
+  'Ở dòng lỗi bấm «Sửa», nhập lại số 9 chữ số khác, vẫn sai, bấm «Lưu thay đổi» => Báo lỗi tại ô, hộp không đóng (design lưu không kiểm: chuyển hợp lệ là Failed)',
   'Đóng hộp => Dòng vẫn ở «Có lỗi»'], { d: true });
-c('Sửa thôn chỉ chọn trong danh mục', 'P1', 'EG', 'VA', 'Thôn không có trong danh mục', [
+c('Sửa thôn chỉ chọn trong danh mục', 'P1', 'EG', 'VA', 'Tệp đúng 1 dòng (R-93): {T} L3, thôn không có trong danh mục', [
   'Bấm «Sửa» dòng sai thôn => Ô thôn là danh sách chọn (ô gõ tự do nhận giá trị ngoài danh mục là Failed)',
   'Chọn thôn hợp lệ, lưu => Dòng hết lỗi thôn'], { d: true });
-c('Sửa trong app không đổi file gốc', 'P2', 'CL', 'OC', 'Sửa 1 dòng lỗi', [
+c('Sửa trong app không đổi file gốc', 'P2', 'CL', 'OC', 'Tệp đúng 1 dòng (R-93): {T} L1 sai SĐT', [
   'Sửa dòng lỗi trong app, lưu => Dòng hợp lệ',
   'Mở lại tệp gốc trên máy => Nội dung không đổi'], { d: true });
 G('ST', 'Lưu');
-c('Số lưu và câu tóm tắt khớp thêm mới và gộp', 'P0', 'CB', 'BR', '3 hợp lệ + 1 thêm mới + 1 gộp; 1 lỗi sửa; 2 lỗi bỏ qua', [
-  'Xử lý các dòng theo test data => Câu tóm tắt: 5 hồ sơ mới, 1 gộp, 2 bỏ qua',
+c('Số lưu và câu tóm tắt khớp thêm mới và gộp', 'P0', 'CB', 'BR', TEP8 + '; xử lý: 3 hợp lệ + T2 thêm mới + T1 gộp; L1 sửa; L2 và L3 bỏ qua. [PENDING D-27]', [
+  TAO_GOC,
+  'Xử lý các dòng theo test data => Câu tóm tắt: 5 hồ sơ mới, 1 gộp, 2 bỏ qua. [PENDING D-27] Spec mismatch nếu «Thêm hồ sơ mới» với dòng trùng cả CCCD và SĐT lệch HVHS_05',
   'Đọc nút lưu => Không gọi dòng gộp là thêm mới: số thêm và gộp được nêu đúng',
   'Lưu, đếm hồ sơ {T} trong danh sách => Tăng đúng 5; hồ sơ gốc được cập nhật'], { d: true });
-c('Chạm Lưu hai lần không nhân đôi hồ sơ', 'P0', 'EG', 'EH', 'Chạm 2 lần nhanh', [
+c('Chạm Lưu hai lần không nhân đôi hồ sơ', 'P0', 'EG', 'EH', TEP8 + '; chạm 2 lần nhanh', [
+  TAO_GOC,
   'Xử lý hết dòng, chạm «Lưu N học viên» 2 lần => Một thông báo «Đã lưu N học viên»',
   'Tìm {T} => Mỗi người đúng 1 hồ sơ'], { d: true });
-c('Đứt mạng giữa lúc lưu thì lưu đủ hoặc không lưu', 'P1', 'EG', 'EH', 'Bật chế độ máy bay ngay sau khi bấm lưu', [
+c('Đứt mạng giữa lúc lưu thì lưu đủ hoặc không lưu', 'P1', 'EG', 'EH', TEP8 + '; bật chế độ máy bay ngay sau khi bấm lưu', [
+  TAO_GOC,
+  'Xử lý hết dòng chờ trên lưới (UITHV_34 chặn lưu khi còn dòng chờ) => Nút lưu bấm được',
   'Bấm lưu rồi bật máy bay => Có thông báo lỗi hoặc thành công, không treo im lặng',
   'Bật mạng, đếm hồ sơ {T} => Đủ N hoặc 0; một phần thì ghi Failed kèm số'], { d: true });
-c('Tải file các dòng lỗi đúng dòng, lý do và nhập lại được', 'P1', 'CL', 'OC', '3 dòng lỗi', [
+c('Tải file các dòng lỗi đúng dòng, lý do và nhập lại được', 'P1', 'CL', 'OC', TEP8, [
+  TAO_GOC,
+  'Chọn tệp, xử lý hoặc giữ 3 dòng lỗi L1 L2 L3 => Có 3 dòng lỗi',
   'Bấm «Tải file các dòng lỗi» => Tải được tệp',
   'Mở tệp => Đúng 3 dòng lỗi kèm lý do, chữ có dấu',
   'Sửa đúng trong tệp, nhập lại => 3 dòng hợp lệ'], { d: true });
-c('Chọn file khác thì bỏ kết quả cũ', 'P1', 'ST', 'PO', 'Tệp thứ hai 1 dòng', [
+c('Chọn file khác thì bỏ kết quả cũ', 'P1', 'ST', 'PO', TEP8 + '; tệp thứ hai 1 dòng {T} F2', [
+  TAO_GOC,
   'Chọn tệp 1, xử lý vài dòng => Có lựa chọn',
   'Bấm «Chọn file khác», chọn tệp 2 => Tổng 1 dòng; không còn dòng, lựa chọn của tệp 1'], { d: true });
 
@@ -354,8 +371,8 @@ c('Bấm cấp chứng nhận lại không cấp trùng', 'P1', 'EG', 'EH', 'A �
   'Bấm «Cấp chứng nhận» lần nữa => Nút mờ, N = 0 hoặc báo đã cấp',
   'Mở chứng nhận của A => Đúng 1 chứng nhận, số không đổi'], { d: true, pre: ['A đã được cấp'] });
 c('Excel kết quả khớp danh sách và điểm trên màn', 'P1', 'CL', 'OC', 'A = 7,5; B = 9; C trống', [
-  'Bấm «Xuất Excel» => Tải được tệp',
-  'Đối chiếu tệp với màn => Đủ 3 người, đúng số buổi, điểm (C trống, không là 0), kết quả, chữ có dấu'], { d: true });
+  'Bấm «Xuất Excel» => Tải được tệp .xlsx',
+  'Đối chiếu tệp với màn => Đủ 3 người, đúng số buổi, điểm (C trống, không là 0), kết quả, chữ có dấu; chép danh sách cột, không chấm danh sách cột (D-31)'], { d: true });
 
 M('Tạo bài kiểm tra', 'MB-TT-KiemTra.dc.html', BGD, 'Lớp {T} của khoá {T}; mở màn «Tạo bài kiểm tra»');
 G('DT', 'Hình thức kiểm tra');
@@ -462,8 +479,8 @@ c('Xem tất cả góp ý đủ số và không lộ danh tính ngoài phạm vi
   'Đọc «Xem tất cả N góp ý», bấm => Liệt kê đủ N',
   'Đọc từng dòng => Chỉ nội dung, thôn, ngày; không SĐT, CCCD (D-33 Q-EL-127 ẩn danh)'], { d: true, pre: ['4 phiếu có góp ý'] });
 c('Excel kết quả khảo sát khớp màn', 'P1', 'CL', 'OC', '', [
-  'Bấm «Xuất Excel» => Tải được',
-  'Đối chiếu => Số phiếu, từng đáp án, góp ý, thôn khớp màn; chữ có dấu'], { d: true });
+  'Bấm «Xuất Excel» => Tải được tệp .xlsx',
+  'Đối chiếu => Số phiếu, từng đáp án, góp ý, thôn khớp màn; chữ có dấu; chép danh sách cột, không chấm danh sách cột (D-31)'], { d: true });
 c('Dùng lại câu hỏi tạo nháp mới, không đổi đợt cũ', 'P1', 'ST', 'CM', '', [
   'Bấm «Dùng lại câu hỏi» => Mở bản nháp mới đủ 4 câu, loại và lựa chọn; chưa có phiếu',
   'Sửa một câu, «Lưu nháp», mở lại đợt cũ => Đợt cũ giữ nguyên câu hỏi và số liệu'], { d: true });

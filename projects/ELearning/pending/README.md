@@ -389,3 +389,35 @@ Mã `Q-EL-<nn>` đánh số liên tục, **không dùng lại**.
 - **Điền vào:** README §4.2
 - **Ảnh hưởng:** UIWSO_09
 - **Cần ai trả lời:** BA
+
+---
+
+### Q-EL-197 · Câu thông báo lỗi chính xác khi bỏ trống từng trường bắt buộc là gì?
+- **Phát sinh:** R-99 28/12 — blueprint_r97_r99_20261228
+- **Điền vào:** decisions.md
+- **Ảnh hưởng:** chỉ phần câu chữ; việc có lỗi và không lưu vẫn chấm. Case ELR99 bỏ trống và các case cũ đã sửa R-99
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-198 · Cổng công khai và cổng Sở đổi bố cục ở những độ rộng nào?
+- **Phát sinh:** R-98 28/12 — blueprint_r97_r99_20261228
+- **Điền vào:** decisions.md · README §4
+- **Ảnh hưởng:** BVA breakpoint cổng công khai ⚠0; dùng ET-R98-01
+- **Cần ai trả lời:** BA / Design
+
+---
+
+### Q-EL-199 · Thiết bị mục tiêu, trình duyệt hỗ trợ, app có khóa hướng dọc không, có PWA không?
+- **Phát sinh:** R-98 28/12 — blueprint_r97_r99_20261228
+- **Điền vào:** README §6; decisions.md
+- **Ảnh hưởng:** oracle responsive đo theo D-31
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-EL-200 · Tổng hợp «Cộng đồng học tập» cấp xã gồm những chỉ tiêu nào và có theo kỳ đang lọc không?
+- **Phát sinh:** Xuất tệp 28/12 — blueprint_xuat_tep_20261228
+- **Điền vào:** decisions.md
+- **Ảnh hưởng:** ELX_23, ELX_24, ELX_25, ELX_41, ELX_42
+- **Cần ai trả lời:** BA

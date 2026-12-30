@@ -46,7 +46,7 @@ function loadSprintConfig(configPath = DEFAULT_CONFIG) {
     }
     if (!inProjects) continue;
 
-    const proj = line.match(/^  ([A-Za-z][A-Za-z0-9]*):\s*$/);
+    const proj = line.match(/^  ([A-Za-z][A-Za-z0-9_-]*):\s*$/);
     if (proj) {
       currentProject = proj[1];
       projects[currentProject] = { inheritFrom: null, iterations: [] };

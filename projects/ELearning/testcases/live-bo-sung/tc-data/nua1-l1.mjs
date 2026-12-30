@@ -1,5 +1,5 @@
 // Nửa đầu L1 — 309 case. Blueprint: ../../blueprint_live_20261224.md
-import { make, PEND, DO, EG_LUU, EG_NGAY } from './_lib.mjs';
+import { make, PEND, DO, EG_LUU, EG_NGAY, EG_BAT_BUOC, EG_BAT_BUOC_LOP } from './_lib.mjs';
 
 const { CASES, SHEETS, S, G, C } = make();
 export { CASES, SHEETS };
@@ -111,11 +111,11 @@ C('LMLOP_24', 'P0', 'EP', 'Happy path', 'Tên lớp có dấu «{N} Lớp Đông
   'Bấm «Tạo lớp» => Lưu được hoặc Blocked banner; nếu lưu: lưới hiện đủ dấu',
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_25', 'P0', 'EG', 'Validation', 'Bỏ trống Tên lớp thì không tạo', [
-  `${FORM}; để trống Tên lớp, điền các ô * khác; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; để trống Tên lớp, điền các ô * khác; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
   'Đóng form, tìm lớp mới => Không có dòng mới',
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_26', 'P1', 'EG', 'Validation', 'Tên lớp chỉ khoảng trắng thì không tạo', [
-  `${FORM}; Tên lớp = ba dấu cách; điền ô * khác; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; Tên lớp = ba dấu cách; điền ô * khác; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_27', 'P2', 'EP', 'Positive', 'Tên lớp có khoảng trắng đầu cuối — ghi nhận trim', [
   `${DU}; tạo lớp tên «  {N}  » => Ghi nhận tên lưu còn khoảng trắng hay đã cắt; không Failed vì trim chưa chốt`,
@@ -150,7 +150,7 @@ C('LMLOP_35', 'P1', 'CL', 'Positive', 'Tìm chương trình trong ô: thấy CT 
   `${FORM}; gõ «{N}» vào Chương trình => Thấy «{N} CT»`,
 ], { don: 'chương trình' });
 C('LMLOP_36', 'P0', 'EG', 'Validation', 'Bỏ trống Chương trình thì không tạo lớp', [
-  `${FORM}; điền tên «{N}» và ô * khác, bỏ Chương trình; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; điền tên «{N}» và ô * khác, bỏ Chương trình; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_37', 'P1', 'ST', 'State transition', 'Chương trình đã lưu trữ không chọn được cho lớp mới', [
   'Tạo «{N} CT», lưu trữ chương trình đó => CT sang trạng thái lưu trữ',
@@ -184,7 +184,7 @@ C('LMLOP_44', 'P0', 'EP', 'Happy path', 'Chọn thôn đang có trên list Thôn
   'Chọn một thôn trong list => Ô hiện đúng tên thôn đã chọn',
 ]);
 C('LMLOP_45', 'P0', 'EG', 'Validation', 'Bỏ trống Thôn tổ chức thì không tạo lớp', [
-  `${FORM}; điền tên «{N}» và ô * khác, bỏ Thôn; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; điền tên «{N}» và ô * khác, bỏ Thôn; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_46', 'P1', 'CL', 'Positive', 'List thôn tổ chức chỉ thôn hoặc điểm đang dùng theo câu live', [
   'Mở Điểm học tập, chép thôn/điểm đang dùng => Ghi danh sách D',
@@ -211,10 +211,10 @@ C('LMLOP_52', 'P1', 'CL', 'Positive', 'Ngày kết thúc mặc định trống, 
   `${FORM} => Ô Ngày kết thúc trống, placeholder «dd/mm/yyyy»`,
 ]);
 C('LMLOP_53', 'P0', 'EG', 'Validation', 'Bỏ trống ngày khai giảng thì không tạo lớp', [
-  `${FORM}; điền tên «{N}» và ô * khác, bỏ ngày khai giảng; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; điền tên «{N}» và ô * khác, bỏ ngày khai giảng; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_54', 'P0', 'EG', 'Validation', 'Bỏ trống ngày kết thúc thì không tạo lớp', [
-  `${FORM}; điền tên «{N}» và ô * khác, bỏ ngày kết thúc; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; điền tên «{N}» và ô * khác, bỏ ngày kết thúc; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_55', 'P1', 'CL', 'Positive', 'Chọn ngày khai giảng trên lịch', [
   `${FORM}; mở lịch Ngày khai giảng, chọn ngày mai => Ô hiện đúng ngày mai dạng dd/mm/yyyy`,
@@ -263,7 +263,7 @@ C('LMLOP_68', 'P0', 'EP', 'Happy path', 'Sĩ số 20 lưu và mở lại đúng 
   'Mở lại => Sĩ số 20',
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_69', 'P0', 'EG', 'Validation', 'Bỏ trống sĩ số thì không tạo lớp', [
-  `${FORM}; điền tên «{N}» và ô * khác, bỏ sĩ số; Tạo lớp => ${EG_LUU}`,
+  `${FORM}; điền tên «{N}» và ô * khác, bỏ sĩ số; Tạo lớp => ${EG_BAT_BUOC_LOP}`,
 ], { don: 'lớp rồi chương trình' });
 C('LMLOP_70', 'P1', 'EG', 'Validation', 'Sĩ số 0 — ghi nhận, không bịa expected', [
   `${DU}; thử tạo lớp «{N}» sĩ số 0 => ${PEND('sĩ số 0', 'Chép lưu được hay báo lỗi')}`,
@@ -383,10 +383,10 @@ C('LMCT_16', 'P0', 'EP', 'Happy path', 'Tên chương trình có dấu lưu đư
   'Thêm tên «{N} Chương trình Đông Kinh»; lưu => Lưới hiện đủ dấu',
 ], { don: 'chương trình' });
 C('LMCT_17', 'P1', 'EG', 'Validation', 'Bỏ trống tên chương trình thì không lưu — form live', [
-  'Thêm chương trình, để trống tên, lưu => ' + EG_LUU,
+  'Thêm chương trình, để trống tên, lưu => ' + EG_BAT_BUOC,
 ], { don: 'chương trình' });
 C('LMCT_18', 'P1', 'EG', 'Validation', 'Tên chương trình chỉ khoảng trắng', [
-  'Thêm tên ba dấu cách, lưu => ' + EG_LUU,
+  'Thêm tên ba dấu cách, lưu => ' + EG_BAT_BUOC,
 ], { don: 'chương trình' });
 C('LMCT_19', 'P2', 'EP', 'Positive', 'Tên chương trình khoảng trắng đầu cuối — ghi nhận trim', [
   'Thêm tên «  {N}  », lưu => Ghi nhận tên trên lưới còn khoảng trắng hay đã cắt',
@@ -456,7 +456,7 @@ C('LMCT_39', 'P2', 'EG', 'Validation', 'Bỏ hết chủ đề rồi lưu — gh
   'Thêm «{N}»; bỏ hết chủ đề; lưu => Ghi nhận lưu được hay bị chặn',
 ], { don: 'chương trình' });
 C('LMCT_40', 'P2', 'EG', 'Validation', 'Thêm chủ đề nhưng để trống tên', [
-  'Thêm «{N}»; Thêm chủ đề; để trống tên chủ đề mới; lưu => Ghi nhận chặn hay bỏ dòng trống',
+  'Thêm «{N}»; Thêm chủ đề; đọc dấu * của tên chủ đề; để trống tên chủ đề mới; lưu => Đọc dấu * lúc chạy: có * → lỗi tại trường và không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ cách ghi nhận hiện tại (chặn hay bỏ dòng trống)',
 ], { don: 'chương trình' });
 C('LMCT_41', 'P1', 'EP', 'Positive', 'Tên chủ đề có dấu', [
   'Thêm «{N}» chủ đề «Chủ đề Đông Kinh»; lưu => Lưới hiện đủ dấu',

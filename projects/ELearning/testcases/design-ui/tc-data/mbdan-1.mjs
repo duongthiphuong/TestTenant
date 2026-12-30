@@ -107,8 +107,8 @@ T('Mật khẩu sai bị từ chối, ở lại màn đăng nhập', 'P0 EG NEG'
   'Nhập mật khẩu đúng, bấm «Đăng nhập» => Vào được Trang chủ (đối chứng)',
 ], { pre: ['Có tài khoản thử riêng có mật khẩu, chỉ sai 1 lần (R-16); thiếu → Blocked'], ref: 'STT 152' });
 T('Bỏ trống định danh hoặc mật khẩu không đăng nhập được', 'P1 EG VAL', [
-  'Để trống cả hai, bấm «Đăng nhập» => Không vào app; có báo tại chỗ hoặc nút khóa',
-  'Chỉ nhập định danh rồi bấm; xóa, chỉ nhập mật khẩu rồi bấm => Cả hai lần đều không vào app',
+  'Để trống cả hai, bấm «Đăng nhập» => Không vào app; báo lỗi tại trường và giữ nguyên form. Design không quy định khóa nút. Không hiện lỗi hoặc vẫn đăng nhập → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]',
+  'Chỉ nhập định danh rồi bấm; xóa, chỉ nhập mật khẩu rồi bấm => Cả hai lần đều không vào app; báo lỗi tại trường còn trống, giữ form. Không hiện lỗi hoặc vẫn đăng nhập → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]',
 ]);
 
 S('UIDDN', 'MB-DangNhap-OTP › [ST] Đăng nhập OTP', 'MB-DangNhap-OTP', [APP, DON, OTP]);
@@ -180,13 +180,13 @@ T('Tạo tài khoản đủ cả Email và Địa chỉ', 'P1 DT POS', [
   'Bấm «Đăng ký», qua bước mã nếu có => Hiện màn «Tạo tài khoản thành công»',
   'Mở Thông tin cá nhân (nếu có màn) => Email, địa chỉ đúng như đã nhập, đủ dấu; chưa có màn → đối chiếu hồ sơ trên web quản trị bằng CB_A',
 ]);
-T('Mặc định: ô trống, dấu * ở 6 trường bắt buộc', 'P2 ST OUT', [
-  'Mở màn => Mọi ô trống; dấu * ở Họ và tên, Ngày sinh, Số điện thoại, Tỉnh, Xã, Thôn; Email và Địa chỉ ghi «(không bắt buộc)»; không có dòng «Mục có dấu * là bắt buộc.»',
+T('Mặc định: ô trống, dấu * ở 6 trường và ô đồng ý xử lý dữ liệu', 'P2 ST OUT', [
+  'Mở màn => Mọi ô trống; dấu * ở Họ và tên, Ngày sinh, Số điện thoại, Tỉnh, Xã, Thôn và ô đồng ý xử lý dữ liệu (D-33 Q-EL-73); Email và Địa chỉ ghi «(không bắt buộc)»; Email có * → Failed (STT 152); không có dòng «Mục có dấu * là bắt buộc.»',
 ]);
 for (const [truong, pri] of [['Họ và tên', 'P1'], ['Ngày sinh', 'P1'], ['Tỉnh, thành phố', 'P1'], ['Xã, phường', 'P1'], ['Thôn, bản, tổ dân phố', 'P1']]) {
   T(`Bỏ trống «${truong}» không tạo được tài khoản`, `${pri} CL VAL`, [
     `Nhập hợp lệ mọi trường bắt buộc trừ «${truong}», tick đồng ý nếu có`,
-    'Bấm «Đăng ký» => Không sang màn thành công; có báo tại đúng trường hoặc nút khóa',
+    'Bấm «Đăng ký» => Không sang màn thành công; báo lỗi tại đúng trường, giữ nguyên form. Design không quy định khóa nút. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]',
   ], { data: `${HT}; «${truong}» để trống` });
 }
 T('«Đăng ký» phải qua bước mã OTP trước khi thành công', 'P0 ST STA', [
@@ -331,7 +331,7 @@ T('Lớp không có ảnh hiện ảnh thay thế', 'P3 EG ERR', ['Mở chi ti�
 S('UIDLP', 'MB-DangKyKhoaHoc › [ST] Form đăng ký lớp', 'MB-DangKyKhoaHoc', [APP, TK, DN, LOP, 'Chạy khi Q-EL-162 xác nhận màn còn dùng; không mở được form → Blocked']);
 T('Form điền sẵn đúng tài khoản và gửi đăng ký được', 'P0 ST HP', ['Mở form của lớp => Họ tên, ngày sinh, xã, thôn đúng DAN_A; SĐT chỉ đọc «Đã xác minh»', 'Bấm «Gửi đăng ký» => Màn «Đã gửi đăng ký» có đúng tên lớp']);
 T('Lối vào form đăng ký', 'P1 ST STA', [`Quét mã QR đăng ký của lớp và thử từ chi tiết lớp => ${PQ('Q-EL-162', 'lối nào mở form (design không màn nào dẫn tới)')}`]);
-T('Bỏ tick đồng ý khóa nút, tick lại bật', 'P1 ST VAL', ['Bỏ tick ô đồng ý => «Gửi đăng ký» bị khóa', 'Tick lại => Nút bật', `Mở lại form mới => ${PD('D-33', 'ô tick sẵn', 'D-33 Q-EL-73 không tick sẵn')}`], { ref: 'D-33 Q-EL-73' });
+T('Bỏ tick đồng ý khóa nút, tick lại bật', 'P1 ST VAL', ['Đọc dấu * của ô đồng ý => Ô đồng ý có dấu * (D-33 Q-EL-73); thiếu * → Failed', 'Bỏ tick ô đồng ý => Ghi chỗ lệch: design khóa nút «Gửi đăng ký» khi bỏ tick; nếu nút vẫn bấm được thì bấm và phải báo lỗi tại ô đồng ý, giữ form, không gửi', 'Tick lại => Nút bật hoặc form cho gửi lại', `Mở lại form mới => ${PD('D-33', 'ô tick sẵn', 'D-33 Q-EL-73 không tick sẵn')}`], { ref: 'D-33 Q-EL-73' });
 T('Sửa họ tên, thôn trên form: hồ sơ gốc có đổi theo không', 'P1 ST CRO', ['Đổi họ tên thành «QA-AUTOTEST {id} <RUN_ID> SUA», đổi thôn, gửi', 'Mở Cá nhân và hồ sơ trên web (CB_A) => Ghi nhận hồ sơ gốc đổi hay giữ; không được tạo hồ sơ thứ hai (D-27)'], { ref: 'D-27' });
 T('Câu kết quả đăng ký nhất quán với vào lớp ngay / chờ', 'P0 ST BR', [`Gửi đăng ký, đọc màn kết quả => ${PD('Q-EL-160', '«Trung tâm sẽ gọi… trong 2 ngày làm việc để xác nhận»', 'D-22 dân tự đăng ký không cần phê duyệt, D-25; popup cùng app nói «Bạn vào lớp ngay»')}`], { ref: 'D-22, D-25' });
 T('Lịch, địa điểm, khai giảng trên form khớp chi tiết lớp', 'P1 CL OUT', ['So form, màn kết quả và chi tiết cùng lớp => Ba nơi trùng ngày khai giảng, lịch, địa điểm']);

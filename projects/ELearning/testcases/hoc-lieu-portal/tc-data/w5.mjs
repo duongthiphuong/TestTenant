@@ -94,8 +94,8 @@ G('HLK', 'STT 31 Kho tài liệu › [EG] Dữ liệu thiếu và xóa');
 T('STT 31; D-29', 'Lưu tài liệu không chọn file xử lý đúng theo dấu bắt buộc trên form', 'P2', 'EG', 'Validation', (t) => ({
   pre: [CB],
   data: 'Đủ tên, ngôn ngữ, phạm vi; không chọn file',
-  steps: ['Mở tải tài liệu lên, ghi các trường form đánh dấu bắt buộc, nhập theo Test Data', 'Bấm lưu', 'Tìm theo tên'],
-  exp: [[2, 'Trường file đánh dấu bắt buộc: bị chặn, chép nguyên văn thông báo. Không đánh dấu: ghi nhận lưu được hay không (D-29). Cả hai: không trắng trang, không lỗi máy chủ'], [3, 'Trường file bắt buộc: 0 dòng. Không bắt buộc: ghi số dòng, không chấm']],
+  steps: ['Mở tải tài liệu lên, ghi các trường form đánh dấu bắt buộc, nhập theo Test Data, điền hợp lệ các trường khác', 'Bấm lưu', 'Tìm theo tên'],
+  exp: [[2, 'Trường file đánh dấu bắt buộc: báo lỗi tại trường file, giữ nguyên form, không lưu; không hiện lỗi → Failed hoặc vẫn lưu → Failed. Không đánh dấu: ghi nhận lưu được hay không (D-29). Cả hai: không trắng trang, không lỗi máy chủ'], [3, 'Trường file bắt buộc: 0 dòng. Không bắt buộc: ghi số dòng, không chấm']],
   don: 'tài liệu (nếu đã lưu)',
 }));
 T('STT 31; D-29', 'Đường dẫn cố định trả tệp mới khi thay tệp và trả 404/410 khi tài liệu bị xóa', 'P2', 'EG', 'Error handling', (t) => ({
@@ -343,8 +343,8 @@ G('HLT', 'STT 37 Tin, thông báo › [EG] Bỏ trống, âm thanh, đa kênh, n
 T('STT 37', 'Không công bố được tin trống tiêu đề', 'P2', 'EG', 'Validation', (t) => ({
   pre: [BGD],
   data: `Tiêu đề: trống; nội dung: ${t('ND')}`,
-  steps: ['Tạo tin mới theo Test Data, bấm lưu/gửi duyệt', 'Xem danh sách quản trị và portal, tìm theo chuỗi trong nội dung', `Nhập tiêu đề ${t()}, gửi duyệt và công bố; portal tìm bài (đối chứng)`],
-  exp: [[1, '[ASSUMPTION] Bị chặn, có báo lỗi tại ô tiêu đề'], [2, 'Portal không có bài trống tiêu đề. [ASSUMPTION] Danh sách quản trị không có bản ghi'], [3, 'Bài có tiêu đề công bố được và hiện trên portal']],
+  steps: ['Đọc dấu * của tiêu đề; điền hợp lệ các trường khác, để trống tiêu đề, bấm lưu/gửi duyệt', 'Xem danh sách quản trị và portal, tìm theo chuỗi trong nội dung', `Nhập tiêu đề ${t()}, gửi duyệt và công bố; portal tìm bài (đối chứng)`],
+  exp: [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường tiêu đề, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Bị chặn, có báo lỗi tại ô tiêu đề'], [2, 'Portal không có bài trống tiêu đề. Có * → danh sách quản trị không có bản ghi; không có * → giữ [ASSUMPTION] Danh sách quản trị không có bản ghi'], [3, 'Bài có tiêu đề công bố được và hiện trên portal']],
   don: 'tin (kể cả bản trống tiêu đề, nhận theo chuỗi trong nội dung)',
 }));
 T('STT 37', 'Tạo tệp âm thanh từ thông báo để phát loa truyền thanh', 'P1', 'EG', 'Output conformance', (t) => ({
@@ -402,8 +402,8 @@ G('HLS', 'STT 69 Học liệu toàn tỉnh › [EG] Thiếu ngôn ngữ');
 T('STT 69', 'Không phát hành được học liệu chưa gắn ngôn ngữ', 'P2', 'EG', 'Validation', (t) => ({
   pre: [SO],
   data: 'Đủ tên, file, lĩnh vực; bỏ trống ngôn ngữ',
-  steps: [`Tạo học liệu ${t()}, lưu và phát hành`, 'Chọn ngôn ngữ Tiếng Việt, lưu và phát hành'],
-  exp: [[1, '[ASSUMPTION] Bị chặn tại trường ngôn ngữ (STT 69: mỗi học liệu được gắn ngôn ngữ)'], [2, 'Phát hành được']],
+  steps: [`Đọc dấu * của ngôn ngữ; tạo học liệu ${t()} đủ tên, file, lĩnh vực, bỏ trống ngôn ngữ, lưu và phát hành`, 'Chọn ngôn ngữ Tiếng Việt, lưu và phát hành'],
+  exp: [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường ngôn ngữ, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Bị chặn tại trường ngôn ngữ (STT 69: mỗi học liệu được gắn ngôn ngữ)'], [2, 'Phát hành được']],
   don: 'học liệu',
 }));
 G('HLS', 'STT 69 Học liệu toàn tỉnh › [AUTHZ] Domain Sở');
@@ -478,8 +478,8 @@ G('HLS', 'STT 71 Mẫu của tỉnh › [EG] Bỏ trống');
 T('STT 71', 'Không ban hành được mẫu bỏ trống tên', 'P2', 'EG', 'Validation', (t) => ({
   pre: [SO, 'Ghi số ở ô «Mẫu đang hiệu lực»'],
   data: `Tên: trống; chuyên đề (hoặc ô nội dung): ${t('CD')}`,
-  steps: ['Chọn «Ban hành mẫu», nhập theo Test Data, ban hành', 'Tải lại danh sách'],
-  exp: [[1, '[ASSUMPTION] Bị chặn tại ô tên'], [2, 'Số mẫu đang hiệu lực không đổi']],
+  steps: ['Đọc dấu * của tên; chọn «Ban hành mẫu», điền hợp lệ chuyên đề, để trống tên, ban hành', 'Tải lại danh sách'],
+  exp: [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường tên, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION] Bị chặn tại ô tên'], [2, 'Số mẫu đang hiệu lực không đổi']],
   don: '!nếu mẫu trống tên đã lưu (nhận theo chuyên đề ở Test Data) thì thu hồi/xóa đúng bản đó',
 }));
 
@@ -710,7 +710,7 @@ T('STT 101; STT 24; D-31', 'Gửi đánh giá để trống xử lý đúng theo
   pre: XONG(t),
   data: 'Không chọn mức nào, không nhập góp ý',
   steps: ['DAN_A mở đánh giá, ghi các trường đánh dấu bắt buộc, bấm gửi', 'BGD_A xem tổng hợp của lớp'],
-  exp: [[1, 'Có trường bắt buộc: bị chặn, chép nguyên văn thông báo. Không có: ghi nhận gửi được hay không (D-31). Không lỗi máy chủ'], [2, 'Bị chặn: 0 lượt đánh giá. Gửi được: lượt đó có trong tổng hợp STT 24; cách tính điểm chỉ ghi nhận']],
+  exp: [[1, 'Có trường bắt buộc (có dấu *): báo lỗi tại trường, giữ nguyên form, không lưu; không hiện lỗi → Failed hoặc vẫn lưu → Failed. Không có: ghi nhận gửi được hay không (D-31). Không lỗi máy chủ'], [2, 'Bị chặn: 0 lượt đánh giá. Gửi được: lượt đó có trong tổng hợp STT 24; cách tính điểm chỉ ghi nhận']],
   don: 'đánh giá → ' + DONLOP,
 }));
 G('HLH', 'STT 101 Đánh giá khóa học › [AUTHZ] Quyền');

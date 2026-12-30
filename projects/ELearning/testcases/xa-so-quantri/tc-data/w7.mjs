@@ -100,8 +100,8 @@ T('', 'Yêu cầu điều chỉnh kế hoạch kèm ý kiến, Trung tâm trình
   ['Chọn yêu cầu điều chỉnh, nhập ý kiến, gửi', 'BGD_A mở kế hoạch, đọc ý kiến', 'BGD_A sửa và trình lại', 'LDXA_A duyệt'],
   [[1, 'Trạng thái không còn chờ duyệt, không phải đã duyệt'], [2, 'Thấy nguyên văn ý kiến'], [3, 'Kế hoạch quay lại danh sách chờ duyệt'], [4, 'Trạng thái đã duyệt']], 'xóa kế hoạch nếu cho phép');
 T('D-31', 'Ghi nhận khi yêu cầu điều chỉnh bỏ trống ý kiến', 'P2', 'EG', 'Validation',
-  [CHOT_KH, KH, LD], 'Ý kiến: để trống', ['Chọn yêu cầu điều chỉnh, để trống ý kiến, gửi', 'Mở lại kế hoạch'],
-  [[1, 'Ghi nhận ý kiến có bắt buộc hay không, chép thông báo nếu bị chặn; không chấm'], [2, 'Trạng thái khớp kết quả bước 1 (chặn: còn chờ duyệt); không lỗi máy chủ']], 'xóa kế hoạch nếu cho phép');
+  [CHOT_KH, KH, LD], 'Ý kiến: để trống', ['Đọc dấu * của ý kiến; chọn yêu cầu điều chỉnh, để trống ý kiến, điền hợp lệ các trường khác, gửi', 'Mở lại kế hoạch'],
+  [[1, 'Có dấu * → chấm lỗi tại trường ý kiến, giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ ghi nhận theo D-31 (ý kiến có bắt buộc hay không, chép thông báo nếu bị chặn; không chấm)'], [2, 'Trạng thái khớp kết quả bước 1 (chặn: còn chờ duyệt); không lỗi máy chủ']], 'xóa kế hoạch nếu cho phép');
 T('D-33 (Q-EL-136)', 'Theo dõi kết quả thực hiện so với kế hoạch đã duyệt', 'P2', 'CROSS', 'Cross-module',
   [CHOT_KH.replace('quý dùng để lập', 'quý hiện tại dùng để lập'), KH.replace('quý kế tiếp', 'quý hiện tại').replace('lập kế hoạch quý', 'lập kế hoạch cho quý hiện tại'), 'LDXA_A đã duyệt kế hoạch; ghi số lớp kế hoạch K và chỉ tiêu lượt (nếu có) của dòng chuyên đề', 'BGD_A tạo đúng 1 lớp, gắn vào dòng kế hoạch đó khi tạo, công bố; sau giờ bắt đầu giáo viên điểm danh 1 học viên Có mặt', XA], '',
   ['XA_A mở kế hoạch, xem phần theo dõi thực hiện'],
@@ -214,8 +214,8 @@ T('D-21; D-32 (Q-EL-130, Q-EL-131); D-33 (Q-EL-82)', 'Sửa số liệu gốc đ
   [HS456, 'LDXA_A đã xác nhận hồ sơ và số liệu gốc (dân số) của kỳ kiểm thử; ghi giá trị cũ'], '', ['BGD_A mở số liệu gốc đã xác nhận, thử sửa', 'XA_A thử sửa', 'LDXA_A sửa giá trị dân số, lưu', 'Mở lại hồ sơ đã xác nhận'],
   [[1, 'Không sửa được'], [2, 'Không sửa được'], [3, 'Lưu được; số về «Tạm tính» đến khi xác nhận lại, bản cũ còn trong lịch sử (D-33)'], [4, 'Hồ sơ giữ số liệu tại thời điểm gửi, có cảnh báo nguồn đã đổi; không sửa được số trên hồ sơ (D-32)']], DON_HS + '; nhập lại số liệu gốc cũ và xác nhận lại');
 T('D-31', 'Ghi nhận khi trả lại hồ sơ bỏ trống ý kiến', 'P2', 'EG', 'Validation',
-  [HS456, LD], 'Ý kiến: để trống', ['Chọn trả lại, để trống, gửi', 'Mở lại hồ sơ'],
-  [[1, 'Ghi nhận ý kiến có bắt buộc hay không, chép thông báo nếu bị chặn; không chấm'], [2, 'Trạng thái khớp bước 1; không lỗi máy chủ']], DON_HS);
+  [HS456, LD], 'Ý kiến: để trống', ['Đọc dấu * của ý kiến; chọn trả lại, để trống ý kiến, điền hợp lệ các trường khác, gửi', 'Mở lại hồ sơ'],
+  [[1, 'Có dấu * → chấm lỗi tại trường ý kiến, giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ ghi nhận theo D-31 (ý kiến có bắt buộc hay không, chép thông báo nếu bị chặn; không chấm)'], [2, 'Trạng thái khớp bước 1; không lỗi máy chủ']], DON_HS);
 
 // ═════════ UB - BÁO CÁO VÀ THẨM ĐỊNH ═════════
 F('UBBC', '58', 'Thống kê, báo cáo hoạt động');
@@ -231,14 +231,14 @@ T('', 'Xuất báo cáo Excel đúng bộ lọc đang chọn', 'P1', 'EP', 'Outp
   [[2, 'Tải được .xlsx'], [3, 'Tổng lớp, tổng lượt khớp màn hình; không có dòng của thôn khác; chữ Việt đủ dấu']], DON_LOP);
 T('', 'Xuất báo cáo PDF', 'P2', 'EP', 'Output conformance',
   [XA, 'Xã có ít nhất 1 lượt trong năm học'], 'Kỳ: năm học hiện tại (đã chọn trên màn báo cáo)', ['Xuất PDF', 'Mở tệp'],
-  [[2, 'Chữ Việt không lỗi font, không mất cột, tổng khớp màn hình']]);
+  [[1, 'Tải về tệp .pdf'], [2, 'Chữ Việt không lỗi font, không mất cột, tổng khớp màn hình']]);
 T('D-33 (Q-EL-44)', 'Lượt cùng một kỳ khớp giữa năm, quý, tháng', 'P2', 'CL', 'Business rule',
   [XA, 'Không tester nào điểm danh trong lúc chạy'], 'Một quý đã có số liệu, không có lớp vắt kỳ (năm học 01/09–31/08)',
   ['Lọc theo quý, ghi số lượt Q', 'Lọc lần lượt 3 tháng của quý'],
   [[2, 'Tổng 3 tháng = Q [ASSUMPTION — mỗi lượt thuộc đúng một tháng]']]);
-T('', 'Bộ lọc không có dữ liệu trả về trạng thái rỗng và xuất được tệp rỗng', 'P3', 'EG', 'Error handling',
+T('', 'Bộ lọc không có dữ liệu: trạng thái rỗng và hành vi khi xuất', 'P3', 'EG', 'Error handling',
   [XA], 'Tháng tương lai cách hiện tại 24 tháng', ['Lọc theo Test Data', 'Xuất Excel'],
-  [[1, 'Không có dòng, tổng 0 hoặc «-», không lỗi'], [2, 'Tệp chỉ có tiêu đề, hoặc báo không có dữ liệu; không lỗi máy chủ']]);
+  [[1, 'Không có dòng, tổng 0 hoặc «-», không lỗi'], [2, 'Tệp chỉ có tiêu đề, hoặc báo không có dữ liệu; không lỗi máy chủ. Nếu có tệp thì không có dòng dữ liệu']]);
 T('D-31', 'Lập báo cáo định kỳ gửi cơ quan quản lý giáo dục', 'P2', 'EG', 'Positive',
   [XA], 'Kỳ: quý hiện tại', ['Mở báo cáo, ghi số lớp, số lượt quý hiện tại', 'Tạo báo cáo định kỳ {T}', 'Xuất báo cáo, mở tệp', 'Gửi, chỉ khi nơi nhận chọn được là tài khoản thử (SO_A); nơi nhận thật hoặc không rõ → không gửi'],
   [[2, 'Lập được; mẫu, các mục và kỳ: ghi nhận theo hệ thống, không chấm'], [3, 'Xuất được tệp; số lớp, số lượt khớp bước 1'], [4, 'Ghi nhận nơi nhận và trạng thái, không chấm']], 'xóa báo cáo đã lập');
@@ -311,9 +311,9 @@ T('', 'Cán bộ xã xem được video hướng dẫn của vai trò mình', 'P
 T('D-33 (Q-EL-143)', 'Gửi yêu cầu hỗ trợ và theo dõi trạng thái', 'P1', 'EP', 'Happy path',
   [XA, 'Có QTHT_A'], 'Nội dung: {T}', ['Tạo yêu cầu hỗ trợ, gửi', 'Mở danh sách yêu cầu của mình', 'QTHT_A nhận xử lý yêu cầu; XA_A tải lại', 'QTHT_A đánh dấu xử lý xong; XA_A tải lại'],
   [[2, 'Có đúng 1 yêu cầu, đúng nội dung, trạng thái «Mới»'], [3, 'Trạng thái «Đang xử lý»'], [4, 'Trạng thái «Đã xử lý» (D-33)']], 'xóa hoặc đóng yêu cầu nếu cho phép');
-T('', 'Không gửi yêu cầu hỗ trợ rỗng', 'P3', 'EG', 'Validation',
-  [XA], 'Nội dung: để trống', ['Gửi yêu cầu để trống', 'Mở danh sách yêu cầu'],
-  [[1, '[ASSUMPTION — quy tắc chung] Bị chặn'], [2, 'Không có yêu cầu mới']]);
+T('', 'Không gửi yêu cầu hỗ trợ khi bỏ trống «Mô tả»', 'P3', 'EG', 'Validation',
+  [XA], '«Mô tả»: để trống; «Tiêu đề» {T}; các trường khác hợp lệ', ['Đọc dấu * của «Tiêu đề» và «Mô tả»; điền «Tiêu đề» {T}, để trống riêng «Mô tả», gửi', 'Mở danh sách yêu cầu'],
+  [[1, 'Đọc dấu * lúc chạy: «Mô tả» có * → bỏ [ASSUMPTION], báo lỗi tại «Mô tả», giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. «Mô tả» không có * → giữ [ASSUMPTION — quy tắc chung] Bị chặn'], [2, 'Không có yêu cầu mới mang {T}']]);
 
 // ═════════ SỞ - THEO DÕI ĐIỀU HÀNH ═════════
 F('SOTD', '64', 'Tổng quan toàn tỉnh');
@@ -387,11 +387,11 @@ T('', 'Tổng hợp theo kỳ, so sánh giữa các xã và khu vực', 'P1', 'E
   ['Chọn kỳ, mở tổng hợp', 'So sánh 2 xã', 'Đổi sang so sánh khu vực'],
   [[1, 'Có đủ các xã đang hoạt động; xã thiếu số liệu hiện «-»'], [2, 'Số của từng xã khớp tổng quan tỉnh cùng kỳ'], [3, 'Số khu vực = tổng các xã thuộc khu vực (với số lớp, số lượt)']]);
 T('', 'Xuất báo cáo tỉnh và đối chiếu tổng', 'P1', 'EP', 'Output conformance',
-  [SO], 'Kỳ: năm học hiện tại', ['Xuất báo cáo', 'Mở tệp', 'Cộng cột số lượt các xã'],
-  [[2, 'Tiêu đề ghi đúng kỳ; chữ Việt đủ dấu; đủ mọi xã (không chỉ trang đầu)'], [3, 'Bằng dòng tổng và bằng số trên màn hình']]);
+  [SO], 'Kỳ: năm học hiện tại', ['Lập báo cáo nháp {T} kỳ theo Test Data rồi bấm «Tải Excel dự thảo»', 'Mở tệp', 'Cộng cột số lượt các xã'],
+  [[1, 'Tải về tệp thật, không chỉ hiện thông báo; chép định dạng tệp, không chấm định dạng (D-31)'], [2, 'Tiêu đề ghi đúng kỳ; chữ Việt đủ dấu; đủ mọi xã (không chỉ trang đầu)'], [3, 'Bằng dòng tổng và bằng số trên màn hình']], 'xóa báo cáo nháp');
 T('', 'Không có dữ liệu trong kỳ tương lai', 'P3', 'EG', 'Error handling',
-  [SO], 'Năm học sau năm hiện tại 2 năm', ['Chọn kỳ theo Test Data', 'Xuất báo cáo'],
-  [[1, 'Hiện «-» hoặc không có dữ liệu (không chọn được kỳ cũng chấp nhận), không lỗi'], [2, 'Không lỗi máy chủ']]);
+  [SO], 'Năm học sau năm hiện tại 2 năm', ['Chọn kỳ theo Test Data', 'Lập báo cáo nháp {T} kỳ theo Test Data rồi bấm «Tải Excel dự thảo»'],
+  [[1, 'Hiện «-» hoặc không có dữ liệu (không chọn được kỳ cũng chấp nhận), không lỗi'], [2, 'Không lỗi máy chủ. Ghi nhận có tải tệp hay không; nếu có tệp thì tệp ghi đúng kỳ đã chọn và không lẫn số liệu kỳ khác']], 'xóa báo cáo nháp nếu đã lập');
 
 F('SOBC', '72', 'Giảng viên dùng chung cấp tỉnh');
 const GVT = 'SO_A tạo giảng viên {T}, lĩnh vực «Kỹ năng số», đơn vị {T:DV}';
@@ -490,8 +490,8 @@ T('D-29', 'Không nhận tệp không phải âm thanh', 'P2', 'EP', 'Validation
   [TH], 'Tệp .txt; đối chứng .mp3', ['Tải tệp .txt', 'Tải tệp .mp3'],
   [[1, 'Bị từ chối, tệp .txt không được đính vào thông báo'], [2, 'Tải được; định dạng, dung lượng cho phép: ghi theo UI, không chấm']], DON_TB);
 T('', 'Không gửi thông báo nội dung rỗng', 'P2', 'EG', 'Validation',
-  [DANTHON, TH], 'Nội dung: trống', ['Gửi', 'DAN_A mở thông báo'],
-  [[1, '[ASSUMPTION — quy tắc chung] Bị chặn'], [2, 'Không nhận thông báo']], DON_TK);
+  [DANTHON, TH], 'Nội dung: trống; các trường khác hợp lệ', ['Đọc dấu * của nội dung; điền hợp lệ các trường khác, để trống nội dung, gửi', 'DAN_A mở thông báo'],
+  [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường nội dung, giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION — quy tắc chung] Bị chặn'], [2, 'Không nhận thông báo']], DON_TK);
 T('STT 75', 'Người dân nhận nhắc lịch học', 'P1', 'CROSS', 'Cross-module',
   [DANTHON, 'BGD_A tạo lớp {T} tại điểm thôn, buổi D+1 08:00–10:00, ghi danh DAN_A', TH], '', ['Gửi nhắc lịch cho lớp', 'DAN_A mở thông báo'],
   [[2, 'Có nhắc lịch ghi đúng tên lớp, D+1 08:00']], DON_LOP + '; ' + DON_TB);
@@ -526,11 +526,11 @@ T('', 'Người dân trả lời phiếu khảo sát Trung tâm gửi', 'P0', 'E
   [DANKS, PHIEU], 'Câu chọn: đáp án 1; câu tự do: «Tôi muốn học tin học buổi tối»', ['DAN_A mở phiếu {T:KS}, trả lời, gửi', 'BGD_A mở kết quả phiếu'],
   [[1, 'Báo đã gửi'], [2, 'Có 1 lượt trả lời, đúng đáp án, đủ dấu']], DON_KS);
 T('', 'Không gửi được phiếu khi bỏ trống câu bắt buộc', 'P1', 'EG', 'Validation',
-  [DANKS, PHIEU], 'Bỏ trống câu chọn', ['DAN_A gửi phiếu', 'BGD_A mở kết quả'],
-  [[1, 'Bị chặn, chỉ ra câu thiếu'], [2, '0 lượt trả lời']], DON_KS);
+  [DANKS, PHIEU], 'Bỏ trống câu chọn; các câu khác hợp lệ', ['DAN_A mở phiếu, kiểm câu chọn bắt buộc có dấu *', 'DAN_A điền hợp lệ các câu khác, bỏ trống câu chọn, gửi', 'BGD_A mở kết quả'],
+  [[1, 'Câu bắt buộc có dấu *; thiếu * → Failed'], [2, 'Báo lỗi tại câu thiếu, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [3, '0 lượt trả lời']], DON_KS);
 T('', 'Không gửi đề xuất rỗng', 'P2', 'EG', 'Validation',
-  [DANKS], 'Chủ đề: chỉ gồm khoảng trắng', ['Gửi đề xuất', 'BGD_A mở danh sách đề xuất'],
-  [[1, '[ASSUMPTION — quy tắc chung] Bị chặn'], [2, 'Không có đề xuất mới của DAN_A']], DON_KS);
+  [DANKS], 'Chủ đề: chỉ gồm khoảng trắng; các trường khác hợp lệ', ['Đọc dấu * của chủ đề; điền hợp lệ các trường khác, nhập chủ đề chỉ khoảng trắng, gửi', 'BGD_A mở danh sách đề xuất'],
+  [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường chủ đề, giữ form, không gửi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION — quy tắc chung] Bị chặn'], [2, 'Không có đề xuất mới của DAN_A']], DON_KS);
 T('D-31', 'Ghi nhận khi trả lời cùng phiếu lần thứ hai', 'P2', 'ST', 'State transition',
   [DANKS, PHIEU, 'DAN_A đã trả lời một lần'], '', ['DAN_A mở lại phiếu, thử gửi lần hai', 'BGD_A mở kết quả', 'Mở danh sách phiếu trả lời hệ thống đang lưu, đếm và đối chiếu với số tổng hợp'],
   [[1, 'Ghi nhận chặn / sửa được / gửi thêm, không chấm; không lỗi máy chủ'], [3, 'Số liệu tổng hợp khớp số phiếu hệ thống đang lưu']], DON_KS);
@@ -590,8 +590,8 @@ T('', 'Đổi mã đơn vị trong request không lấy được dữ liệu xã
   ['Mở F12 Network, tick Preserve log, mở chi tiết một lớp của xã mình', 'Phát lại request với id của {T:XA2}'],
   [[2, '4xx, hoặc 2xx không chứa dữ liệu xã khác; có dữ liệu xã khác → Failed']], DON_LOP);
 T('', 'Không tạo tài khoản khi thiếu cấp hoặc đơn vị', 'P2', 'EG', 'Validation',
-  [QT], 'Cấp xã nhưng không chọn xã', ['Lưu form', 'Tìm {T}'],
-  [[1, 'Bị chặn, chỉ ra trường thiếu'], [2, '0 dòng']], 'xóa tài khoản nếu lỡ tạo');
+  [QT], 'Cấp xã nhưng không chọn xã; các trường khác hợp lệ', ['Mở form tạo tài khoản, kiểm nhãn cấp hoặc đơn vị có dấu *', 'Điền hợp lệ các trường khác, bỏ trống xã, lưu form', 'Tìm {T}'],
+  [[1, 'Nhãn trường bắt buộc có dấu *; thiếu * → Failed'], [2, 'Báo lỗi tại trường thiếu, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [3, '0 dòng']], 'xóa tài khoản nếu lỡ tạo');
 
 // ═════════ QT - DANH MỤC VÀ KÊNH TIN ═════════
 F('QTCH', '104', 'Danh mục, biểu mẫu');
@@ -655,8 +655,8 @@ T('MVP #16; D-20', 'Nhật ký ghi đổi quyền, khóa lớp và xác nhận s
 T('', 'Người dùng không sửa, xóa được dòng nhật ký', 'P1', 'AUTHZ', 'Permission',
   [QT], '', ['Mở nhật ký, tìm nút sửa / xóa trên dòng và hàng loạt'], [[1, '[ASSUMPTION] Không có thao tác sửa, xóa']]);
 T('D-13', 'Kết xuất toàn bộ dữ liệu tỉnh ra tệp', 'P1', 'EP', 'Positive',
-  [QT, 'Môi trường chỉ có dữ liệu mẫu (D-13)', 'Lớp {T} vừa tạo'], '', ['Chạy kết xuất', 'Tải tệp, mở', 'Tìm {T}'],
-  [[2, 'Tệp mở được, chữ Việt đủ dấu'], [3, 'Có lớp {T}']], 'xóa lớp; xóa tệp kết xuất khỏi máy test');
+  [QT, 'Môi trường chỉ có dữ liệu mẫu (D-13)', 'BGD_A tạo lớp {T} với 2 học viên {T:H1}, {T:H2} đã ghi danh'], '', ['Chạy kết xuất', 'Tải tệp, mở', 'Tìm {T}'],
+  [[2, 'Tệp mở được, chữ Việt đủ dấu'], [3, 'Có 1 bản ghi lớp {T} và 2 bản ghi ghi danh của lớp đó']], DON_LOP + '; xóa tệp kết xuất khỏi máy test');
 T('', 'Sao lưu định kỳ tự động có bản ghi theo dõi', 'P2', 'EG', 'Positive',
   [QT, 'Chức năng có màn danh sách bản sao lưu; không có thì Blocked, hỏi Dev'], '', ['Mở danh sách bản sao lưu'],
   [[1, 'Có bản sao lưu gần nhất kèm thời gian, trạng thái (chu kỳ: ghi nhận, Q-EL-154)']]);
@@ -731,5 +731,5 @@ T('D-33 (Q-EL-153)', 'Cảnh báo khi số tin đã dùng đạt 80% hạn mức
 F('QTDL', '108', 'Bảo vệ dữ liệu cá nhân');
 T('D-33 (Q-EL-73)', 'Không tự tích đồng ý thì không tạo được tài khoản người dân', 'P0', 'EP', 'Validation',
   ['Portal Trung tâm, cửa sổ ẩn danh; số điện thoại thử chưa đăng ký (D-11)'], 'Họ tên {T:DAN}',
-  ['Mở form đăng ký, xem ô đồng ý xử lý dữ liệu', 'Nhập đủ thông tin, không tích đồng ý, gửi', 'Tích đồng ý, gửi (đối chứng)'],
-  [[1, 'Ô đồng ý có và không tích sẵn'], [2, 'Không tạo được tài khoản (D-33)'], [3, 'Tạo được tài khoản']], DON_TK);
+  ['Mở form đăng ký, xem ô đồng ý xử lý dữ liệu và kiểm dấu *', 'Nhập đủ thông tin, không tích đồng ý, gửi', 'Tích đồng ý, gửi (đối chứng)'],
+  [[1, 'Ô đồng ý có, không tích sẵn và có dấu * (D-33 Q-EL-73); thiếu * → Failed'], [2, 'Báo lỗi tại ô đồng ý, giữ nguyên form, không lưu; không tạo được tài khoản (D-33). Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [3, 'Tạo được tài khoản']], DON_TK);

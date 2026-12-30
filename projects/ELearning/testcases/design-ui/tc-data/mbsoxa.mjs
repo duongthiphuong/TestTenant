@@ -420,7 +420,7 @@ const DU = 'Tên lớp {N}; giảng viên GV_A; ngày D+1; giờ 19:30 – 21:00
 const FORM = 'Đăng nhập SO_A, mở «Lớp liên xã» → «Tạo lớp»';
 G('Tạo lớp liên xã › [EP] Happy path');
 T('Nhập đủ 5 trường bắt buộc, tạo lớp, lớp hiện ở đúng tab', 'P0', 'EP', 'Happy path', { pre: [FORM], data: DU, clean: DON_LOP }, [
-  ['Đọc form', 'Có «Tên lớp *», «Giảng viên *», «Ngày học *», «Giờ học *», «Xã tham gia *», khối «Điểm học tập tham gia», «Chế độ phát», nút «Tạo lớp và gửi thông báo cho xã»'],
+  ['Đọc form, liệt kê mọi trường có dấu * và đối chiếu 5 trường bắt buộc', 'Đối chiếu dấu *: «Tên lớp», «Giảng viên», «Ngày học», «Giờ học», «Xã tham gia» phải có *; thiếu * → Failed. Trường không bắt buộc mà có * → Failed. Còn có khối «Điểm học tập tham gia», «Chế độ phát», nút «Tạo lớp và gửi thông báo cho xã»'],
   ['Nhập đủ theo Test Data, bấm nút tạo', 'Không báo lỗi; chuyển sang chi tiết hoặc danh sách lớp'],
   ['Mở tab «Sắp tới»', 'Có lớp {N} đúng giảng viên, ngày giờ, 2 xã'],
 ]);
@@ -440,13 +440,13 @@ T('Mặc định chọn tất cả điểm học của các xã được mời',
 ]);
 G('Tạo lớp liên xã › [EG] Trường bắt buộc');
 T('Bỏ trống «Tên lớp» hoặc «Giảng viên» thì không tạo được', 'P1', 'EG', 'Validation', { pre: [FORM], data: DU, clean: DON_LOP }, [
-  ['Nhập đủ trừ «Tên lớp», bấm tạo', 'Không tạo lớp, giữ nguyên form và dữ liệu; [PENDING D-31] chép nguyên văn thông báo lỗi (design không vẽ)'],
-  ['Nhập tên, xóa «Giảng viên», bấm tạo', 'Không tạo lớp; chép nguyên văn thông báo'],
+  ['Nhập đủ trừ «Tên lớp», bấm tạo', 'Phải có lỗi tại đúng trường «Tên lớp», giữ nguyên form, không tạo lớp. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
+  ['Nhập tên, xóa «Giảng viên», bấm tạo', 'Phải có lỗi tại đúng trường «Giảng viên», giữ form, không tạo lớp. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
   ['Kiểm 3 tab danh sách', 'Không có lớp mới của case'],
 ]);
 T('Bỏ trống «Ngày học» hoặc «Giờ học» thì không tạo được', 'P1', 'EG', 'Validation', { pre: [FORM], data: DU, clean: DON_LOP }, [
-  ['Nhập đủ trừ «Ngày học», bấm tạo', 'Không tạo lớp; [PENDING D-31] chép nguyên văn thông báo'],
-  ['Nhập ngày, xóa «Giờ học», bấm tạo', 'Không tạo lớp; chép nguyên văn thông báo'],
+  ['Nhập đủ trừ «Ngày học», bấm tạo', 'Phải có lỗi tại đúng trường «Ngày học», giữ form, không tạo lớp. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
+  ['Nhập ngày, xóa «Giờ học», bấm tạo', 'Phải có lỗi tại đúng trường «Giờ học», giữ form, không tạo lớp. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
   ['Kiểm 3 tab danh sách', 'Không có lớp mới của case'],
 ]);
 G('Tạo lớp liên xã › [ST] Chọn xã và điểm');

@@ -92,17 +92,17 @@ T('STT 14; D-02; D-33 (Q-EL-68)', 'Gộp hồ sơ thì ghi danh, điểm danh, l
 
 G('HVHS', 'UC-01 Hồ sơ học viên › [EP] Nhập từ tệp Excel');
 T('STT 14', 'Nhập danh sách 3 học viên hợp lệ từ tệp Excel', 'P1', 'EP', 'Happy path',
-  [BGD, 'Tải mẫu tệp nhập từ màn hình (dùng đúng mẫu này, D-31; không có mẫu thì Blocked)'], `Tệp .xlsx theo mẫu, 3 dòng: ${ten('X1')}, ${ten('X2')}, ${ten('X3')}; đủ cột, CCCD và số điện thoại giả khác nhau; thôn lấy đúng danh mục của hệ thống`,
-  ['Chọn nhập từ tệp, tải tệp lên', 'Xác nhận nhập', 'Tìm theo tiền tố của case'],
-  [[2, 'Báo nhập được 3 dòng'], [3, 'Đúng 3 hồ sơ, họ tên đủ dấu, đúng thôn']]);
+  [BGD, 'Tải mẫu tệp nhập từ màn hình (dùng đúng mẫu này, D-31; không có mẫu thì Blocked)', 'Khi chạy không có nút nhập Excel → Blocked, ghi Spec mismatch (câu 1, D-12)', 'W0 không thấy cột CCCD trên mẫu → riêng vế đối chiếu CCCD Blocked (câu 17, Q-EL-159); các cột còn lại vẫn chấm'], `Tệp .xlsx theo mẫu, 3 dòng: ${ten('X1')}, ${ten('X2')}, ${ten('X3')}; đủ cột, CCCD và số điện thoại giả khác nhau; thôn lấy đúng danh mục của hệ thống`,
+  ['Chọn nhập từ tệp, tải tệp lên', 'Xác nhận nhập', 'Tìm theo tiền tố của case', 'Mở từng hồ sơ X1, X2, X3'],
+  [[2, 'Báo nhập được 3 dòng'], [3, 'Đúng 3 hồ sơ'], [4, 'Mỗi hồ sơ có mã hồ sơ; họ tên đủ dấu, năm sinh, giới tính, thôn, số điện thoại, CCCD khớp từng dòng tệp; đơn vị giữ đúng thôn đã nhập. Trạng thái hồ sơ: quan sát, không chấm. W0 không thấy cột CCCD trên mẫu → riêng vế đối chiếu CCCD Blocked (câu 17, Q-EL-159); các cột còn lại vẫn chấm']]);
 T('STT 14; D-27; D-31', 'Nhập tệp có dòng trùng CCCD và số điện thoại với hồ sơ đã có', 'P1', 'EG', 'Business rule',
-  [BGD, HOSO('A'), 'Có mẫu tệp nhập'], `Tệp 2 dòng: ${ten('B')} có CCCD và số điện thoại giống A; ${ten('DC')} có CCCD và số điện thoại mới (đối chứng)`,
-  ['Nhập tệp', 'Tìm theo tiền tố của case'],
-  [[1, 'Dòng B được báo trùng'], [2, 'Không có hồ sơ B. Có hồ sơ DC; nếu hệ hủy cả tệp (được chấp nhận, D-31) thì nhập lại tệp chỉ có dòng DC, phải được (không được thì case Blocked)']]);
+  [BGD, HOSO('A'), 'Có mẫu tệp nhập', 'Khi chạy không có nút nhập Excel → Blocked, ghi Spec mismatch (câu 1, D-12)'], `Tệp 1 (đúng 1 dòng, R-93): ${ten('B')} có CCCD và số điện thoại giống A. Tệp 2 đối chứng (đúng 1 dòng): ${ten('DC')} có CCCD và số điện thoại mới`,
+  ['Nhập tệp 1', 'Tìm hồ sơ B theo tiền tố', 'Nhập tệp 2 đối chứng', 'Tìm hồ sơ DC'],
+  [[1, 'Dòng B được báo trùng'], [2, 'Không có hồ sơ B'], [3, 'Tệp đối chứng nhập được'], [4, 'Có đúng 1 hồ sơ DC']]);
 T('STT 14; D-31', 'Nhập tệp có 1 dòng đúng và 1 dòng thiếu họ tên thì dòng lỗi được báo, không bỏ im lặng', 'P2', 'EG', 'Error handling',
-  [BGD, 'Có mẫu tệp nhập tải từ hệ thống'], `Tệp 2 dòng theo mẫu: ${ten('OK')} đủ cột; dòng 2 ô Họ tên rỗng, thôn T_A, CCCD giả ghi lại để tra`,
-  ['Mở form thêm hồ sơ, kiểm ô Họ tên có dấu bắt buộc', 'Nhập tệp', 'Tìm hồ sơ theo tiền tố và theo CCCD của dòng 2'],
-  [[1, 'Họ tên có dấu bắt buộc (không có thì ghi nhận, case Blocked)'], [2, 'Có thông báo chỉ rõ dòng 2 lỗi'], [3, 'Không có hồ sơ thiếu họ tên. Lưu dòng đúng (1 hồ sơ) hoặc hủy cả tệp (0 hồ sơ) đều đạt, ghi lại cách xử lý; dòng đúng không được lưu thì phải có thông báo cả tệp chưa được nhập']]);
+  [BGD, 'Có mẫu tệp nhập tải từ hệ thống', 'Khi chạy không có nút nhập Excel → Blocked, ghi Spec mismatch (câu 1, D-12)'], `Tệp 2 dòng theo mẫu (cố ý nhiều dòng): ${ten('OK')} đủ cột; dòng 2 ô Họ tên rỗng thật, thôn T_A, CCCD giả ghi lại để tra`,
+  ['Mở form thêm hồ sơ, kiểm ô Họ tên có dấu bắt buộc', 'Nhập tệp', 'Đọc tổng trên thông báo kết quả', 'Tìm hồ sơ theo tiền tố và theo CCCD của dòng 2'],
+  [[1, 'Họ tên có dấu bắt buộc (không có thì ghi nhận, case Blocked)'], [2, 'Có thông báo chỉ rõ dòng 2 lỗi; không bỏ dòng im lặng'], [3, 'Tổng thành công + lỗi (+ bỏ qua nếu UI tách) bằng tổng dòng tệp (2)'], [4, 'Không có hồ sơ thiếu họ tên. Lưu dòng đúng (1 hồ sơ) hoặc hủy cả tệp (0 hồ sơ) đều đạt, ghi lại cách xử lý; dòng đúng không được lưu thì phải có thông báo cả tệp chưa được nhập']]);
 T('STT 14', 'Không nhận tệp không phải Excel', 'P2', 'EG', 'Validation',
   [BGD], `Tệp .txt chứa 1 dòng ${ten()}`,
   ['Chọn nhập từ tệp, chọn tệp .txt', 'Tìm theo tiền tố của case', `Đối chứng: nhập tệp .xlsx theo mẫu 1 dòng ${ten('DC')} (không có mẫu thì riêng vế này Blocked)`],
@@ -112,15 +112,15 @@ G('HVHS', 'UC-01 Hồ sơ học viên › [EG] Trường bắt buộc và quyề
 T('STT 14; Q-EL-11; D-31', 'Lưu hồ sơ không có số điện thoại xử lý đúng theo dấu bắt buộc trên form', 'P2', 'EG', 'Validation',
   [BGD], `Họ tên ${ten()}; số điện thoại để trống; các trường khác hợp lệ`,
   ['Mở form thêm hồ sơ, ghi lại ô Số điện thoại có dấu bắt buộc không', 'Nhập theo Test Data, lưu', 'Tìm theo họ tên'],
-  [[2, 'Ô có dấu bắt buộc: bị chặn, báo tại ô. Ô không có dấu: lưu được. Không lỗi máy chủ'], [3, 'Ô có dấu bắt buộc: 0 hồ sơ. Ô không có dấu: 1 hồ sơ']]);
+  [[2, 'Ô có dấu bắt buộc: báo lỗi tại ô, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ là [PENDING Q-EL-197]. Ô không có dấu: lưu được. Không lỗi máy chủ'], [3, 'Ô có dấu bắt buộc: 0 hồ sơ. Ô không có dấu: 1 hồ sơ']]);
 T('D-33 (Q-EL-11)', 'Bắt buộc CCCD với học viên 15 tuổi', 'P1', 'BVA', 'Boundary',
   [BGD], `Họ tên ${ten()}; năm sinh = năm hiện tại − 15; CCCD để trống`,
-  ['Tạo hồ sơ theo Test Data, lưu', 'Tìm theo họ tên', `Đối chứng: nhập thêm ${CCCD}, giữ nguyên các trường khác, lưu`, 'Tìm theo họ tên'],
-  [[1, 'Bị chặn, yêu cầu nhập CCCD'], [2, '0 hồ sơ'], [3, 'Lưu được'], [4, '1 hồ sơ']]);
+  ['Mở form thêm hồ sơ với năm sinh 15 tuổi, kiểm nhãn CCCD có dấu *', 'Tạo hồ sơ theo Test Data, lưu', 'Tìm theo họ tên', `Đối chứng: nhập thêm ${CCCD}, giữ nguyên các trường khác, lưu`, 'Tìm theo họ tên'],
+  [[1, 'Nhãn CCCD có dấu * khi học viên từ 14 tuổi; thiếu * → Failed'], [2, 'Báo lỗi tại trường CCCD, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [3, '0 hồ sơ'], [4, 'Lưu được'], [5, '1 hồ sơ']]);
 T('D-33 (Q-EL-11)', 'Không bắt buộc CCCD với học viên 13 tuổi', 'P1', 'BVA', 'Boundary',
   [BGD], `Họ tên ${ten()}; năm sinh = năm hiện tại − 13; CCCD để trống`,
-  ['Tạo hồ sơ theo Test Data, lưu', 'Tìm theo họ tên'],
-  [[1, 'Lưu được, không đòi CCCD'], [2, '1 hồ sơ']]);
+  ['Mở form thêm hồ sơ với năm sinh 13 tuổi, kiểm nhãn CCCD không có dấu *', 'Tạo hồ sơ theo Test Data, lưu', 'Tìm theo họ tên'],
+  [[1, 'Ở trạng thái không bắt buộc, nhãn CCCD không có dấu *; có * → Failed'], [2, 'Lưu được, không đòi CCCD'], [3, '1 hồ sơ']]);
 T('STT 14', 'Không lưu hồ sơ có năm sinh sau năm hiện tại', 'P2', 'EG', 'Validation',
   [BGD], `Họ tên ${ten()}; năm sinh = năm hiện tại + 1`,
   ['Tạo hồ sơ theo Test Data, lưu', 'Tìm theo họ tên', 'Đối chứng: đổi năm sinh thành 1990, thêm CCCD giả chưa dùng, lưu'],
@@ -137,9 +137,9 @@ T('STT 76', 'Cán bộ thôn tạo hồ sơ người dân thuộc thôn mình', 
   ['Mở hồ sơ học viên, thêm mới', 'Nhập theo Test Data, lưu', 'CB_A tìm hồ sơ trên cổng Trung tâm'],
   [[2, 'Lưu được; thôn của hồ sơ là T_A'], [3, 'Thấy đúng 1 hồ sơ, thôn T_A']]);
 T('STT 76', 'Cán bộ thôn nhập 2 hồ sơ từ tệp Excel', 'P1', 'EP', 'Positive',
-  [THON, 'Tải mẫu tệp nhập từ màn hình (không có thì Blocked)'], `Tệp 2 dòng thôn T_A: ${ten('X1')}, ${ten('X2')}; năm sinh 1980; CCCD và số điện thoại giả khác nhau`,
-  ['Nhập tệp, xác nhận', 'Tìm theo tiền tố của case'],
-  [[2, 'Đúng 2 hồ sơ thôn T_A']]);
+  [THON, 'Tải mẫu tệp nhập từ màn hình (không có thì Blocked)', 'Thiếu THON_A → Blocked (Q-EL-01)', 'Khi chạy không có nút nhập Excel → Blocked, ghi Spec mismatch (câu 1, D-12)', 'W0 không thấy cột CCCD trên mẫu → riêng vế đối chiếu CCCD Blocked (câu 17, Q-EL-159); các cột còn lại vẫn chấm'], `Tệp 2 dòng thôn T_A: ${ten('X1')}, ${ten('X2')}; năm sinh 1980; CCCD và số điện thoại giả khác nhau`,
+  ['Nhập tệp, xác nhận', 'Đọc thông báo kết quả', 'Tìm theo tiền tố của case', 'Mở từng hồ sơ X1, X2'],
+  [[2, 'Có thông báo kết quả nhập; số thành công khớp 2 dòng hoặc nêu rõ dòng lỗi'], [3, 'Đúng 2 hồ sơ thôn T_A'], [4, 'Mỗi hồ sơ có mã; họ tên, năm sinh, giới tính, thôn T_A, số điện thoại, CCCD khớp từng dòng tệp. W0 không thấy cột CCCD trên mẫu → riêng vế đối chiếu CCCD Blocked (câu 17, Q-EL-159); các cột còn lại vẫn chấm']]);
 
 G('HVHST', 'UC-02 Thôn quản lý hồ sơ › [DT] Phạm vi thôn và hồ sơ trùng');
 T('D-23', 'Cán bộ thôn xem được hồ sơ học viên của thôn khác', 'P1', 'DT', 'Permission',
@@ -290,8 +290,8 @@ T('D-17', 'Điểm danh do thôn thực hiện được tính lượt ở Trung 
   [[2, 'GV_A thấy Có mặt; số lượt của lớp = 1']]);
 T('D-20', 'Cán bộ thôn không sửa được điểm danh sau khi lớp đã khóa mà bỏ trống lý do', 'P1', 'ST', 'State transition',
   [...TH_LOP, 'Sau giờ S: THON_A tick Có mặt; GV_A kết thúc lớp; BGD_A khóa lớp'], 'Đổi Có mặt → Vắng, lý do trống',
-  ['THON_A mở phiếu, thử đổi và lưu', 'GV_A tải lại phiếu'],
-  [[1, 'Không lưu được khi lý do trống. Nếu THON_A không có nút sửa: ghi «chặn theo quyền», vế bắt buộc lý do (D-20) coi là Blocked, không tính Passed cho vế này'], [2, 'Vẫn Có mặt']]);
+  ['THON_A mở phiếu, kiểm nhãn lý do có dấu *', 'THON_A thử đổi và lưu với lý do trống', 'GV_A tải lại phiếu'],
+  [[1, 'Nhãn lý do có dấu *; thiếu * → Failed. Nếu THON_A không có nút sửa: ghi «chặn theo quyền», vế bắt buộc lý do (D-20) coi là Blocked'], [2, 'Báo lỗi tại trường lý do, giữ nguyên form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]. Nếu THON_A không có nút sửa: ghi «chặn theo quyền», vế bắt buộc lý do (D-20) coi là Blocked, không tính Passed cho vế này'], [3, 'Vẫn Có mặt']]);
 
 // ═════════ DÂN - TÀI KHOẢN — STT 87 ═════════
 const DON_TK = `Sau case: xóa tài khoản ${ten()}; không xóa được (D-31) thì giữ lại với tiền tố QA-AUTOTEST, ghi CLEANUP_FAILED kèm số điện thoại thử`;
@@ -311,9 +311,9 @@ T('STT 87', 'Không đăng ký được tài khoản thứ hai bằng số đã 
   ['Đăng ký theo Test Data, tự tích ô đồng ý', 'Đăng nhập bằng số đó'],
   [[1, '[ASSUMPTION] Bị chặn, báo số đã đăng ký'], [2, 'Vẫn là tài khoản DAN_A, họ tên không đổi']], { clean: DON_TK });
 T('STT 87', 'Không đăng ký được khi bỏ trống số điện thoại', 'P2', 'EG', 'Validation',
-  ['Portal Trung tâm, chưa đăng nhập'], 'Số điện thoại: trống; họ tên «QA-AUTOTEST {ID} <RUN_ID>»',
-  ['Mở đăng ký, nhập theo Test Data, tích đồng ý, gửi', `Đối chứng: nhập ${SDT}, gửi và hoàn tất bước mã xác thực`],
-  [[1, '[ASSUMPTION — quy tắc chung] Không gửi được, có thông báo tại ô số điện thoại'], [2, 'Đăng ký được']], { clean: DON_TK });
+  ['Portal Trung tâm, chưa đăng nhập'], 'Số điện thoại: trống; họ tên «QA-AUTOTEST {ID} <RUN_ID>»; các trường khác hợp lệ',
+  ['Mở đăng ký, đọc dấu * của Số điện thoại; điền hợp lệ các trường khác, để trống Số điện thoại, tích đồng ý, gửi', `Đối chứng: nhập ${SDT}, gửi và hoàn tất bước mã xác thực`],
+  [[1, 'Đọc dấu * lúc chạy: có * → bỏ [ASSUMPTION], báo lỗi tại trường Số điện thoại, giữ form, không lưu. Không hiện lỗi hoặc vẫn lưu → Failed. Chỉ câu chữ là [PENDING Q-EL-197]; không có * → giữ [ASSUMPTION — quy tắc chung] Không gửi được, có thông báo tại ô số điện thoại'], [2, 'Đăng ký được']], { clean: DON_TK });
 T('STT 87', 'Không đăng ký được với số điện thoại chứa chữ', 'P2', 'EG', 'Validation',
   ['Portal Trung tâm, chưa đăng nhập'], 'Số điện thoại: «09ab123456»; họ tên «QA-AUTOTEST {ID} <RUN_ID>»',
   ['Mở đăng ký, nhập số theo Test Data, tích đồng ý, gửi', `Đối chứng: giữ họ tên, đổi thành ${SDT}, gửi và hoàn tất bước mã xác thực`],
@@ -375,8 +375,8 @@ T('STT 89, 18', 'Người dân thấy kết quả sau khi Trung tâm xử lý y�
   [[1, 'Yêu cầu có trạng thái (chép nguyên văn)'], [3, 'Trạng thái khác trạng thái ghi ở bước 1, thấy phản hồi của Trung tâm']], { clean: DON_DL });
 T('STT 89; D-33 (Q-EL-73)', 'Không đồng ý xử lý dữ liệu thì không tạo được tài khoản', 'P1', 'EG', 'Negative',
   ['Portal Trung tâm, chưa đăng nhập'], `${SDT}; không tích đồng ý`,
-  ['Đăng ký, nhập đủ, không tích đồng ý, gửi', 'Đăng nhập bằng số vừa dùng', 'Đối chứng: đăng ký lại cùng số, tự tích đồng ý, gửi'],
-  [[1, 'Bị chặn, không tạo tài khoản'], [2, 'Không vào được tài khoản nào'], [3, 'Đăng ký được']], { clean: DON_DL });
+  ['Mở form đăng ký, kiểm ô đồng ý xử lý dữ liệu có dấu *', 'Đăng ký, nhập đủ, không tích đồng ý, gửi', 'Đăng nhập bằng số vừa dùng', 'Đối chứng: đăng ký lại cùng số, tự tích đồng ý, gửi'],
+  [[1, 'Ô đồng ý có dấu * (D-33 Q-EL-73); thiếu * → Failed'], [2, 'Báo lỗi tại ô đồng ý, giữ nguyên form, không lưu; không tạo tài khoản. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], [3, 'Không vào được tài khoản nào'], [4, 'Đăng ký được']], { clean: DON_DL });
 T('STT 89', 'Người dân không thấy yêu cầu dữ liệu của người khác', 'P0', 'DT', 'Permission',
   [DAN('DAN_A'), DAN('DAN_B')], 'Nội dung yêu cầu mang tên case',
   ['DAN_A gửi yêu cầu chỉnh sửa, kiểm thấy trong danh sách của mình', 'DAN_B mở danh sách yêu cầu'],
@@ -472,8 +472,8 @@ T('STT 14; D-33 (Q-EL-11)', 'Hồ sơ đã có nhưng thiếu CCCD, từ 14 tu�
   [[1, 'Có cảnh báo bổ sung CCCD, không chặn lưu'], [2, 'Năm sinh 1990, CCCD vẫn trống']]);
 T('STT 14; D-33 (Q-EL-73)', 'Cán bộ tạo hồ sơ hộ thiếu phiếu đồng ý thì cảnh báo, không chặn', 'P1', 'DT', 'Business rule',
   [CB], `Họ tên ${ten()}; năm sinh 1990; giới tính Nữ; thôn T_A; ${SDT}; ${CCCD}; không ghi nhận phiếu giấy đồng ý`,
-  ['Thêm hồ sơ theo Test Data, ghi lại chỗ ghi nhận phiếu giấy đồng ý, không đánh dấu, lưu', 'Tìm theo họ tên'],
-  [[1, 'Có chỗ ghi nhận phiếu đồng ý; khi thiếu có cảnh báo nhưng không chặn lưu'], [2, '1 hồ sơ']]);
+  ['Mở form thêm hồ sơ, kiểm chỗ ghi nhận phiếu giấy đồng ý không có dấu *', 'Thêm hồ sơ theo Test Data, không đánh dấu phiếu giấy đồng ý, lưu', 'Tìm theo họ tên'],
+  [[1, 'Ở trạng thái không bắt buộc, phiếu đồng ý không có dấu *; có * → Failed'], [2, 'Có chỗ ghi nhận phiếu đồng ý; khi thiếu có cảnh báo nhưng không chặn lưu'], [3, '1 hồ sơ']]);
 G('HVHS', 'UC-01 Hồ sơ học viên › [ST] Gộp hồ sơ trùng');
 T('STT 14; D-02; D-29; D-33 (Q-EL-68)', 'Gộp hai hồ sơ cùng học một lớp chỉ còn 1 lượt, thẻ hồ sơ bỏ hết hiệu lực', 'P0', 'ST', 'Business rule',
   [BGD, HOSO('A'), `CB_A tạo hồ sơ B ${ten('B')} cùng CCCD, khác số điện thoại`, LOP('L'), 'Ghi danh cả A và B vào lớp L (bị chặn → Blocked); BGD_A cấp thẻ cho B; sau giờ S, GV_A điểm danh A, B Có mặt', QUET], 'Gộp B vào A',

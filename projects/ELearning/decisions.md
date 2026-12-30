@@ -31,6 +31,7 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   `E-Learning\Sprint 1` (từ URL taskboard). Area path: chưa khai (dùng mặc định ADO).
 - **Nguồn:** https://dev.azure.com/bpn25106/E-Learning/_sprints/taskboard/E-Learning%20Team/E-Learning/Sprint%201
 - **Ảnh hưởng:** `cau-hinh-ado/bug-routing.yml` · `ado-sprints.yml` · README §9
+- **Bổ sung:** 2026-12-28 · Area path và query log bug theo D-36.
 
 ### D-02 · Một học viên có mặt ≥1 buổi trong lớp đủ điều kiện = 1 lượt
 - **Chốt:** 2026-12-07 · BA (Ngô Thị Hoài) — MVP Q2 «Điều chỉnh» → rà soát Đồng ý
@@ -304,3 +305,18 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   - Q-EL-65: Có người hủy đăng ký thì tự đẩy người đầu danh sách chờ vào lớp và báo cho họ.
   - Q-EL-81: Chỉ số 3 năm học 2026–2027 dùng dân số 15–60 của năm 2027 (năm kết thúc năm học).
   - Q-EL-108: Danh sách lớp để đăng ký ẩn lớp đã kết thúc / đã khóa (D-24); danh sách khóa đã triển khai trong năm vẫn hiện (STT 36, chỉ số 4).
+
+### D-36 · Query log bug ELearning
+- **Chốt:** 2026-12-28 · QA (Phuong) — bổ sung D-06
+- **Kết luận:** Bug ELearning log vào query «ELearningCenter - ListBug flat». Work item tạo là `Issue`
+  trong project `E-Learning`, `System.AreaPath` = `E-Learning\ELearningCenter`. Query chỉ hiện Issue
+  thuộc area này và có State khác Done. Team `E-Learning Team` và Iteration `E-Learning\Sprint 1` giữ như D-06.
+- **Nguồn:** https://dev.azure.com/bpn25106/E-Learning/_queries/query/3baca6be-98eb-495b-868c-d331da08dfb2/
+- **Ảnh hưởng:** `cau-hinh-ado/bug-routing.yml` · README §9 · `defects/BUG-LIST.md`
+
+### D-37 · Chia lô testcase cho 2 tester
+- **Chốt:** 2026-12-30 · QA (Phuong)
+- **Kết luận:** Chia toàn bộ case thành 2 lô (Tester A, Tester B), cân đều từng mức priority P0–P3.
+  Trước khi chạy phải hỏi tester là ai và chỉ chạy lô của người đó.
+- **Nguồn:** `testcases/chia-lo-2-tester/chia-lo.json`
+- **Ảnh hưởng:** README §10 · `testproject.yml` · skill `run-tc`

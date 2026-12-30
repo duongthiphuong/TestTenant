@@ -15,11 +15,18 @@ G('UIWCH › [CL] Giao diện chung');
 C('P2', 'CL', 'Positive', 'Focus vào trường đầu tiên và sửa được ngay', ['Mở màn đăng ký tài khoản => Trường đầu nhận focus hoặc bấm vào gõ được ngay', 'Gõ 3 ký tự => Ký tự hiện đúng']);
 C('P3', 'CL', 'Output conformance', 'Nhãn, ô nhập, droplist thẳng hàng, cùng kích thước', ['Mở màn đăng ký tài khoản => Các ô cùng chiều cao, lề thẳng, không xô lệch']);
 C('P3', 'CL', 'Output conformance', 'Font, cỡ chữ, màu, chính tả thống nhất', ['Lướt màn Lớp học, Tài khoản, Khóa học => Cùng font; không sai chính tả, không lỗi dấu']);
-C('P2', 'CL', 'Output conformance', 'Trường bắt buộc có dấu *', ['Mở màn đăng ký tài khoản => Họ tên, Ngày sinh, SĐT, Tỉnh, Xã, Thôn có dấu *; Email, Địa chỉ ghi «(không bắt buộc)»']);
+C('P2', 'CL', 'Output conformance', 'Trường bắt buộc có dấu *', ['Mở màn đăng ký tài khoản => Họ tên, Ngày sinh, SĐT, Tỉnh, Xã, Thôn và ô đồng ý xử lý dữ liệu có dấu * (D-33 Q-EL-73); Email, Địa chỉ ghi «(không bắt buộc)»; Email có * → Failed (STT 87)']);
 C('P2', 'CL', 'Positive', 'Tab đi theo thứ tự trái sang phải, trên xuống dưới', ['Ở màn đăng ký, nhấn Tab liên tục => Focus qua đủ ô, nút, liên kết theo thứ tự nhìn thấy, có viền focus']);
 C('P3', 'CL', 'Positive', 'Shift + Tab đi ngược thứ tự', ['Đứng ở nút «Đăng ký», nhấn Shift + Tab liên tục => Focus đi ngược đúng thứ tự']);
 C('P2', 'CL', 'Positive', 'Enter thực hiện nút chính hoặc nút đang focus', ['Nhập đủ form đăng nhập, con trỏ ở ô SĐT, nhấn Enter => Chạy nút chính', 'Tab tới liên kết «Tạo tài khoản», nhấn Enter => Chạy đúng liên kết đang focus']);
-C('P2', 'BVA', 'Boundary', 'Zoom 80%, 100%, 150%, 200% không vỡ giao diện', ['Màn Lớp học và Khóa học, đổi zoom lần lượt => Không chồng chữ, không mất nút; 200% vẫn thao tác được']);
+C('P2', 'BVA', 'Boundary', '[Responsive] Zoom 80%, 100%, 110%, 125%, 150%, 200% không vỡ giao diện', [
+  'Đặt zoom thật 80% trên màn Lớp học và Khóa học; ghi innerWidth × innerHeight và devicePixelRatio => Chép số đo; không chồng chữ, không mất nút',
+  'Đặt zoom 100%; ghi innerWidth × innerHeight và devicePixelRatio => Chép số đo; bố cục còn thao tác được',
+  'Đặt zoom 110%; ghi innerWidth × innerHeight và devicePixelRatio => Chép số đo; không chồng chữ, không mất nút',
+  'Đặt zoom 125%; ghi innerWidth × innerHeight và devicePixelRatio => Chép số đo; không chồng chữ, không mất nút',
+  'Đặt zoom 150%; ghi innerWidth × innerHeight và devicePixelRatio => Chép số đo; không chồng chữ, không mất nút',
+  'Đặt zoom 200%; ghi innerWidth × innerHeight và devicePixelRatio => Chép số đo; 200% vẫn thao tác được',
+], { pre: ['[Responsive] Category: Zoom & Scaling · Tier: Mandatory · Platform: Windows · Access Type: Desktop Web · Browser: Chrome · Zoom: 80/100/110/125/150/200% · OS Scaling: 100%'] });
 C('P2', 'CL', 'Output conformance', 'Trang 403, 404, hết phiên thân thiện tiếng Việt', ['Mở URL không tồn tại => Trang lỗi tiếng Việt có đường về', 'CB_A mở URL không được phép => Trang 403 thân thiện, không lộ đường dẫn mã nguồn, stack trace']);
 C('P2', 'CL', 'Positive', 'Thông báo đúng loại, tự ẩn hoặc đóng được, không che nút', ['Lưu một thay đổi hợp lệ rồi một thay đổi lỗi => Thông báo thành công / lỗi phân biệt, đóng được', 'Lưu liên tiếp 3 lần => Thông báo không che nút thao tác'], { don: 'bản ghi vừa tạo để thử' });
 C('P2', 'EG', 'Error handling', 'Rời trang khi đang nhập dở', ['Nhập dở form đăng ký, bấm Back rồi Forward => Ghi nhận có cảnh báo mất dữ liệu hay không; không lỗi trang']);
@@ -55,8 +62,8 @@ G('UIWCH › [EP] Textbox chung');
 const TXT = [
   ['P2', 'CL', 'Positive', 'Mặc định ô trống và nhập được', 'Mở form => Ô trống, enable'],
   ['P1', 'EP', 'Happy path', 'Họ tên tiếng Việt hợp lệ lưu đúng', 'Nhập «Nguyễn Thị Hồng Ánh», gửi, mở hồ sơ => Lưu được; chuỗi hiển thị trùng chuỗi đã nhập, đủ dấu'],
-  ['P1', 'EP', 'Validation', 'Để trống ô bắt buộc bị chặn', 'Bỏ trống Họ và tên, gửi => Báo lỗi tại ô, focus ô, không tạo tài khoản'],
-  ['P1', 'EP', 'Validation', 'Toàn khoảng trắng coi như trống', 'Nhập 5 khoảng trắng, gửi => Báo lỗi như để trống'],
+  ['P1', 'EP', 'Validation', 'Để trống ô bắt buộc bị chặn', 'Bỏ trống Họ và tên, các ô khác hợp lệ, gửi => Báo lỗi tại trường Họ và tên, focus về ô «Họ và tên», giữ nguyên form, không tạo bản ghi. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ là [PENDING Q-EL-197]'],
+  ['P1', 'EP', 'Validation', 'Toàn khoảng trắng coi như trống', 'Nhập 5 khoảng trắng, các ô khác hợp lệ, gửi => Báo lỗi tại trường như để trống, giữ nguyên form, không tạo bản ghi. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
   ['P2', 'EP', 'Positive', 'Khoảng trắng đầu cuối được cắt', 'Nhập «  Lê Văn A  », gửi, mở hồ sơ => Giá trị «Lê Văn A» [ASSUMPTION]'],
   ['P2', 'BVA', 'Boundary', 'Nhập 1 ký tự', 'Nhập «A», gửi => Ghi nhận chấp nhận hay báo lỗi; ' + BOQUA],
   ['P2', 'BVA', 'Boundary', 'Chuỗi 500 ký tự không gây lỗi máy chủ', 'Dán 500 ký tự, gửi => Chặn / báo vượt độ dài, hoặc lưu đủ; không 500; ghi giới hạn đo được'],
@@ -129,13 +136,13 @@ C('P3', 'CL', 'Positive', 'Chọn nhiều: «Xóa bộ lọc» bỏ hết', ['Ch
 C('P3', 'CL', 'Positive', 'Chọn nhiều: thao tác được bằng bàn phím', ['Tab vào ô chọn nhiều, mở, chọn bằng Space, Esc => Chọn và đóng được']);
 C('P2', 'ST', 'State transition', 'Đổi Tỉnh thì Xã, Thôn đã chọn bị xóa', ['Chọn Tỉnh, Xã, Thôn rồi đổi Tỉnh => Xã và Thôn về trống, danh sách theo tỉnh mới [ASSUMPTION]']);
 C('P2', 'ST', 'State transition', 'Đổi Xã thì Thôn tải lại theo xã', ['Trên phiếu đăng ký đổi Xã => Thôn về trống, chỉ có thôn của xã mới'], { pre: ['DAN_A đăng nhập'] });
-C('P1', 'EP', 'Validation', 'Thiếu Xã hoặc Thôn bắt buộc bị chặn', ['Chọn Tỉnh, bỏ trống Xã, Thôn, gửi => Báo lỗi tại ô thiếu, không tạo tài khoản'], { pre: [DK], don: 'tài khoản (nếu lỡ tạo)' });
+C('P1', 'EP', 'Validation', 'Thiếu Xã bắt buộc bị chặn', ['Chọn Tỉnh, bỏ trống riêng «Xã», các ô khác hợp lệ (Thôn điền nếu control cho phép), gửi => Báo lỗi tại trường «Xã», giữ nguyên form, không tạo tài khoản. Không hiện lỗi hoặc vẫn tạo tài khoản → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], { pre: [DK], don: 'tài khoản (nếu lỡ tạo)' });
 
 // ── Date ──
 G('UIWCH › [BVA] Ngày');
 for (const [pri, name, val, exp] of [
   ['P1', 'ngày hợp lệ gõ tay', '15/08/1980', 'Nhận; chuỗi hiển thị trùng chuỗi đã nhập, đủ dấu'],
-  ['P2', 'để trống bắt buộc', '', 'Báo lỗi tại ô'],
+  ['P2', 'để trống bắt buộc', '', 'Báo lỗi tại trường Ngày sinh, giữ nguyên form, không tạo tài khoản, không tạo bản ghi. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'],
   ['P2', 'ngày không tồn tại', '31/04/1983', 'Báo lỗi, không tự xóa im lặng, không tự đổi thành ngày khác'],
   ['P2', '29/02 năm không nhuận', '29/02/1983', 'Báo lỗi'],
   ['P3', '29/02 năm nhuận', '29/02/1980', 'Chấp nhận'],
@@ -147,7 +154,7 @@ C('P3', 'CL', 'Positive', 'Lịch chọn ngày: chọn năm xa, đóng bằng Es
 // ── Checkbox ──
 G('UIWCH › [ST] Checkbox');
 C('P1', 'ST', 'Positive', 'Ô đồng ý dữ liệu mặc định bỏ tick, bấm ô và nhãn đổi trạng thái', ['Mở phiếu đăng ký lớp => Ô đồng ý chưa tick', 'Bấm ô, rồi bấm nhãn => Tick rồi bỏ tick', 'Focus, nhấn Space => Đổi trạng thái'], { pre: ['DAN_A đăng nhập'] });
-C('P0', 'EP', 'Validation', 'Không tick đồng ý thì không gửi được', ['Không tick, bấm «Gửi đăng ký» => Báo lỗi, không tạo đăng ký'], { pre: ['DAN_A đăng nhập, lớp QA-AUTOTEST đang mở'], don: 'đăng ký, lớp, tài khoản' });
+C('P0', 'EP', 'Validation', 'Không tick đồng ý thì không gửi được', ['Không tick, bấm «Gửi đăng ký» => Báo lỗi tại ô đồng ý, giữ nguyên form, không tạo đăng ký, không tạo bản ghi. Không hiện lỗi hoặc vẫn tạo → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], { pre: ['DAN_A đăng nhập, lớp QA-AUTOTEST đang mở'], don: 'đăng ký, lớp, tài khoản' });
 C('P2', 'ST', 'State transition', 'Chọn tất cả trên lưới tick mọi dòng trang hiện tại', ['Ở lưới Lớp học tick «Tất cả» => Mọi dòng trên trang tick, thanh đếm đúng', 'Bỏ tick «Tất cả» => Bỏ hết']);
 C('P2', 'ST', 'State transition', 'Ô «Tất cả» ở trạng thái một phần khi chọn vài dòng', ['Tick 1 dòng => Ô «Tất cả» trạng thái một phần', 'Tick đủ mọi dòng => Ô «Tất cả» đã chọn', 'Bỏ 1 dòng => Về một phần']);
 C('P3', 'ST', 'Positive', 'Chuyển trang: ghi nhận lựa chọn có được giữ', ['Tick 1 dòng, sang trang 2 rồi quay lại => Ghi nhận còn tick hay không; số trên thanh đếm khớp số dòng thực sự đang chọn']);
@@ -157,10 +164,23 @@ G('UIWCH › [CL] Nút');
 C('P2', 'CL', 'Positive', 'Nút có hover, focus, nhãn đúng', ['Rê chuột và Tab qua các nút màn Lớp học => Có đổi trạng thái hover / focus; nút icon có tooltip']);
 C('P1', 'EG', 'Negative', 'Bấm Lưu liên tiếp chỉ tạo một bản ghi', ['Nhập form thêm điểm học «{N}», bấm Lưu 5 lần nhanh => Nút khóa khi đang xử lý', 'Tìm «{N}» => Đúng 1 bản ghi'], { don: 'điểm học' });
 C('P2', 'EG', 'Error handling', 'Máy chủ từ chối thì dữ liệu đang nhập không mất', ['Lưu form bằng dữ liệu bị máy chủ từ chối (tên trùng) => Báo lỗi dễ hiểu, form giữ nguyên, nút bấm lại được'], { don: 'bản ghi vừa tạo để thử' });
-C('P2', 'CL', 'Positive', 'Xuất Excel tải tệp đúng cột, tiếng Việt không lỗi', ['Bấm «Xuất Excel» ở Lớp học, mở tệp => Cột khớp lưới, dấu tiếng Việt đúng']);
-C('P2', 'DT', 'Positive', 'Xuất Excel theo bộ lọc đang áp dụng', ['Lọc một trạng thái, xuất => Tệp chỉ có dòng khớp lọc, đủ mọi trang']);
-C('P3', 'EG', 'Negative', 'Xuất khi không có dữ liệu', ['Lọc ra 0 dòng, bấm «Xuất Excel» => Báo không có dữ liệu hoặc tệp chỉ có tiêu đề; không lỗi']);
-C('P2', 'EG', 'Negative', 'Ô bắt đầu bằng «=» không chạy công thức trong tệp xuất', ['Tạo lớp tên «=1+1 {N}», xuất Excel, mở => Ô hiện dạng chữ, không ra 2'], { don: 'lớp', data: 'Tên «=1+1 {N}»' });
+C('P2', 'CL', 'Positive', 'Xuất Excel tải tệp đúng cột, tiếng Việt không lỗi', [
+  'Tạo lớp «{N} Lớp thử» và ghi tổng số lớp N trên lưới Lớp học => Lớp «{N} Lớp thử» có trên lưới',
+  'Bấm «Xuất Excel» ở Lớp học, mở tệp => Không có cột Thao tác; số dòng dữ liệu bằng N; tên lớp đủ dấu tiếng Việt; chép thứ tự cột, lệch thứ tự lưới thì ghi nhận (D-31)',
+], { don: 'lớp' });
+C('P2', 'DT', 'Positive', 'Lớp học: xuất Excel theo bộ lọc trạng thái đang áp dụng', [
+  'Tạo lớp «{N} A» ở trạng thái Nháp và lớp «{N} B» đã công bố => Hai lớp có trạng thái khác nhau trên lưới Lớp học',
+  'Ở Lớp học, lọc theo trạng thái của lớp «{N} B», ghi tổng K => Lưới có «{N} B», không có «{N} A»',
+  'Bấm «Xuất Excel», mở tệp => Tệp có đúng K dòng, gồm «{N} B», không có «{N} A»; mọi dòng cùng trạng thái đã lọc, đủ mọi trang',
+], { don: 'lớp' });
+C('P3', 'EG', 'Negative', 'Lớp học: xuất Excel khi không có dữ liệu', [
+  'Ở Lớp học, tìm «{N} không tồn tại» để ra 0 dòng => Lưới 0 dòng',
+  'Bấm «Xuất Excel» => Báo không có dữ liệu hoặc tệp chỉ có tiêu đề; không lỗi. Nếu có tệp thì không có dòng dữ liệu',
+]);
+C('P2', 'EG', 'Negative', 'Ô bắt đầu bằng «=» không chạy công thức trong tệp xuất', [
+  'Tạo lớp tên theo Test Data => Lưu được; nếu hệ chặn ngay khi tạo thì ghi nhận và kết thúc case, không chấm bước sau',
+  'Xuất Excel, mở tệp => Tìm thấy dòng chứa «{N}»; không thấy → Blocked. Ô hiển thị nguyên chuỗi =1+1&"{N}" (có thể kèm dấu nháy đơn ở đầu) dưới dạng chữ. Nếu ô hiện 2{N} hoặc thanh công thức cho thấy ô đang là công thức → Failed',
+], { don: 'lớp', data: 'Tên lớp: =1+1&"{N}"', pre: ['Chỉ chạy khi người dùng gọi tên lane security trong chính lượt chạy; chưa gọi → Not test'] });
 G('UIWCH › [CL] Popup');
 for (const [pri, name, buoc] of [
   ['P2', 'đúng tiêu đề, nêu đúng đối tượng', 'Mở hộp xác nhận xóa bản ghi «{N}» => Tiêu đề đúng thao tác, nội dung nêu «{N}»'],
@@ -198,7 +218,7 @@ C('P2', 'CL', 'Positive', 'Chi tiết mở bằng URL trực tiếp và F5', ['D
 G('UIWCH › [ST] Đăng nhập, đăng xuất');
 C('P0', 'ST', 'Permission', 'Đăng xuất rồi Back / gọi lại URL quản trị bị chặn', ['BGD_A đăng xuất, nhấn Back, rồi gõ URL màn Lớp học => Chuyển tới đăng nhập, không thấy dữ liệu']);
 C('P2', 'EP', 'Validation', 'Đăng nhập cán bộ sai mật khẩu báo lỗi tiếng Việt, không lộ tài khoản tồn tại', ['Trên SSO nhập tên không tồn tại và mật khẩu sai => Thông báo tiếng Việt chung, không nói tên có tồn tại'], { pre: ['Không dùng tài khoản thật cho lần thử sai'] });
-C('P2', 'EP', 'Validation', 'Bỏ trống đăng nhập người dân', ['Bấm «Nhận mã xác nhận» khi ô trống => Báo lỗi tại ô, không gửi mã']);
+C('P2', 'EP', 'Validation', 'Bỏ trống đăng nhập người dân', ['Bấm «Nhận mã xác nhận» khi ô trống => Báo lỗi tại trường Số điện thoại, giữ nguyên form, không gửi mã, không tạo bản ghi. Không hiện lỗi hoặc vẫn gửi → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]']);
 C('P1', 'ST', 'State transition', 'Phiên hết hạn hoặc đăng xuất ở tab khác', ['Mở 2 tab, đăng xuất ở tab 1, bấm lưu / chuyển trang ở tab 2 => Về đăng nhập, không lỗi trắng, không lưu được']);
 
 // ── SEO cổng công khai ──
@@ -210,3 +230,6 @@ for (const [pri, name, buoc] of [
   ['P2', '404 có viewport và đường về trang chủ', 'Mở URL sai ở 390px => Trang 404 theo giao diện, có liên kết về trang chủ'],
   ['P2', 'Console không có lỗi đỏ', 'Mở F12 Console, đi qua các trang công khai => Ghi mọi lỗi; không có lỗi làm hỏng chức năng'],
 ]) C(pri, 'CL', 'Output conformance', `Cổng: ${name}`, [buoc]);
+
+G('UIWCH › [EP] Chọn nhiều và phụ thuộc');
+C('P1', 'EP', 'Validation', 'Thiếu Thôn bắt buộc bị chặn', ['Chọn Tỉnh và Xã, bỏ trống riêng «Thôn», các ô khác hợp lệ, gửi => Báo lỗi tại trường «Thôn», giữ nguyên form, không tạo tài khoản. Không hiện lỗi hoặc vẫn tạo tài khoản → Failed. Chỉ câu chữ thông báo là [PENDING Q-EL-197]'], { pre: [DK], don: 'tài khoản (nếu lỡ tạo)' });
